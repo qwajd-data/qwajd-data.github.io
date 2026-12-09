@@ -1,4 +1,4 @@
-/* Portfolio site behaviour: config-driven links, mobile nav, scroll reveal. */
+/* Personal site behaviour: quant dashboard link from config, mobile nav, scroll reveal. */
 (function () {
   "use strict";
 
@@ -9,26 +9,17 @@
     return !url || url === "#" || url.trim() === "";
   }
 
-  /* ---- LinkedIn links from config ---- */
-  if (!isPlaceholder(cfg.LINKEDIN_URL)) {
-    document.querySelectorAll('[data-config-href="LINKEDIN_URL"]').forEach(function (a) {
-      a.setAttribute("href", cfg.LINKEDIN_URL);
-    });
-  }
-
-  /* ---- Demo "Launch demo" buttons from config ---- */
-  var demoUrls = cfg.DEMO_URLS || {};
-  document.querySelectorAll("[data-demo-link]").forEach(function (a) {
-    var key = a.getAttribute("data-demo-link");
-    var url = demoUrls[key];
+  /* ---- Quantitative Research: live dashboard link from config ---- */
+  document.querySelectorAll("[data-quant-link]").forEach(function (a) {
+    var url = cfg.QUANT_DEMO_URL;
     if (isPlaceholder(url)) {
       a.setAttribute("href", "#");
       a.setAttribute("aria-disabled", "true");
       a.classList.add("is-pending");
-      a.setAttribute("title", "Demo link coming soon");
+      a.setAttribute("title", "Live dashboard coming soon");
       var note = document.createElement("span");
       note.className = "pending-note";
-      note.textContent = "Demo link coming soon";
+      note.textContent = "Live dashboard coming soon";
       a.insertAdjacentElement("afterend", note);
       a.addEventListener("click", function (e) {
         e.preventDefault();

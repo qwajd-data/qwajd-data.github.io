@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://qwajd98.github.io/sitemap.xml
+Sitemap: https://qwajd-data.github.io/sitemap.xml
