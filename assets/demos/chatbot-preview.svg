@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Illustrative mockup of a private, sandboxed AI assistant demo that cites its sources">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b2d"/><stop offset="1" stop-color="#0a1220"/></linearGradient>
+  </defs>
+  <style>
+    text{font-family:Inter,system-ui,sans-serif;fill:#dbe4f0}
+    .m{fill:#8ea0b8}.card{fill:#111d30;stroke:#22324a}
+  </style>
+  <rect width="800" height="500" fill="url(#bg3)"/>
+  <!-- docs panel -->
+  <rect x="0" y="0" width="230" height="500" fill="#0c1524"/>
+  <rect x="230" y="0" width="1" height="500" fill="#1c2a40"/>
+  <text x="22" y="40" font-size="14" font-weight="600">Knowledge base</text>
+  <text x="22" y="60" font-size="12" class="m">Sample documents (synthetic)</text>
+  <g font-size="12">
+    <rect x="22" y="78" width="186" height="40" rx="8" fill="#14233a" stroke="#2a3d5a"/><text x="56" y="103">Intake procedure.pdf</text>
+    <rect x="22" y="128" width="186" height="40" rx="8" fill="#14233a" stroke="#2a3d5a"/><text x="56" y="153">Billing policy.docx</text>
+    <rect x="22" y="178" width="186" height="40" rx="8" fill="#14233a" stroke="#2a3d5a"/><text x="56" y="203">Equipment manual.pdf</text>
+    <rect x="22" y="228" width="186" height="40" rx="8" fill="#14233a" stroke="#2a3d5a"/><text x="56" y="253">Staff handbook.pdf</text>
+  </g>
+  <g fill="#5eead4" opacity=".9">
+    <path d="M34 90h14v20H34z" /><path d="M34 140h14v20H34z"/><path d="M34 190h14v20H34z"/><path d="M34 240h14v20H34z"/>
+  </g>
+  <g fill="#0c1524"><rect x="37" y="95" width="8" height="2"/><rect x="37" y="100" width="8" height="2"/><rect x="37" y="145" width="8" height="2"/><rect x="37" y="150" width="8" height="2"/><rect x="37" y="195" width="8" height="2"/><rect x="37" y="200" width="8" height="2"/><rect x="37" y="245" width="8" height="2"/><rect x="37" y="250" width="8" height="2"/></g>
+  <rect x="22" y="300" width="186" height="84" rx="10" fill="#0f2a28" stroke="#1f5a52"/>
+  <text x="36" y="326" font-size="13" font-weight="600" fill="#5eead4">Sandboxed session</text>
+  <text x="36" y="346" font-size="11" class="m">Your uploads stay in</text>
+  <text x="36" y="362" font-size="11" class="m">your own session.</text>
+  <!-- chat header -->
+  <text x="258" y="42" font-size="20" font-weight="700">Private AI Assistant</text>
+  <rect x="610" y="22" width="166" height="28" rx="14" fill="#0f2a28" stroke="#1f5a52"/>
+  <circle cx="628" cy="36" r="5" fill="#2dd4bf"/>
+  <text x="640" y="41" font-size="12" fill="#5eead4">Session isolated</text>
+  <line x1="258" y1="62" x2="776" y2="62" stroke="#1c2a40"/>
+  <!-- user bubble -->
+  <rect x="420" y="84" width="356" height="52" rx="14" fill="#1d4e89"/>
+  <text x="438" y="115" font-size="14">How do we handle a billing dispute?</text>
+  <!-- assistant bubble -->
+  <rect x="258" y="156" width="470" height="196" rx="14" class="card"/>
+  <circle cx="282" cy="182" r="11" fill="#0f766e"/>
+  <text x="277" y="187" font-size="11" font-weight="700" fill="#ccfbf1">AI</text>
+  <rect x="304" y="176" width="390" height="9" rx="4.5" fill="#2a3b55"/>
+  <rect x="304" y="194" width="340" height="9" rx="4.5" fill="#22324a"/>
+  <rect x="304" y="212" width="370" height="9" rx="4.5" fill="#22324a"/>
+  <rect x="304" y="230" width="250" height="9" rx="4.5" fill="#22324a"/>
+  <text x="304" y="270" font-size="12" class="m">Sources</text>
+  <g font-size="12">
+    <rect x="304" y="282" width="190" height="28" rx="8" fill="#14233a" stroke="#2dd4bf" stroke-opacity=".6"/><text x="316" y="301" fill="#5eead4">[1] Billing policy · p. 4</text>
+    <rect x="504" y="282" width="200" height="28" rx="8" fill="#14233a" stroke="#2dd4bf" stroke-opacity=".6"/><text x="516" y="301" fill="#5eead4">[2] Staff handbook · §3.2</text>
+  </g>
+  <!-- input -->
+  <rect x="258" y="420" width="518" height="52" rx="14" fill="#0c1524" stroke="#2a3d5a"/>
+  <text x="278" y="451" font-size="14" class="m">Ask a question about your documents…</text>
+  <rect x="716" y="430" width="48" height="32" rx="10" fill="#0f766e"/>
+  <path d="M730 446h18m-6-6 6 6-6 6" stroke="#ccfbf1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
