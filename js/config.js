@@ -7,6 +7,6 @@
                     "Live dashboard coming soon".
    ===================================================================== */
 
-const QUANT_DEMO_URL = "#";
+const QUANT_DEMO_URL = "https://qwajd-quant-research.streamlit.app/";
 
 window.SITE_CONFIG = { QUANT_DEMO_URL };
