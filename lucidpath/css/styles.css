@@ -226,8 +226,8 @@ strong { font-weight: 600; color: var(--text); }
   margin-top: 1rem;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.9rem, 9vw, 5.2rem);
-  line-height: 1.02;
+  font-size: clamp(2.05rem, 4.2vw, 3.35rem);
+  line-height: 1.12;
   letter-spacing: -.02em;
   font-variation-settings: "opsz" 144, "SOFT" 30;
   background: linear-gradient(180deg, #ffffff 20%, #b9c8de 100%);
