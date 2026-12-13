@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pawsuite · Dog walks for apartment living (Concept)</title>
+<meta name="description" content="Clickable concept for Pawsuite, a dog-walking marketplace that connects verified walkers with residents inside partner apartment communities. Concept demo, sample data.">
+<meta property="og:title" content="Pawsuite · Dog walks for apartment living">
+<meta property="og:description" content="Interactive app concept: residents book verified walkers inside their own apartment complex, and walkers stack walks building by building. Concept demo, sample data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwajd-data.github.io/previews/pawsuite/">
+<meta property="og:image" content="https://qwajd-data.github.io/previews/pawsuite/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+
+@font-face{font-family:"Nunito";src:url(assets/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Fredoka";src:url(assets/Fredoka.ttf) format("truetype");font-weight:300 700;font-display:swap}
+:root{--teal:#0F766E;--teal-d:#0A524D;--teal-l:#D9F0EA;--coral:#FF7A59;--coral-d:#E85F3C;--coral-l:#FFE7DF;--sun:#FFC857;--sun-l:#FFF2CF;--ink:#14282B;--mute:#6B7C7F;--line:#E8E1D3;--cream:#FBF6EE;--card:#fff;--navy:#1E3A5F;--navy-l:#DDE7F4;--green:#2BA66A;--blue:#3B82C4;
+--acc:var(--teal);--acc-d:var(--teal-d);--acc-l:var(--teal-l);--r:20px;--disp:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{font-family:"Nunito",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 15% -10%,#CFEDE6 0%,transparent 60%),radial-gradient(900px 600px at 100% 110%,#FFE3D8 0%,transparent 60%),#F3EEE3;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+svg{display:block}
+img{display:block;max-width:100%}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:40px;align-items:center;max-width:1360px;margin:0 auto;padding:24px 28px;min-height:100vh}
+.panel{background:rgba(255,255,255,.72);border:1px solid rgba(20,40,43,.08);border-radius:26px;padding:22px;backdrop-filter:blur(10px);max-width:340px;box-shadow:0 20px 50px -30px rgba(20,40,43,.35)}
+.panel.left{justify-self:end;width:100%}.panel.right{justify-self:start;width:100%}
+.brandrow{display:flex;align-items:center;gap:12px}
+.brandrow img{width:44px;height:44px;border-radius:13px}
+.brandrow b{font-family:var(--disp);font-size:26px;font-weight:600;letter-spacing:-.01em;display:block;line-height:1}
+.brandrow small{font-size:12px;color:var(--mute);font-weight:700}
+.panel h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:800;margin:18px 0 8px}
+.panel p{font-size:13.5px;line-height:1.5;color:#3b4e51;margin-top:12px}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.jump button,.pushbtns button,.sbtn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12.5px;font-weight:700;transition:.15s}
+.jump button:hover,.pushbtns button:hover,.sbtn:hover{border-color:var(--teal);background:var(--teal-l)}
+.pushbtns{display:grid;gap:6px}
+.pushbtns button{display:flex;gap:8px;align-items:center}
+.sbtn.danger{width:100%;margin-top:16px;text-align:center;background:var(--ink);color:#fff;border-color:var(--ink)}
+.sbtn.danger:hover{background:#000}
+.tagc{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--sun-l);color:#8a5a00}
+.pm-list{list-style:none;display:grid;gap:12px;margin-top:14px}
+.pm-list li{display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:13px;line-height:1.4;color:#3b4e51}
+.pm-list li b{display:block;color:var(--ink);font-size:14px}
+.pm-ic{width:34px;height:34px;border-radius:11px;background:var(--teal-l);display:grid;place-items:center;font-size:16px}
+.fine{font-size:11.5px;color:var(--mute);margin-top:14px;line-height:1.4}
+/* phone */
+.phone-wrap{display:flex;justify-content:center;min-width:0}
+.phone{position:relative;width:410px;height:min(844px,calc(100vh - 48px));min-height:640px;background:#10181a;border-radius:54px;padding:10px;box-shadow:0 40px 80px -30px rgba(10,40,40,.55),0 0 0 2px #2b3638 inset,0 0 0 1px #000}
+.island{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:104px;height:28px;background:#000;border-radius:20px;z-index:60}
+.screen{position:relative;height:100%;border-radius:44px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.statusbar{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0 34px;font-weight:800;font-size:14px;z-index:40;pointer-events:none}
+.statusbar i{font-style:normal;letter-spacing:.1em;font-size:11px}
+.appbar{padding:48px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--cream);flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:20px;letter-spacing:-.01em}
+.logo img{width:28px;height:28px;border-radius:9px}
+.seg{display:inline-flex;background:#EFE8DA;border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--mute);transition:.18s;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--acc);box-shadow:0 2px 6px rgba(20,40,43,.12)}
+.seg.full{display:flex}.seg.full button{flex:1;text-align:center}
+#content{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
+#content::-webkit-scrollbar{display:none}
+.pad{padding:6px 16px 22px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--disp);font-weight:600;font-size:27px;line-height:1.1;letter-spacing:-.015em;margin-top:2px}
+h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.005em}
+.sub{font-size:13.5px;color:var(--mute);font-weight:600;margin-top:4px;line-height:1.35}
+.sec{margin-top:18px}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.sechead a,.link{font-size:13px;font-weight:800;color:var(--acc);cursor:pointer}
+.card{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:0 1px 0 rgba(20,40,43,.04),0 8px 20px -14px rgba(20,40,43,.25);border:1px solid rgba(232,225,211,.7)}
+.card+.card{margin-top:10px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1;min-width:0}
+.between{justify-content:space-between}
+.av{width:46px;height:46px;border-radius:15px;object-fit:cover;flex:none}
+.av.sm{width:38px;height:38px;border-radius:12px}.av.lg{width:64px;height:64px;border-radius:20px}
+.ini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;flex:none}
+.ini.lg{width:76px;height:76px;font-size:26px}
+.t1{font-weight:800;font-size:15px;line-height:1.2}
+.t2{font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.3;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--acc-l);color:var(--acc-d);white-space:nowrap}
+.pill.coral{background:var(--coral-l);color:#B23E1F}.pill.sun{background:var(--sun-l);color:#8a5a00}.pill.green{background:#DDF3E6;color:#1c7a49}.pill.gray{background:#EFEBE1;color:#5c6b6d}.pill.blue{background:var(--navy-l);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:#F4EFE4;color:#3b4e51}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:15px;font-weight:900;font-size:15px;background:var(--acc);color:#fff;transition:.15s;box-shadow:0 8px 16px -10px var(--acc)}
+.btn:active{transform:scale(.97)}
+.btn.block{width:100%}.btn.coral{background:var(--coral);box-shadow:0 8px 16px -10px var(--coral)}
+.btn.ghost{background:#fff;color:var(--acc);border:1.5px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 13px;font-size:13px;border-radius:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.opt{padding:10px 8px;border-radius:14px;background:#fff;border:1.5px solid var(--line);text-align:center;font-weight:800;font-size:14px;transition:.15s}
+.opt small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.opt.on{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d)}
+.opt.dis{opacity:.4;pointer-events:none;text-decoration:line-through}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.days .opt{min-width:62px;flex:none}
+.days .opt b{display:block;font-size:19px;font-family:var(--disp);font-weight:600}
+.pick{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:#fff;border:1.5px solid var(--line);width:100%;transition:.15s}
+.pick+.pick{margin-top:8px}
+.pick.on{border-color:var(--acc);background:var(--acc-l)}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #cbc3b2;display:grid;place-items:center;flex:none}
+.on>.radio,.radio.on{border-color:var(--acc);background:var(--acc)}
+.on>.radio::after,.radio.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.chk{width:22px;height:22px;border-radius:7px;border:2px solid #cbc3b2;display:grid;place-items:center;flex:none;color:#fff;font-size:13px;font-weight:900}
+.on>.chk,.chk.on{background:var(--acc);border-color:var(--acc)}
+.on>.chk::after,.chk.on::after{content:"✓"}
+.stickybar{position:sticky;bottom:0;margin:0;padding:12px 16px 12px;background:var(--cream);box-shadow:0 -10px 18px -8px rgba(20,40,43,.14);display:flex;gap:12px;align-items:center;z-index:5}
+.stickybar .tot{font-family:var(--disp);font-size:24px;font-weight:600;line-height:1}
+.stickybar .tot small{display:block;font-family:"Nunito";font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px 22px;background:#fff;border-top:1px solid var(--line);position:relative;z-index:20}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#8a9a9c;padding:4px 0;position:relative}
+.tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--acc)}
+.tab.on::before{content:"";position:absolute;top:-9px;width:26px;height:3px;border-radius:3px;background:var(--acc)}
+.tab .dot{position:absolute;top:2px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:var(--coral);border:2px solid #fff}
+/* welcome */
+.welcome{min-height:100%;display:flex;flex-direction:column;padding:66px 22px 18px;background:radial-gradient(420px 300px at 90% 0%,#FFE0D3 0%,transparent 70%),radial-gradient(420px 360px at 0% 30%,#CBEBE3 0%,transparent 70%),var(--cream)}
+.welcome .big{font-family:var(--disp);font-weight:600;font-size:36px;line-height:1.02;letter-spacing:-.02em;margin-top:14px}
+.welcome .big em{font-style:normal;color:var(--coral)}
+.dogrow{display:flex;margin:18px 0 6px}
+.dogrow img{width:56px;height:56px;border-radius:50%;border:3px solid var(--cream);margin-left:-12px;box-shadow:0 6px 12px -6px rgba(0,0,0,.3)}
+.dogrow img:first-child{margin-left:0}
+.side{display:flex;gap:14px;align-items:center;width:100%;padding:16px;border-radius:22px;background:#fff;border:1.5px solid transparent;box-shadow:0 14px 28px -18px rgba(20,40,43,.45);margin-top:12px;transition:.15s}
+.side:hover{border-color:var(--teal)}
+.side:active{transform:scale(.98)}
+.side .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:26px;flex:none}
+.side b{font-family:var(--disp);font-size:20px;font-weight:600;display:block}
+.side span{font-size:13px;color:var(--mute);font-weight:600;line-height:1.3;display:block}
+.side .go{margin-left:auto;font-size:22px;color:var(--mute)}
+.foot{margin-top:auto;padding-top:16px;text-align:center;font-size:11.5px;color:var(--mute);font-weight:700}
+.foot a{color:var(--acc);font-weight:800;cursor:pointer;text-decoration:underline}
+/* hero cards */
+.hero{background:linear-gradient(135deg,var(--acc) 0%,var(--acc-d) 100%);color:#fff;border-radius:22px;padding:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero .btn{background:#fff;color:var(--acc-d);box-shadow:none}
+.hero .t2{color:rgba(255,255,255,.8)}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7CF2A8;margin-right:6px;box-shadow:0 0 0 0 rgba(124,242,168,.7);animation:pl 1.6s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px rgba(124,242,168,0)}100%{box-shadow:0 0 0 0 rgba(124,242,168,0)}}
+.snap{scroll-padding-left:16px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.snap>.card{flex:0 0 86%;scroll-snap-align:start;margin:0 !important}
+.snap::-webkit-scrollbar{display:none}
+.perk{background:var(--sun-l);border:1px solid #F5DFA2}
+.perk li{list-style:none;font-size:13px;font-weight:700;display:flex;gap:8px;margin-top:6px;line-height:1.3}
+.accessnote{background:#F4EFE4;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.35;margin-top:10px}
+/* map + live */
+.map{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line);background:#F1EEE4}
+.map svg{width:100%;height:auto}
+.maplabel{position:absolute;right:10px;top:10px;background:#fff;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:800;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.mapstat{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.mapstat span{background:rgba(255,255,255,.95);border-radius:10px;padding:5px 9px;font-size:12px;font-weight:800;box-shadow:0 4px 12px -6px rgba(0,0,0,.3)}
+.tl{list-style:none;position:relative;margin-top:4px}
+.tl li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;position:relative;font-size:14px;font-weight:700;color:#98a6a8}
+.tl li::before{content:"";position:absolute;left:11px;top:30px;bottom:-7px;width:2px;background:#E3DCCD}
+.tl li:last-child::before{display:none}
+.tl .d{width:24px;height:24px;border-radius:50%;background:#EFE9DB;display:grid;place-items:center;font-size:12px;flex:none;position:relative;z-index:1}
+.tl li.done{color:var(--ink)}.tl li.done .d{background:var(--acc);color:#fff}
+.tl li.done::before{background:var(--acc)}
+.tl li.act .d{background:var(--coral);color:#fff;box-shadow:0 0 0 5px var(--coral-l)}
+.tl li.act{color:var(--ink)}
+.tl small{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.photo{border-radius:18px;overflow:hidden;position:relative}
+.photo img{width:100%;height:auto}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:13px;font-weight:800}
+.chat{display:grid;gap:6px;margin-top:6px}
+.msg{max-width:82%;padding:8px 12px;border-radius:16px;font-size:13.5px;font-weight:600;line-height:1.35}
+.msg.w{background:#F0EADD;border-bottom-left-radius:5px}
+.msg.r{background:var(--acc);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.chatin{display:flex;gap:8px;margin-top:10px}
+.chatin input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;background:#fff;color:var(--ink);outline:none}
+.chatin input:focus{border-color:var(--acc)}
+.quick{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.quick button{flex:none;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--acc-l);color:var(--acc-d)}
+/* walker */
+.grp{margin-top:16px}
+.grphead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bhead{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:10px 0 6px;display:flex;justify-content:space-between}
+.job{display:flex;gap:10px;align-items:center;padding:11px;border-radius:18px;background:#fff;border:1.5px solid var(--line);width:100%;position:relative}
+.job+.job{margin-top:8px}
+.job.on{border-color:var(--acc);background:var(--acc-l)}
+.job .pay{font-family:var(--disp);font-weight:600;font-size:19px;text-align:right}
+.job .pay small{display:block;font-family:"Nunito";font-size:11px;color:var(--mute);font-weight:800}
+.batchbar{position:sticky;bottom:0;margin:0 12px 12px;background:var(--ink);color:#fff;border-radius:20px;padding:12px 14px;display:flex;gap:10px;align-items:center;z-index:6;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.batchbar b{font-family:var(--disp);font-size:17px;font-weight:600;display:block}
+.batchbar small{font-size:12px;opacity:.8;font-weight:700;display:block;line-height:1.25}
+.batchbar .btn{background:var(--coral);box-shadow:none;padding:10px 14px;font-size:14px}
+.tip-banner{background:linear-gradient(120deg,var(--navy),#2c5b8a);color:#fff;border-radius:20px;padding:14px;margin-top:12px}
+.tip-banner b{font-family:var(--disp);font-weight:600;font-size:16px;display:block}
+.tip-banner span{font-size:12.5px;opacity:.85;font-weight:600;line-height:1.35;display:block;margin-top:3px}
+.stop{display:grid;grid-template-columns:54px 1fr;gap:10px}
+.stop .tm{font-size:12.5px;font-weight:900;text-align:right;padding-top:14px;color:var(--mute)}
+.travel{margin:6px 0 6px 64px;font-size:12px;font-weight:800;color:var(--mute);display:flex;align-items:center;gap:6px}
+.travel::before{content:"";width:2px;height:14px;background:repeating-linear-gradient(var(--line) 0 3px,transparent 3px 6px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stats .card{padding:10px;text-align:center}
+.stats b{font-family:var(--disp);font-size:20px;font-weight:600;display:block}
+.stats small{font-size:11.5px;color:var(--mute);font-weight:800}
+.bigmoney{font-family:var(--disp);font-size:44px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.vrow{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #F0EADB}
+.vrow:last-child{border:0}
+.vic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#DDF3E6;color:#1c7a49;font-weight:900;flex:none}
+.vic.pend{background:var(--sun-l);color:#8a5a00}
+.sw{width:46px;height:28px;border-radius:999px;background:#d8d1c1;position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.sw.on{background:var(--acc)}.sw.on::after{left:21px}
+.bar{height:8px;border-radius:8px;background:#EFE9DB;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:8px}
+/* sheets / toast / push */
+.backdrop{position:absolute;inset:0;background:rgba(10,25,25,.45);z-index:70;animation:fi .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:var(--cream);border-radius:28px 28px 0 0;padding:10px 18px 26px;z-index:71;animation:su .26s cubic-bezier(.2,.9,.3,1);scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.grab{width:42px;height:5px;border-radius:5px;background:#d6cfbf;margin:0 auto 12px}
+@keyframes su{from{transform:translateY(100%)}to{transform:none}}@keyframes fi{from{opacity:0}to{opacity:1}}
+.sumrow{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;font-weight:700;border-bottom:1px dashed var(--line)}
+.sumrow:last-of-type{border:0}
+.sumrow s{color:var(--mute);margin-right:6px}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;font-family:var(--disp);font-size:22px;font-weight:600}
+.okcircle{width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:38px;margin:6px auto 12px;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:800;z-index:90;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;animation:ti .25s;box-shadow:0 12px 24px -10px rgba(0,0,0,.5)}
+@keyframes ti{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.push{position:absolute;left:10px;right:10px;top:10px;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-radius:22px;padding:12px 14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.45);display:flex;gap:10px;width:calc(100% - 20px);animation:pd .4s cubic-bezier(.2,1.2,.4,1)}
+.push img{width:38px;height:38px;border-radius:10px;flex:none}
+.push small{font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.05em;text-transform:uppercase;display:flex;justify-content:space-between}
+.push b{display:block;font-size:14.5px;margin-top:1px}
+.push span{font-size:13px;color:#445558;font-weight:600;line-height:1.3;display:block}
+@keyframes pd{from{transform:translateY(-140%)}to{transform:none}}
+.ta{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;font-weight:600;background:#fff;min-height:64px;resize:none;color:var(--ink)}
+/* responsive */
+@media (max-width:1099px){
+ .stage{grid-template-columns:1fr;justify-items:center;gap:22px;padding:24px 16px}
+ .phone-wrap{order:-1}
+ .panel{max-width:520px;justify-self:center!important}
+ .phone{height:844px}
+}
+@media (max-width:480px){
+ body{background:var(--cream)}
+ .stage{display:block;padding:0;min-height:100dvh}
+ .panel{display:none}
+ .phone-wrap{display:block;width:100%;max-width:100vw}
+ .phone{width:100%;max-width:100%;min-width:0;height:100dvh;min-height:0;border-radius:0;padding:0;box-shadow:none;background:none}
+ .island,.statusbar{display:none}
+ .screen{border-radius:0}
+ .appbar{padding-top:calc(12px + env(safe-area-inset-top))}
+ .welcome{padding-top:calc(30px + env(safe-area-inset-top))}
+ .tabbar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+ .push{top:calc(8px + env(safe-area-inset-top))}
+}
+@media (max-height:700px) and (max-width:480px){.welcome .big{font-size:30px}}
+
+.screen,#content,.pad{min-width:0}.grid3>.pick{margin:0!important}
+.pick.on .radio{border-color:var(--acc);background:var(--acc)}.pick.on .radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+
+.phone[data-role="walker"]{--acc:var(--navy);--acc-d:#14294A;--acc-l:var(--navy-l)}
+</style>
+</head>
+<body>
+<div class="stage">
+ <aside class="panel left">
+  <div class="brandrow"><img src="assets/logo.svg" alt="Pawsuite logo"><div><b>Pawsuite</b><small>Concept demo · sample data</small></div></div>
+  <p>Dog walks inside your own apartment complex. Residents book walkers already approved by their building; walkers stack walks one building at a time.</p>
+  <h3>Switch side</h3>
+  <div class="seg full" style="background:#EFE8DA"><button data-act="jump" data-v="resident:home" data-sc="resident">Resident</button><button data-act="jump" data-v="walker:jobs" data-sc="walker">Walker</button></div>
+  <h3>Jump to screen</h3>
+  <div class="jump">
+   <button data-act="jump" data-v="welcome">Choose side</button><button data-act="jump" data-v="resident:home">Resident home</button>
+   <button data-act="jump" data-v="resident:book">Book a walk</button><button data-act="jump" data-v="resident:live">Live walk</button>
+   <button data-act="jump" data-v="resident:activity">Activity</button><button data-act="jump" data-v="walker:jobs">Jobs feed</button>
+   <button data-act="jump" data-v="walker:schedule">Route</button><button data-act="jump" data-v="walker:earn">Earnings</button>
+   <button data-act="jump" data-v="walker:profile">Walker profile</button>
+  </div>
+  <h3>Trigger a push</h3>
+  <div class="pushbtns">
+   <button data-act="push" data-v="walk">🐾 “Max is on his walk”</button>
+   <button data-act="push" data-v="done">📸 Walk complete + photos</button>
+   <button data-act="push" data-v="job">🏢 New job in your building</button>
+   <button data-act="push" data-v="tip">💛 Tip received</button>
+  </div>
+  <button class="sbtn danger" data-act="reset">↻ Reset demo</button>
+ </aside>
+ <main class="phone-wrap">
+  <div class="phone" id="phone" data-role="">
+   <div class="island"></div>
+   <div class="screen">
+    <div class="statusbar"><span>5:51</span><i>5G ▮▮▮</i></div>
+    <div id="appbar" class="appbar"></div>
+    <div id="content"></div>
+    <nav id="tabbar" class="tabbar" aria-label="Tabs"></nav>
+    <div id="sheetHost"></div><div id="toastHost"></div><div id="pushHost"></div>
+   </div>
+  </div>
+ </main>
+ <aside class="panel right">
+  <span class="tagc">For property managers</span>
+  <h2 style="margin-top:12px;font-size:22px">Make pet care a building amenity</h2>
+  <ul class="pm-list">
+   <li><div class="pm-ic">🎁</div><div><b>Resident perk</b>Residents get $0 service fees and a pet-friendly amenity to market.</div></li>
+   <li><div class="pm-ic">🔐</div><div><b>Building access approvals</b>You approve every walker. Fob, lockbox and smart-lock use is logged.</div></li>
+   <li><div class="pm-ic">💸</div><div><b>Revenue share</b>The community earns a share of each walk booked by its residents.</div></li>
+  </ul>
+  <p class="fine">Sample communities (The Heights Lofts, Midtown Park Residences, Galleria Commons) and all names, prices and ratings are fictional. Concept demo · sample data.</p>
+  <p class="fine" style="margin-top:6px">Built by Lucid Path Advisory.</p>
+ </aside>
+</div>
+<script>
+
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG=n=>'assets/dog-'+n+'.svg';
+const money=n=>'$'+(Math.round(n*100)/100).toFixed(Number.isInteger(Math.round(n*100)/100)?0:2);
+const DOGS={
+ max:{id:'max',name:'Max',breed:'Goldendoodle',size:'Medium · 42 lb',age:'3 yrs',notes:['Friendly with other dogs','Loves fetch','Pulls at squirrels']},
+ luna:{id:'luna',name:'Luna',breed:'French Bulldog',size:'Small · 22 lb',age:'5 yrs',notes:['Shy with big dogs','No long hot walks','Treat-motivated']}
+};
+const LENS=[[15,'15','min',.6],[30,'30','min',1],[45,'45','min',1.4],[60,'60','min',1.75]];
+const ADDONS=[
+ {id:'feed',name:'Feeding',desc:'Meal or treat from your instructions',price:4,ic:'🍖'},
+ {id:'waste',name:'Pet waste cleanup',desc:'Balcony turf + bag-and-bin disposal',price:3,ic:'🧹'},
+ {id:'sit',name:'Pet sitting visit',desc:'Extra 20 min of play & cuddles at home',price:12,ic:'🛋️'}
+];
+const COMPLEXES=[
+ {id:'heights',name:'The Heights Lofts',area:'Fictional · Heights-style lofts',unit:'Building B · Unit 412',perk:'$0 service fees',walkers:[
+  {id:'marcus',name:'Marcus T.',rating:4.9,walks:312,p30:19,lives:'Lives in Bldg A',color:'#0F766E',bio:'Building A resident · 4 yrs walking'},
+  {id:'priya',name:'Priya N.',rating:4.8,walks:188,p30:17,lives:null,color:'#C2410C',bio:'Vet tech · approved by management'},
+  {id:'dre',name:'Dre W.',rating:5.0,walks:96,p30:21,lives:null,color:'#6D28D9',bio:'Runs & jogs for high-energy pups'}]},
+ {id:'midtown',name:'Midtown Park Residences',area:'Fictional · Midtown-style towers',unit:'Tower 2 · Unit 1108',perk:'$0 service fees',walkers:[
+  {id:'camila',name:'Camila R.',rating:4.9,walks:241,p30:20,lives:'Lives in Tower 1',color:'#BE185D',bio:'Pet-first-aid certified'},
+  {id:'jordan',name:'Jordan K.',rating:4.7,walks:140,p30:18,lives:null,color:'#1D4ED8',bio:'Evening & weekend walks'},
+  {id:'sam',name:'Sam O.',rating:4.8,walks:77,p30:17,lives:null,color:'#047857',bio:'Great with seniors & shy dogs'}]},
+ {id:'galleria',name:'Galleria Commons',area:'Fictional · Uptown-style community',unit:'Building C · Unit 207',perk:'$0 service fees',walkers:[
+  {id:'elena',name:'Elena V.',rating:5.0,walks:402,p30:22,lives:'Lives in Bldg C',color:'#B45309',bio:'Top walker · 400+ walks'},
+  {id:'tyrone',name:'Tyrone B.',rating:4.8,walks:215,p30:19,lives:null,color:'#0E7490',bio:'Lunch-break specialist'},
+  {id:'hannah',name:'Hannah L.',rating:4.9,walks:133,p30:18,lives:null,color:'#7C3AED',bio:'Puppy training basics'}]}
+];
+const ACCESS={
+ fob:{name:'Fob at concierge',desc:'Walker signs the fob out and back in at the front desk.'},
+ smart:{name:'Smart lock code',desc:'Walker gets a one-time code for each walk.'},
+ lockbox:{name:'Lockbox on door',desc:'Code shared in-app with your walker only.'},
+ lobby:{name:'Meet in the lobby',desc:'You hand off your dog in person.'}
+};
+const DAYS=(()=>{const n=new Date(),o=[];const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];for(let i=0;i<6;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);o.push({lab:i===0?'Today':i===1?'Tmrw':wd[d.getDay()],num:d.getDate(),full:(i===0?'Today':i===1?'Tomorrow':wd[d.getDay()])+', '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+' '+d.getDate()});}return o;})();
+const SLOTS=['7:30 AM','8:00 AM','12:00 PM','12:30 PM','5:30 PM','6:30 PM','7:00 PM','8:30 PM'];
+const SLOT_OFF={0:['7:30 AM','8:00 AM','12:00 PM','12:30 PM','5:30 PM'],1:['12:00 PM','7:00 PM'],2:['7:30 AM'],3:[],4:['6:30 PM'],5:['12:30 PM']};
+const toMin=t=>{const m=t.match(/(\d+):(\d+)\s*(AM|PM)/);let h=+m[1]%12;if(m[3]==='PM')h+=12;return h*60+ +m[2]};
+const fmtMin=m=>{const h=Math.floor(m/60),mm=m%60;return ((h%12)||12)+':'+String(mm).padStart(2,'0')+' '+(h>=12?'PM':'AM')};
+const ROUTE=[[40,160],[40,120],[110,120],[110,60],[180,60],[250,60],[250,120],[180,120],[180,160],[40,160]];
+const ROUTE_LEN=(()=>{let t=0;for(let i=1;i<ROUTE.length;i++)t+=Math.hypot(ROUTE[i][0]-ROUTE[i-1][0],ROUTE[i][1]-ROUTE[i-1][1]);return t})();
+function routeAt(f){let d=f*ROUTE_LEN;for(let i=1;i<ROUTE.length;i++){const a=ROUTE[i-1],b=ROUTE[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d<=l||i===ROUTE.length-1){const k=Math.min(1,d/l);return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,i]}d-=l}return ROUTE[ROUTE.length-1].concat(ROUTE.length-1)}
+function routeUpTo(f){const p=routeAt(f);const pts=ROUTE.slice(0,p[2]).concat([[p[0],p[1]]]);return pts.map(a=>a.join(',')).join(' ')}
+const WALK_START=5*60+32;
+const initialState=()=>({
+ role:null,tab:{resident:'home',walker:'jobs'},sheet:null,
+ complex:'heights',access:'fob',accessNote:'Max may bark at the door. Treats are in the jar by the shoe rack.',
+ book:{dogs:['max'],len:30,day:1,time:'8:00 AM',walker:'marcus',addons:[]},
+ upcoming:[{id:'u1',dogs:['luna'],when:'Tomorrow · 8:00 AM',len:30,walker:'Priya N.',price:17,cx:'The Heights Lofts'}],
+ p:0.62,playing:false,walkDone:false,
+ chat:[{f:'w',t:'Picked up Max from B-412 🐾 starting with a loop around the park.'},{f:'r',t:'Perfect, thank you! He loves the fountain.'},{f:'w',t:'Heading there now, he is in a great mood 😄'}],
+ actSeg:'walks',
+ past:[
+  {id:'p1',dog:'luna',dogName:'Luna',when:'Fri · 5:30 PM',walker:'Marcus T.',len:30,dist:'0.9 mi',price:19,mood:'Zen & snuffly',potty:'💧 💩',note:'Luna took the shady route and made two friends by the fountain.',tip:null},
+  {id:'p2',dog:'max',dogName:'Max',when:'Thu · 12:30 PM',walker:'Priya N.',len:45,dist:'1.6 mi',price:24,mood:'Zoomies',potty:'💧 💧 💩',note:'Extra fetch in the dog park. Water bowl refilled.',tip:5},
+  {id:'p3',dog:'max',dogName:'Max',when:'Tue · 8:00 AM',walker:'Marcus T.',len:30,dist:'1.1 mi',price:19,mood:'Happy',potty:'💧 💩',note:'Quick morning loop, no pulling today.',tip:null}],
+ pay:[{d:'Fri',t:'Walk · Luna · Marcus T.',a:19},{d:'Thu',t:'Walk · Max · Priya N. + tip',a:29},{d:'Tue',t:'Walk · Max · Marcus T.',a:19}],
+ tipSel:5,
+ serve:{heights:true,midtown:true,galleria:true},
+ jobs:[
+  {id:'j1',cx:'heights',bldg:'Building A',unit:'A-208',dog:'Biscuit',av:'biscuit',breed:'Beagle',size:'M',when:'6:00 PM',len:30,pay:19,dist:'0.2 mi',note:'Friendly, loves sniffing'},
+  {id:'j2',cx:'heights',bldg:'Building B',unit:'B-120',dog:'Waffles',av:'waffles',breed:'Golden Retriever',size:'L',when:'6:15 PM',len:30,pay:20,dist:'0.1 mi',note:'Lobby handoff'},
+  {id:'j3',cx:'heights',bldg:'Building B',unit:'B-233',dog:'Olive',av:'olive',breed:'Shiba mix',size:'S',when:'6:15 PM',len:30,pay:18,dist:'0.1 mi',note:'Fob at concierge'},
+  {id:'j4',cx:'heights',bldg:'Building B',unit:'B-306',dog:'Rex',av:'rex',breed:'Boxer mix',size:'L',when:'6:30 PM',len:30,pay:20,dist:'0.1 mi',note:'Smart-lock code'},
+  {id:'j5',cx:'midtown',bldg:'Tower 1',unit:'T1-1704',dog:'Koda',av:'koda',breed:'Siberian Husky',size:'L',when:'6:45 PM',len:45,pay:27,dist:'0.9 mi',note:'High energy · runner preferred'},
+  {id:'j6',cx:'midtown',bldg:'Tower 1',unit:'T1-905',dog:'Pepper',av:'pepper',breed:'Lab mix',size:'M',when:'6:45 PM',len:30,pay:20,dist:'0.9 mi',note:'Lobby handoff'},
+  {id:'j7',cx:'galleria',bldg:'Building C',unit:'C-310',dog:'Ziggy',av:'luna',breed:'French Bulldog',size:'S',when:'7:30 PM',len:30,pay:19,dist:'2.1 mi',note:'Short, shady route'}],
+ sel:[],
+ sched:[
+  {id:'s1',cx:'heights',bldg:'Building A',unit:'A-310',dog:'Bear',av:'olive',when:'12:30 PM',len:30,pay:19,status:'done',ci:'12:31 PM',co:'1:02 PM',access:'Fob at concierge'},
+  {id:'s2',cx:'heights',bldg:'Building B',unit:'B-412',dog:'Max',av:'max',when:'5:30 PM',len:30,pay:19,status:'active',ci:'5:32 PM',co:null,access:'Fob at concierge'}],
+ week:[62,48,71,55,90,64],
+ payouts:[{d:'Tue, Dec 8',a:312.5,k:'Weekly'},{d:'Tue, Dec 1',a:287,k:'Weekly'},{d:'Sat, Nov 28',a:46,k:'Instant'}],
+ tips:[{who:'Elena & Chris P.',dog:'Bear',a:5,when:'Today'},{who:'Aisha M.',dog:'Waffles',a:8,when:'Fri'}],
+ balance:83.5,
+ reqAccess:false
+});
+
+let S=initialState();const scrollPos={};let toastT=0,pushT=0,playT=0,replyT=0;
+const cxById=id=>COMPLEXES.find(c=>c.id===id);
+const cx=()=>cxById(S.complex);
+const SHORT={heights:['Building B','B-412'],midtown:['Tower 2','T2-1108'],galleria:['Building C','C-207']};
+const mult=len=>LENS.find(l=>l[0]===len)[3];
+const wPrice=(w,len)=>Math.round(w.p30*mult(len));
+const curWalker=()=>cx().walkers.find(w=>w.id===S.book.walker)||cx().walkers[0];
+function bookTotal(){const b=S.book,w=curWalker();const walk=wPrice(w,b.len),extra=(b.dogs.length-1)*6,add=b.addons.reduce((s,id)=>s+ADDONS.find(a=>a.id===id).price,0);return {walk,extra,add,total:walk+extra+add}}
+const initials=w=>w.name.split(' ').map(x=>x[0]).join('');
+const iniEl=(w,cls='')=>'<div class="ini '+cls+'" style="background:'+w.color+'">'+initials(w)+'</div>';
+const ME={name:'Marcus T.',color:'#1E3A5F'};
+const ICON={
+ home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5"/>',
+ pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ list:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/>',
+ route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+ dollar:'<circle cx="12" cy="12" r="9"/><path d="M14.8 9a3 3 0 0 0-2.8-1.5c-1.7 0-3 .9-3 2.3 0 3 6 1.7 6 4.6 0 1.4-1.3 2.4-3 2.4a3.2 3.2 0 0 1-3-1.700M12 6v1.500M12 16.500V18"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>'
+};
+const TABS={resident:[['home','Home','home'],['book','Book','cal'],['live','Live','pin'],['activity','Activity','receipt']],walker:[['jobs','Jobs','list'],['schedule','Route','route'],['earn','Earnings','dollar'],['profile','Profile','shield']]};
+const foot=()=>'<div class="foot">Concept demo · sample data · <a data-act="reset">Reset demo</a></div>';
+const stars=r=>'★ '+r.toFixed(1);
+
+/* ---------- Welcome ---------- */
+function vWelcome(){return '<div class="welcome">'+
+ '<div class="brandrow"><img src="assets/logo.svg" alt="Pawsuite logo"><div><b>Pawsuite</b><small>Dog walks for apartment living</small></div></div>'+
+ '<div class="big">Walks that come <em>to your door.</em></div>'+
+ '<div class="sub" style="font-size:15px">Verified walkers who already know your building, keys and elevator included.</div>'+
+ '<div class="dogrow">'+['max','luna','biscuit','koda','waffles'].map(n=>'<img src="'+IMG(n)+'" alt="">').join('')+'</div>'+
+ '<div class="kicker" style="margin-top:14px">Choose your side</div>'+
+ '<button class="side" data-act="pick" data-v="resident"><div class="ic" style="background:var(--teal-l)">🏠</div><div><b>I’m a Resident</b><span>Book trusted walkers in your own complex</span></div><div class="go">›</div></button>'+
+ '<button class="side" data-act="pick" data-v="walker"><div class="ic" style="background:var(--navy-l)">🦮</div><div><b>I’m a Walker</b><span>Stack walks across buildings and earn more</span></div><div class="go">›</div></button>'+
+ '<div class="foot">Concept demo · sample data</div></div>'}
+
+/* ---------- Resident ---------- */
+function dogCard(d){return '<div class="card"><div class="row"><img class="av lg" src="'+IMG(d.id)+'" alt="'+d.name+'"><div class="grow"><div class="t1" style="font-size:19px;font-family:var(--disp)">'+d.name+'</div><div class="t2">'+d.breed+' · '+d.size+'</div><div class="t2">'+d.age+' old</div></div></div><div class="chips">'+d.notes.map(n=>'<span class="chip">'+n+'</span>').join('')+'</div></div>'}
+function vHome(){const c=cx(),u=S.upcoming[0];
+ return '<div class="pad"><div class="kicker">Good evening, Jordan 👋</div>'+
+ '<button class="row" data-act="sheet" data-v="complex" style="margin-top:2px"><h1>'+c.name+'</h1><span style="font-size:22px;color:var(--teal);margin-left:2px">⌄</span></button>'+
+ '<div class="chips" style="margin-top:6px"><span class="pill">📍 '+c.unit+'</span><span class="pill green">✓ Partner community</span></div>'+
+ (!S.walkDone?'<div class="hero" style="margin-top:14px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase"><span class="pulse"></span>Walk in progress</div><div class="row" style="margin-top:8px"><img class="av" src="'+IMG('max')+'" alt="Max"><div class="grow"><div style="font-family:var(--disp);font-size:20px;font-weight:600">Max is on his walk 🐾</div><div class="t2">with Marcus T. · '+Math.round(S.p*30)+' min in</div></div></div><button class="btn block" style="margin-top:12px" data-act="tab" data-v="live">Track live</button></div>'
+  :'<div class="card" style="margin-top:14px;background:var(--teal-l)"><div class="row"><div style="font-size:28px">🏠</div><div class="grow"><div class="t1">Max is home safe</div><div class="t2">Report card and photos are ready.</div></div><button class="btn sm" data-act="tab" data-v="activity">View</button></div></div>')+
+ '<div class="sec"><div class="sechead"><h2>Next walk</h2><a data-act="tab" data-v="book">Book another</a></div><div class="card"><div class="row"><img class="av" src="'+IMG(u.dogs[0])+'" alt=""><div class="grow"><div class="t1">'+u.when+'</div><div class="t2">'+u.dogs.map(d=>DOGS[d].name).join(' & ')+' · '+u.len+' min · '+u.walker+'</div></div><span class="pill">'+money(u.price)+'</span></div><div class="row" style="margin-top:12px;gap:8px"><button class="btn ghost sm grow" data-act="toast" data-v="Reschedule request sent to '+esc(u.walker)+'">Reschedule</button><button class="btn ghost sm grow" data-act="tab" data-v="live">Message walker</button></div></div></div>'+
+ '<div class="sec"><div class="sechead"><h2>Your dogs</h2><a data-act="toast" data-v="Add-a-dog form (concept)">+ Add dog</a></div><div class="snap">'+Object.values(DOGS).map(dogCard).join('')+'</div></div>'+
+ '<div class="sec"><div class="sechead"><h2>Door &amp; key handoff</h2><a data-act="sheet" data-v="access">Edit</a></div><div class="card"><div class="row"><div class="vic" style="background:var(--sun-l);color:#8a5a00">🔑</div><div class="grow"><div class="t1">'+ACCESS[S.access].name+'</div><div class="t2">'+ACCESS[S.access].desc+'</div></div></div><div class="accessnote">“'+esc(S.accessNote)+'”</div></div></div>'+
+ '<div class="sec"><div class="card perk"><div class="row between"><h2 style="font-size:16px">🏢 '+c.name+' partners with Pawsuite</h2></div><ul style="padding:0"><li>🎁 Resident perk: <b>$0 service fees</b> on every walk</li><li>✅ Every walker is approved by building management</li><li>🔐 Access is logged: fob, lockbox or smart lock</li></ul><div class="fine" style="margin-top:8px">The community earns a revenue share on each walk.</div></div></div>'+
+ foot()+'</div>'}
+
+function vBook(){const b=S.book,c=cx(),w=curWalker(),t=bookTotal(),off=SLOT_OFF[b.day]||[];
+ return '<div class="pad" style="padding-bottom:0"><div class="kicker">Book a walk</div><h1>Who’s walking?</h1><div class="sub">Walkers shown are verified at <b>'+c.name+'</b>.</div>'+
+ '<div class="sec"><h2>Dog</h2><div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:8px">'+Object.values(DOGS).map(d=>'<button class="pick '+(b.dogs.includes(d.id)?'on':'')+'" data-act="dog" data-v="'+d.id+'" style="margin:0"><img class="av sm" src="'+IMG(d.id)+'" alt=""><div class="grow"><div class="t1">'+d.name+'</div><div class="t2">'+d.size.split(' · ')[0]+'</div></div><div class="chk"></div></button>').join('')+'</div>'+(b.dogs.length>1?'<div class="t2" style="margin-top:6px">Second dog on the same walk: +$6</div>':'')+'</div>'+
+ '<div class="sec"><h2>Length</h2><div class="grid4" style="margin-top:8px">'+LENS.map(l=>'<button class="opt '+(b.len===l[0]?'on':'')+'" data-act="len" data-v="'+l[0]+'"><b style="font-size:19px;font-family:var(--disp)">'+l[1]+'</b><small>min · '+money(wPrice(w,l[0]))+'</small></button>').join('')+'</div></div>'+
+ '<div class="sec"><h2>Date &amp; time</h2><div class="days" style="margin-top:8px">'+DAYS.map((d,i)=>'<button class="opt '+(b.day===i?'on':'')+'" data-act="day" data-v="'+i+'"><small>'+d.lab+'</small><b>'+d.num+'</b></button>').join('')+'</div><div class="grid3" style="margin-top:8px">'+SLOTS.map(s=>'<button class="opt '+(b.time===s?'on':'')+' '+(off.includes(s)?'dis':'')+'" data-act="time" data-v="'+s+'">'+s+'</button>').join('')+'</div></div>'+
+ '<div class="sec"><div class="sechead"><h2>Walker</h2><span class="pill green">✓ Verified at your complex</span></div>'+c.walkers.map(x=>'<button class="pick '+(b.walker===x.id?'on':'')+'" data-act="walker" data-v="'+x.id+'" style="display:flex">'+iniEl(x)+'<div class="grow"><div class="t1">'+x.name+' <span style="color:#E0A100;font-size:12.5px">'+stars(x.rating)+'</span></div><div class="t2">'+x.walks+' walks · '+x.bio+'</div>'+(x.lives?'<div style="margin-top:5px"><span class="pill coral">🏠 '+x.lives+'</span></div>':'')+'</div><div style="text-align:right"><div style="font-family:var(--disp);font-size:19px;font-weight:600">'+money(wPrice(x,b.len))+'</div><div class="radio" style="margin:6px 0 0 auto"></div></div></button>').join('')+'</div>'+
+ '<div class="sec"><h2>Add-ons</h2><div style="margin-top:8px">'+ADDONS.map(a=>'<button class="pick '+(b.addons.includes(a.id)?'on':'')+'" data-act="addon" data-v="'+a.id+'" style="display:flex"><div style="font-size:24px;width:34px;text-align:center">'+a.ic+'</div><div class="grow"><div class="t1">'+a.name+'</div><div class="t2">'+a.desc+'</div></div><div class="t1">+'+money(a.price)+'</div><div class="chk"></div></button>').join('')+'</div></div></div>'+
+ '<div class="stickybar" style="margin-top:8px"><div class="tot"><small>Total</small>'+money(t.total)+'</div><button class="btn block grow" data-act="sheet" data-v="review" '+(b.time&&!off.includes(b.time)?'':'disabled')+'>Review &amp; book</button></div>'}
+
+function mapSVG(){const p=S.p,pt=routeAt(p);const mk=(f,e,col)=>{if(p<f)return '';const q=routeAt(f);return '<g transform="translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+')"><circle r="10" fill="#fff" stroke="'+col+'" stroke-width="2.5"/><text y="4.5" font-size="12" text-anchor="middle">'+e+'</text></g>'};
+ let blocks='';const xs=[0,40,110,180,250,290],ys=[0,60,120,160,200];
+ for(let i=0;i<5;i++)for(let j=0;j<4;j++){const x=xs[i]+6,y=ys[j]+6,w=xs[i+1]-xs[i]-12,h=ys[j+1]-ys[j]-12;if(j===3)continue;const park=(i===2&&j===0)||(i===3&&j===1);blocks+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+(park?'#CDE8C6':'#E7E1D2')+'"/>';}
+ let roads='';[40,110,180,250].forEach(x=>roads+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="200" />');[60,120,160].forEach(y=>roads+='<line x1="0" y1="'+y+'" x2="290" y2="'+y+'" />');
+ const done=p>=1;
+ return '<svg viewBox="0 0 290 200" role="img" aria-label="Walk route map"><rect width="290" height="200" fill="#F3EFE4"/><path d="M0 184 C60 170 120 196 180 182 S260 176 290 186 V200 H0z" fill="#BFE0EA"/>'+blocks+'<g stroke="#fff" stroke-width="10">'+roads+'</g>'+
+ '<text x="145" y="32" font-size="7.5" font-weight="800" fill="#4d8a4a" text-anchor="middle">Founders Green</text><text x="215" y="96" font-size="7" font-weight="800" fill="#4d8a4a" text-anchor="middle">Fountain Park</text><text x="30" y="192" font-size="6.5" font-weight="800" fill="#4a8aa3">Bayou trail</text>'+
+ '<polyline points="'+ROUTE.map(a=>a.join(',')).join(' ')+'" fill="none" stroke="#A9BDB9" stroke-width="3.5" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round"/>'+
+ '<polyline points="'+routeUpTo(p)+'" fill="none" stroke="#0F766E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+
+ '<g transform="translate(40 160)"><rect x="-11" y="-11" width="22" height="22" rx="7" fill="#FF7A59" stroke="#fff" stroke-width="2.5"/><text y="4.5" font-size="12" text-anchor="middle">🏠</text></g>'+
+ mk(.30,'💧','#3B82C4')+mk(.45,'📸','#FFC857')+mk(.55,'💩','#8B5E3C')+
+ (done?'':'<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="10" fill="none" stroke="#0F766E" stroke-width="2"><animate attributeName="r" values="10;22" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="1.6s" repeatCount="indefinite"/></circle>')+
+ '<g transform="translate('+(done?40:pt[0].toFixed(1))+' '+(done?160:pt[1].toFixed(1))+')"><circle r="11" fill="#0F766E" stroke="#fff" stroke-width="3"/><text y="4" font-size="10.5" font-weight="900" fill="#fff" text-anchor="middle">M</text></g></svg>'}
+function mapHTML(){const mi=(S.p*0.9).toFixed(2);return '<div class="map">'+mapSVG()+'<div class="maplabel">'+(S.p>=1?'🏠 Dropped off':'🐾 Walking · '+Math.round(S.p*30)+' of 30 min')+'</div><div class="mapstat"><span>'+mi+' mi</span><span>'+Math.round(S.p*1900)+' steps</span></div></div>'}
+function statusHTML(){const p=S.p,t=f=>fmtMin(WALK_START+Math.round(f*30));
+ const rows=[['📍','Picked up','B-412 · '+t(0),0],['🚶','Walking',p>=1?'Loop complete':Math.round(p*30)+' min in · Founders Green loop',.02],['💧','Pee break','near Fountain Park · '+t(.3),.30],['📸','Photo update','sent · '+t(.45),.45],['💩','Poop break','bag disposed ✓ · '+t(.55),.55],['🏠','Dropped off','Door locked ✓ · '+t(1),1]];
+ return '<ul class="tl">'+rows.map((r,i)=>{const dn=i===1?p>=1:p>=r[3];const ac=i===1&&p>=.02&&p<1;return '<li class="'+(dn?'done':ac?'act':'')+'"><div class="d">'+(dn?'✓':r[0])+'</div><div>'+r[1]+'<small>'+(dn||ac?r[2]:'Up next')+'</small></div></li>'}).join('')+'</ul>'}
+function chatHTML(){return '<div class="chat">'+S.chat.map(m=>'<div class="msg '+m.f+'">'+esc(m.t)+'</div>').join('')+'</div>'}
+function vLive(){const done=S.p>=1;
+ return '<div class="pad"><div class="kicker">'+(done?'Walk complete':'Live walk')+'</div><h1>'+(done?'Max is home 🏠':'Max is out with Marcus')+'</h1><div class="sub">'+(done?'Dropped off and door locked. Report card is ready.':'Started 5:32 PM · 30 min · The Heights Lofts')+'</div>'+
+ '<div class="sec" style="margin-top:14px" id="mapWrap">'+mapHTML()+'</div>'+
+ '<div class="row" style="margin-top:10px;gap:8px"><button class="btn sm grow" data-act="play" id="playBtn">'+(S.playing?'⏸ Pause demo':done?'↺ Replay walk':'▶ Play demo walk')+'</button><button class="btn ghost sm" data-act="toast" data-v="Calling Marcus T. (concept)">📞 Call</button></div>'+
+ '<div class="sec"><div class="card" id="statusWrap">'+statusHTML()+'</div></div>'+
+ '<div class="sec" id="photoWrap">'+photoHTML()+'</div>'+
+ '<div class="sec"><div class="sechead"><h2>Chat with Marcus</h2></div><div class="card"><div id="chatWrap">'+chatHTML()+'</div><div class="quick">'+['Thanks! 🙏','Treat in the jar','Any pulling?'].map(q=>'<button data-act="quick" data-v="'+q+'">'+q+'</button>').join('')+'</div><div class="chatin"><input id="chatIn" placeholder="Message Marcus…" autocomplete="off" aria-label="Message"><button class="btn sm" data-act="send">Send</button></div></div></div>'+
+ (done?'<button class="btn block" style="margin-top:14px" data-act="sheet" data-v="report" data-a="p0">View report card &amp; tip</button>':'')+foot()+'</div>'}
+function photoHTML(){return S.p>=.45?'<div class="sechead"><h2>Photo update</h2><span class="pill gray">'+fmtMin(WALK_START+14)+'</span></div><div class="photo"><img src="assets/photo-walk.svg" alt="Max on his walk"><div class="cap">Max found the good stick 🌳</div></div>':''}
+function vActivity(){const seg='<div class="seg full" style="margin-top:12px"><button class="'+(S.actSeg==='walks'?'on':'')+'" data-act="aseg" data-v="walks">Walks</button><button class="'+(S.actSeg==='pay'?'on':'')+'" data-act="aseg" data-v="pay">Payments</button></div>';let body='';
+ if(S.actSeg==='walks'){body='<div class="sec"><h2>Upcoming</h2><div style="margin-top:8px">'+S.upcoming.map(u=>'<div class="card"><div class="row"><img class="av sm" src="'+IMG(u.dogs[0])+'" alt=""><div class="grow"><div class="t1">'+u.when+'</div><div class="t2">'+u.dogs.map(d=>DOGS[d].name).join(' & ')+' · '+u.len+' min · '+u.walker+'</div></div><span class="pill green">Confirmed</span></div></div>').join('')+'</div></div><div class="sec"><h2>Past walks</h2><div style="margin-top:8px">'+S.past.map((w,i)=>'<button class="card row" style="width:100%" data-act="sheet" data-v="report" data-a="p'+i+'"><img class="av sm" src="'+IMG(w.dog)+'" alt=""><div class="grow"><div class="t1">'+w.dogName+' · '+w.len+' min</div><div class="t2">'+w.when+' · '+w.walker+'</div></div><div style="text-align:right"><div class="t1">'+money(w.price)+'</div><div class="t2" style="color:var(--teal);font-weight:800">'+(w.tip?'Tipped '+money(w.tip):'Report ›')+'</div></div></button>').join('')+'</div></div>'}
+ else{body='<div class="card sec row"><div class="vic" style="background:var(--navy-l);color:var(--navy)">💳</div><div class="grow"><div class="t1">Visa •• 4821</div><div class="t2">Default payment · charged after each walk</div></div><a class="link" data-act="toast" data-v="Payment methods (concept)">Edit</a></div><div class="card perk"><div class="t1">🎁 Partner perk active</div><div class="t2" style="color:#7a5a10">Service fees waived at '+cx().name+'. You’ve saved $4.50 so far.</div></div><div class="sec"><h2>Receipts</h2><div class="card" style="margin-top:8px;padding:4px 14px">'+S.pay.map(r=>'<div class="vrow"><div class="grow"><div class="t1" style="font-size:14px">'+r.t+'</div><div class="t2">'+r.d+'</div></div><div class="t1">'+money(r.a)+'</div></div>').join('')+'</div></div>'}
+ return '<div class="pad"><div class="kicker">Account</div><h1>Activity</h1>'+seg+body+foot()+'</div>'}
+
+/* ---------- Walker ---------- */
+function groupJobs(){const open=S.jobs.filter(j=>S.serve[j.cx]);return COMPLEXES.map(c=>({c,jobs:open.filter(j=>j.cx===c.id)})).filter(g=>g.jobs.length)}
+function selInfo(){const j=S.jobs.filter(x=>S.sel.includes(x.id));const pay=j.reduce((s,x)=>s+x.pay,0),bonus=Math.max(0,j.length-1)*3;return {j,pay,bonus,n:j.length}}
+function jobCard(j){const on=S.sel.includes(j.id);return '<div class="job '+(on?'on':'')+'" data-act="jsel" data-id="'+j.id+'" role="button"><div class="chk"></div><img class="av sm" src="'+IMG(j.av)+'" alt=""><div class="grow"><div class="t1">'+j.dog+' <span class="t2" style="display:inline">· '+j.size+'</span></div><div class="t2">'+j.unit+' · '+(j.day||'')+j.when+' · '+j.len+'m</div>'+(j.direct?'<span class="pill coral" style="margin-top:4px">⭐ Requested you</span>':'<div class="t2">'+j.note+'</div>')+'</div><div class="pay">'+money(j.pay)+'<small>'+j.dist+'</small><button class="btn sm" style="margin-top:4px;padding:6px 11px" data-act="accept" data-id="'+j.id+'">Accept</button></div></div>'}
+function vJobs(){const g=groupJobs(),n=g.reduce((s,x)=>s+x.jobs.length,0);const si=selInfo();
+ return '<div class="pad" style="padding-bottom:0"><div class="kicker">Hi Marcus · '+stars(4.9)+'</div><h1>Open walks</h1><div class="sub">'+n+' requests in '+g.length+' communities near you</div>'+
+ '<div class="tip-banner"><b>🏢 Stack walks, skip the commute</b><span>Tap 2+ dogs in the same building to batch them. You earn a stack bonus and stay under one roof.</span></div>'+
+ g.map(x=>{const bl=[...new Set(x.jobs.map(j=>j.bldg))];return '<div class="grp"><div class="grphead"><div><h2>'+x.c.name+'</h2><div class="t2">'+x.jobs[0].dist+' away · '+x.jobs.length+' open</div></div><span class="pill green">✓ Access approved</span></div>'+bl.map(b=>{const js=x.jobs.filter(j=>j.bldg===b);return '<div class="bhead"><span>'+b+'</span><span>'+js.length+' walk'+(js.length>1?'s':'')+(js.length>1?' · stackable':'')+'</span></div>'+js.map(jobCard).join('')}).join('')+'</div>'}).join('')+
+ (n===0?'<div class="card" style="margin-top:16px;text-align:center"><div style="font-size:30px">🎉</div><div class="t1">You’re all caught up</div><div class="t2">New walks will appear here. Try “New job” push on the left.</div></div>':'')+foot()+'</div>'+
+ (si.n?'<div class="batchbar"><div class="grow"><b>'+(si.n>1?'Batch · '+si.n+' walks':'1 walk selected')+'</b><small>'+si.j[0].bldg+' · '+money(si.pay)+(si.bonus?' + '+money(si.bonus)+' stack bonus':'')+(si.n>1?' · saves ~'+(si.n-1)*6+' min':'')+'</small></div><button class="btn" data-act="acceptSel">'+(si.n>1?'Accept all':'Accept')+'</button></div>':'')}
+function vSched(){const s=[...S.sched].sort((a,b)=>toMin(a.when)-toMin(b.when));const left=s.filter(x=>x.status!=='done');const earn=left.reduce((a,x)=>a+x.pay,0);
+ let h='<div class="pad"><div class="kicker">Today · '+s.length+' stops</div><h1>Your route</h1><div class="sub">'+(left.length?left.length+' to go · '+money(earn)+' still to earn':'All done for now — nice work! 🎉')+'</div><div class="sec">';
+ s.forEach((x,i)=>{const prev=s[i-1];if(prev){h+='<div class="travel">'+(prev.bldg===x.bldg&&prev.cx===x.cx?'Same building · 2 min':prev.cx===x.cx?'Across the courtyard · 4 min':'Drive · 8 min')+'</div>'}
+  h+='<div class="stop"><div class="tm">'+x.when.replace(' ','<br>')+'</div><div class="card" style="margin:0"><div class="row"><img class="av sm" src="'+IMG(x.av)+'" alt=""><div class="grow"><div class="t1">'+x.dog+' · '+x.len+' min</div><div class="t2">'+cxById(x.cx).name+' · '+x.unit+'</div></div><div class="t1">'+money(x.pay)+'</div></div><div class="chips" style="margin-top:8px"><span class="chip">🔑 '+x.access+'</span>'+(x.status==='done'?'<span class="chip" style="background:#DDF3E6">✓ '+x.ci+' – '+x.co+'</span>':x.status==='active'?'<span class="chip" style="background:var(--coral-l)">● In progress since '+x.ci+'</span>':'')+'</div>'+
+  (x.status==='pending'?'<button class="btn block" style="margin-top:10px" data-act="checkin" data-id="'+x.id+'">Check in at door</button>':x.status==='active'?'<div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" data-act="photo">📸 Photo</button><button class="btn grow" data-act="checkout" data-id="'+x.id+'">Check out</button></div>':'')+'</div></div>'});
+ return h+'</div>'+foot()+'</div>'}
+const DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function todayEarn(){return S.sched.filter(x=>x.status==='done').reduce((a,x)=>a+x.pay,0)+S.tips.filter(t=>t.when==='Today').reduce((a,t)=>a+t.a,0)}
+function weekTotal(){return S.week.reduce((a,b)=>a+b,0)+todayEarn()+S.tips.filter(t=>t.when!=='Today').reduce((a,t)=>a+t.a,0)}
+function chartSVG(){const v=S.week.concat([todayEarn()]);const mx=Math.max(100,...v)*1.15;let s='<svg viewBox="0 0 330 160" role="img" aria-label="Weekly earnings chart">';
+ [0,.5,1].forEach(f=>s+='<line x1="8" x2="322" y1="'+(128-f*100)+'" y2="'+(128-f*100)+'" stroke="#EFE9DB" stroke-width="1"/>');
+ v.forEach((a,i)=>{const h=a/mx*100,x=14+i*44,t=i===6;s+='<rect x="'+x+'" y="'+(128-h)+'" width="30" height="'+Math.max(h,2)+'" rx="9" fill="'+(t?'#FF7A59':'#1E3A5F')+'" opacity="'+(t?1:.88)+'"/><text x="'+(x+15)+'" y="'+(122-h)+'" font-size="10.5" font-weight="800" text-anchor="middle" fill="#14282B">$'+Math.round(a)+'</text><text x="'+(x+15)+'" y="147" font-size="11" font-weight="800" text-anchor="middle" fill="'+(t?'#E85F3C':'#6B7C7F')+'">'+(t?'Today':DAYN[i])+'</text>'});
+ return s+'</svg>'}
+function vEarn(){const wk=weekTotal();const walks=24+S.sched.filter(x=>x.status==='done').length;
+ return '<div class="pad"><div class="kicker">This week · Dec 7 – 13</div><div class="bigmoney" style="margin-top:4px">'+money(wk)+'</div><div class="sub">'+walks+' walks · avg '+money(wk/walks)+' per walk</div>'+
+ '<div class="card" style="margin-top:12px;padding:12px 8px 6px">'+chartSVG()+'</div>'+
+ '<div class="card sec" style="background:var(--ink);color:#fff"><div class="row"><div class="grow"><div style="font-size:12px;font-weight:800;opacity:.7;letter-spacing:.06em;text-transform:uppercase">Available now</div><div style="font-family:var(--disp);font-size:30px;font-weight:600">'+money(S.balance)+'</div></div><button class="btn" style="background:var(--coral);box-shadow:none" data-act="cash">⚡ Instant payout</button></div><div class="t2" style="color:rgba(255,255,255,.65);margin-top:6px">Next weekly deposit Tue, Dec 15 · Checking •• 2210</div></div>'+
+ '<div class="stats"><div class="card"><b>'+money(S.tips.reduce((a,t)=>a+t.a,0))+'</b><small>Tips</small></div><div class="card"><b>4.9</b><small>Rating</small></div><div class="card"><b>'+walks+'</b><small>Walks</small></div></div>'+
+ '<div class="sec"><h2>Recent tips 💛</h2><div class="card" style="margin-top:8px;padding:4px 14px">'+S.tips.map(t=>'<div class="vrow"><div class="vic" style="background:var(--sun-l)">💛</div><div class="grow"><div class="t1" style="font-size:14px">'+t.who+'</div><div class="t2">'+t.dog+' · '+t.when+'</div></div><div class="t1">+'+money(t.a)+'</div></div>').join('')+'</div></div>'+
+ '<div class="sec"><h2>Payouts</h2><div class="card" style="margin-top:8px;padding:4px 14px">'+S.payouts.map(p=>'<div class="vrow"><div class="grow"><div class="t1" style="font-size:14px">'+p.d+'</div><div class="t2">'+p.k+' deposit</div></div><div class="t1">'+money(p.a)+'</div><span class="pill green">Paid</span></div>').join('')+'</div></div>'+foot()+'</div>'}
+function vProfile(){const ver=[['Background check','Cleared · Oct 2026'],['ID & selfie match','Verified · Pawsuite Trust'],['Liability insurance','$1M · partner-backed'],['Pet first-aid certified','Valid through Aug 2027']];
+ return '<div class="pad"><div class="row" style="gap:14px"><div class="ini lg" style="background:'+ME.color+'">MT</div><div class="grow"><h1 style="font-size:25px">Marcus T.</h1><div class="t2">Lives at The Heights Lofts · Bldg A</div><div class="chips" style="margin-top:6px"><span class="pill sun">★ 4.9 · 312 walks</span><span class="pill green">Top walker</span></div></div></div>'+
+ '<div class="sec"><div class="sechead"><h2>Verification</h2><span class="pill green">All clear</span></div><div class="card" style="padding:4px 14px">'+ver.map(v=>'<div class="vrow"><div class="vic">✓</div><div class="grow"><div class="t1" style="font-size:14px">'+v[0]+'</div><div class="t2">'+v[1]+'</div></div></div>').join('')+'</div></div>'+
+ '<div class="sec"><div class="sechead"><h2>Communities you serve</h2></div><div class="card" style="padding:4px 14px">'+COMPLEXES.map(c=>'<div class="vrow"><div class="vic">🔐</div><div class="grow"><div class="t1" style="font-size:14px">'+c.name+'</div><div class="t2">Access approved by property manager</div></div><button class="sw '+(S.serve[c.id]?'on':'')+'" data-act="serve" data-v="'+c.id+'" aria-label="Serve '+c.name+'"></button></div>').join('')+
+ '<div class="vrow"><div class="vic pend">⏳</div><div class="grow"><div class="t1" style="font-size:14px">Memorial Row Flats</div><div class="t2">'+(S.reqAccess?'Pending manager review':'Not yet approved')+'</div></div>'+(S.reqAccess?'<span class="pill sun">Pending</span>':'<button class="btn ghost sm" data-act="reqAccess">Request</button>')+'</div></div></div>'+
+ '<div class="sec"><h2>Rating</h2><div class="card" style="margin-top:8px">'+[['5★',92],['4★',6],['3★',2]].map(r=>'<div class="row" style="gap:10px;margin-top:6px"><span class="t2" style="width:22px">'+r[0]+'</span><div class="bar"><i style="width:'+r[1]+'%"></i></div><span class="t2" style="width:30px;text-align:right">'+r[1]+'%</span></div>').join('')+'<div class="accessnote">“Marcus knows our building and Max adores him.” — Jordan L.</div></div></div>'+foot()+'</div>'}
+
+/* ---------- Sheets ---------- */
+function sheetHTML(){const sh=S.sheet;if(!sh)return '';let b='';
+ if(sh.n==='complex'){b='<h2>Choose your community</h2><div class="sub" style="margin-bottom:10px">Walkers shown are approved at the community you pick.</div>'+COMPLEXES.map(c=>'<button class="pick '+(S.complex===c.id?'on':'')+'" data-act="setcx" data-v="'+c.id+'" style="display:flex"><div class="vic" style="background:var(--teal-l);color:var(--teal)">🏢</div><div class="grow"><div class="t1">'+c.name+'</div><div class="t2">'+c.unit+' · '+c.area+'</div></div><div class="radio"></div></button>').join('')+'<button class="btn ghost block" style="margin-top:12px" data-act="toast" data-v="We’ll ask your property manager to join (concept)">My complex isn’t listed</button>'}
+ if(sh.n==='access'){b='<h2>Door &amp; key handoff</h2><div class="sub" style="margin-bottom:10px">Only your assigned walker sees this.</div>'+Object.entries(ACCESS).map(([k,v])=>'<button class="pick '+(S.access===k?'on':'')+'" data-act="setaccess" data-v="'+k+'" style="display:flex"><div class="grow"><div class="t1">'+v.name+'</div><div class="t2">'+v.desc+'</div></div><div class="radio"></div></button>').join('')+'<div class="t1" style="margin-top:12px;font-size:14px">Note for your walker</div><textarea class="ta" id="noteIn" style="margin-top:6px">'+esc(S.accessNote)+'</textarea><button class="btn block" style="margin-top:12px" data-act="saveaccess">Save instructions</button>'}
+ if(sh.n==='review'){const bk=S.book,w=curWalker(),t=bookTotal(),d=DAYS[bk.day];b='<h2>Review your booking</h2><div style="margin-top:8px">'+
+  '<div class="sumrow"><span>Dog'+(bk.dogs.length>1?'s':'')+'</span><span>'+bk.dogs.map(x=>DOGS[x].name).join(' & ')+'</span></div><div class="sumrow"><span>Where</span><span>'+cx().name+'</span></div><div class="sumrow"><span>When</span><span>'+d.full+' · '+bk.time+'</span></div><div class="sumrow"><span>Walker</span><span>'+w.name+' ('+stars(w.rating)+')</span></div>'+
+  '<div class="sumrow"><span>'+bk.len+'-min walk</span><span>'+money(t.walk)+'</span></div>'+(t.extra?'<div class="sumrow"><span>Second dog</span><span>'+money(t.extra)+'</span></div>':'')+bk.addons.map(id=>{const a=ADDONS.find(x=>x.id===id);return '<div class="sumrow"><span>'+a.name+'</span><span>'+money(a.price)+'</span></div>'}).join('')+
+  '<div class="sumrow"><span>Service fee <span class="pill sun">Partner perk</span></span><span><s>$1.50</s>$0</span></div></div><div class="total"><span>Total</span><span>'+money(t.total)+'</span></div><div class="t2">Visa •• 4821 · charged after the walk · 🔑 '+ACCESS[S.access].name+'</div><button class="btn block" style="margin-top:14px" data-act="confirm">Confirm booking</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Back</button>'}
+ if(sh.n==='done'){const bk=sh.a;b='<div style="text-align:center"><div class="okcircle">✓</div><h1 style="font-size:26px">You’re booked!</h1><div class="sub" style="margin:6px 8px 14px">'+bk.walker+' will pick up '+bk.dogs+' · '+bk.when+'. We’ll send a push when the walk starts.</div><div class="card" style="text-align:left"><div class="row"><img class="av sm" src="'+IMG(bk.av)+'" alt=""><div class="grow"><div class="t1">'+bk.when+'</div><div class="t2">'+bk.len+' min · '+bk.cx+'</div></div><span class="pill green">Confirmed</span></div></div><button class="btn block" style="margin-top:14px" data-act="gohome">View on Home</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Done</button></div>'}
+ if(sh.n==='report'){const i=+sh.a.slice(1),w=S.past[i];if(!w){return ''}b='<div class="row"><img class="av lg" src="'+IMG(w.dog)+'" alt=""><div class="grow"><div class="kicker">Report card</div><h1 style="font-size:24px">'+w.dogName+'’s walk</h1><div class="t2">'+w.when+' · '+w.walker+'</div></div></div><div class="stats"><div class="card"><b>'+w.dist+'</b><small>Distance</small></div><div class="card"><b>'+w.len+'m</b><small>Duration</small></div><div class="card"><b style="font-size:17px;padding-top:3px">'+w.potty+'</b><small>Potty</small></div></div><div class="chips"><span class="chip">😄 '+w.mood+'</span><span class="chip">💧 Water offered</span><span class="chip">🔒 Door locked</span></div><div class="accessnote">“'+esc(w.note)+'”</div><div class="photo" style="margin-top:10px"><img src="assets/photo-walk.svg" alt="Walk photo"></div>'+
+  (w.tip?'<div class="card" style="margin-top:12px;text-align:center;background:var(--sun-l)"><div class="t1">💛 You tipped '+w.walker+' '+money(w.tip)+'</div></div>':'<div class="t1" style="margin-top:14px">Say thanks with a tip</div><div class="grid4" style="margin-top:8px">'+[3,5,8,12].map(a=>'<button class="opt '+(S.tipSel===a?'on':'')+'" data-act="tipsel" data-v="'+a+'">$'+a+'</button>').join('')+'</div><button class="btn coral block" style="margin-top:12px" data-act="tip" data-a="'+sh.a+'">Send $'+S.tipSel+' tip</button>')+'<button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Close</button>'}
+ return '<div class="backdrop" data-act="closesheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>'+b+'</div>'}
+
+/* ---------- Render ---------- */
+function render(){const sc=$('#content');if(sc&&S._key)scrollPos[S._key]=sc.scrollTop;
+ const r=S.role,tab=r?S.tab[r]:'welcome',key=(r||'w')+':'+tab;S._key=key;
+ $('#phone').dataset.role=r||'';
+ $('#appbar').innerHTML=r?'<div class="logo"><img src="assets/logo.svg" alt="">Pawsuite</div><div class="seg" role="tablist" aria-label="Switch side"><button class="'+(r==='resident'?'on':'')+'" data-act="role" data-v="resident">Resident</button><button class="'+(r==='walker'?'on':'')+'" data-act="role" data-v="walker">Walker</button></div>':'';
+ $('#tabbar').innerHTML=r?TABS[r].map(t=>'<button class="tab '+(tab===t[0]?'on':'')+'" data-act="tab" data-v="'+t[0]+'"><svg viewBox="0 0 24 24">'+ICON[t[2]]+'</svg>'+t[1]+(r==='resident'&&t[0]==='live'&&!S.walkDone?'<span class="dot"></span>':'')+(r==='walker'&&t[0]==='jobs'&&S.jobs.filter(j=>S.serve[j.cx]).length?'':'')+'</button>').join(''):'';
+ $('#tabbar').style.display=r?'':'none';$('#appbar').style.display=r?'':'none';
+ const V={welcome:vWelcome,home:vHome,book:vBook,live:vLive,activity:vActivity,jobs:vJobs,schedule:vSched,earn:vEarn,profile:vProfile};
+ $('#content').innerHTML=V[tab]();
+ $('#content').scrollTop=scrollPos[key]||0;
+ $('#sheetHost').innerHTML=sheetHTML();
+ document.querySelectorAll('[data-sc]').forEach(b=>b.classList.toggle('on',b.dataset.sc===(r||'')));
+ if(!r)document.querySelectorAll('[data-sc]').forEach(b=>b.classList.remove('on'));
+ clearInterval(playT);if(S.playing&&tab==='live')startPlay();else if(S.playing){S.playing=false}
+}
+function toast(m){clearTimeout(toastT);$('#toastHost').innerHTML='<div class="toast" role="status">'+esc(m)+'</div>';toastT=setTimeout(()=>{$('#toastHost').innerHTML=''},2200)}
+const PUSHES={
+ walk:{role:'resident',tab:'live',t:'Max is on his walk 🐾',b:'Marcus just picked Max up from B-412. Tap to follow live.'},
+ done:{role:'resident',tab:'live',t:'Walk complete · photo report ready 📸',b:'Max had a great 30 min. 💧 💩 all done. Tap to view.',fin:true},
+ job:{role:'walker',tab:'jobs',t:'New walk in Building B 🏢',b:'Waffles · 6:15 PM · $20. Stack it with 2 more in the same building.'},
+ tip:{role:'walker',tab:'earn',t:'You got a $5 tip 💛',b:'Jordan L. tipped you for Max’s walk.',tipAdd:true}
+};
+function push(k){const p=PUSHES[k];if(!p)return;S.role=p.role;S.sheet=null;
+ if(p.fin&&S.p<1){S.p=1;S.walkDone=true;S.playing=false;addPast()}
+ if(p.tipAdd){S.tips.unshift({who:'Jordan L.',dog:'Max',a:5,when:'Today'});S.balance+=5}
+ render();clearTimeout(pushT);
+ $('#pushHost').innerHTML='<button class="push" data-act="pushgo" data-r="'+p.role+'" data-v="'+p.tab+'"><img src="assets/logo.svg" alt=""><div style="min-width:0;flex:1"><small><span>Pawsuite</span><span>now</span></small><b>'+p.t+'</b><span>'+p.b+'</span></div></button>';
+ pushT=setTimeout(()=>{$('#pushHost').innerHTML=''},4800)}
+function addPast(){if(S.past.some(x=>x.id==='pnow'))return;S.past.unshift({id:'pnow',dog:'max',dogName:'Max',when:'Today · '+fmtMin(WALK_START),walker:'Marcus T.',len:30,dist:'0.9 mi',price:19,mood:'Happy & tired',potty:'💧 💩',note:'Loop around Founders Green, found a great stick. Water bowl refilled.',tip:null});S.pay.unshift({d:'Today',t:'Walk · Max · Marcus T.',a:19})}
+function startPlay(){clearInterval(playT);playT=setInterval(()=>{S.p=Math.min(1,+(S.p+.02).toFixed(3));if(S.p>=1){clearInterval(playT);S.playing=false;S.walkDone=true;addPast();const w=$('#playBtn');if(w)w.textContent='↺ Replay walk';render();push('done');return}liveTick()},450)}
+function liveTick(){const m=$('#mapWrap'),s=$('#statusWrap'),p=$('#photoWrap');if(m)m.innerHTML=mapHTML();if(s)s.innerHTML=statusHTML();if(p)p.innerHTML=photoHTML()}
+function goto(role,tab,sheet){S.role=role;if(role&&tab)S.tab[role]=tab;S.sheet=sheet||null;render()}
+function sortSched(){S.sched.sort((a,b)=>toMin(a.when)-toMin(b.when))}
+function acceptJobs(ids){const js=S.jobs.filter(j=>ids.includes(j.id));js.forEach(j=>S.sched.push({id:'s'+j.id,cx:j.cx,bldg:j.bldg,unit:j.unit,dog:j.dog,av:j.av,when:j.when.replace(/^.*·\s*/,''),len:j.len,pay:j.pay+0,status:'pending',access:j.note.includes('Fob')?'Fob at concierge':j.note.includes('Smart')?'Smart-lock code':'Lobby handoff'}));
+ S.jobs=S.jobs.filter(j=>!ids.includes(j.id));S.sel=S.sel.filter(i=>!ids.includes(i));sortSched();return js}
+
+/* ---------- Actions ---------- */
+const A={
+ pick:e=>{S.role=e.dataset.v;S.sheet=null;render()},
+ role:e=>{S.role=e.dataset.v;S.sheet=null;render()},
+ tab:e=>{if(!S.role)return;S.tab[S.role]=e.dataset.v;S.sheet=null;render()},
+ sheet:e=>{S.sheet={n:e.dataset.v,a:e.dataset.a};render()},
+ closesheet:()=>{S.sheet=null;render()},
+ toast:e=>toast(e.dataset.v),
+ setcx:e=>{S.complex=e.dataset.v;S.book.walker=cx().walkers[0].id;S.sheet=null;render();toast('Switched to '+cx().name)},
+ setaccess:e=>{S.access=e.dataset.v;const n=$('#noteIn');if(n)S.accessNote=n.value;render()},
+ saveaccess:()=>{const n=$('#noteIn');if(n)S.accessNote=n.value;S.sheet=null;render();toast('Handoff instructions saved')},
+ dog:e=>{const id=e.dataset.v,d=S.book.dogs;if(d.includes(id)){if(d.length>1)d.splice(d.indexOf(id),1)}else d.push(id);render()},
+ len:e=>{S.book.len=+e.dataset.v;render()},
+ day:e=>{S.book.day=+e.dataset.v;if((SLOT_OFF[S.book.day]||[]).includes(S.book.time))S.book.time=null;render()},
+ time:e=>{S.book.time=e.dataset.v;render()},
+ walker:e=>{S.book.walker=e.dataset.v;render()},
+ addon:e=>{const a=S.book.addons,id=e.dataset.v;a.includes(id)?a.splice(a.indexOf(id),1):a.push(id);render()},
+ confirm:()=>{const b=S.book,w=curWalker(),t=bookTotal(),d=DAYS[b.day],names=b.dogs.map(x=>DOGS[x].name).join(' & ');
+  const when=d.full.split(',')[0]+' · '+b.time;
+  S.upcoming.unshift({id:'u'+Date.now(),dogs:b.dogs.slice(),when,len:b.len,walker:w.name,price:t.total,cx:cx().name});
+  const sh=SHORT[S.complex];S.jobs.unshift({id:'jb'+Date.now(),cx:S.complex,bldg:sh[0],unit:sh[1],dog:names,av:b.dogs[0],breed:DOGS[b.dogs[0]].breed,size:'M',when:b.time,day:(b.day?DAYS[b.day].lab+' · ':''),len:b.len,pay:Math.round(t.total*.85),dist:'0.1 mi',note:'',direct:true});
+  S.sheet={n:'done',a:{walker:w.name,dogs:names,when,len:b.len,cx:cx().name,av:b.dogs[0]}};render()},
+ gohome:()=>{S.tab.resident='home';S.sheet=null;render()},
+ play:()=>{if(S.playing){S.playing=false;clearInterval(playT);render();return}if(S.p>=1){S.p=0;S.walkDone=false;S.past=S.past.filter(x=>x.id!=='pnow');S.pay=S.pay.filter(x=>x.d!=='Today')}S.playing=true;render()},
+ send:()=>{const i=$('#chatIn');if(!i||!i.value.trim())return;sendChat(i.value.trim())},
+ quick:e=>sendChat(e.dataset.v),
+ aseg:e=>{S.actSeg=e.dataset.v;render()},
+ tipsel:e=>{S.tipSel=+e.dataset.v;render()},
+ tip:e=>{const i=+e.dataset.a.slice(1),w=S.past[i];w.tip=S.tipSel;S.pay.unshift({d:'Today',t:'Tip · '+w.dogName+' · '+w.walker,a:S.tipSel});S.tips.unshift({who:'Jordan L.',dog:w.dogName,a:S.tipSel,when:'Today'});S.balance+=S.tipSel;S.sheet=null;render();toast('Tip sent to '+w.walker+' 💛')},
+ jsel:e=>{const id=e.dataset.id,j=S.jobs.find(x=>x.id===id);if(S.sel.includes(id)){S.sel.splice(S.sel.indexOf(id),1)}else{const f=S.jobs.find(x=>x.id===S.sel[0]);if(f&&(f.bldg!==j.bldg||f.cx!==j.cx)){S.sel=[];toast('Batches stay in one building')}S.sel.push(id)}render()},
+ accept:e=>{const js=acceptJobs([e.dataset.id]);render();toast(js[0].dog+' added to today’s route ✓')},
+ acceptSel:()=>{const n=S.sel.length,bonus=Math.max(0,n-1)*3,ids=S.sel.slice();acceptJobs(ids);S.tab.walker='schedule';render();toast(n>1?n+' walks stacked · +'+money(bonus)+' bonus':'Walk added to your route')},
+ checkin:e=>{const x=S.sched.find(s=>s.id===e.dataset.id);x.status='active';x.ci=fmtMin(Math.max(toMin(x.when),5*60+51));render();toast('Checked in at '+x.unit+' · '+x.ci)},
+ checkout:e=>{const x=S.sched.find(s=>s.id===e.dataset.id);x.status='done';x.co=fmtMin(toMin(x.ci)+x.len);S.balance+=x.pay;if(x.dog==='Max'){S.p=1;S.walkDone=true;S.playing=false;addPast()}render();toast(x.dog+' dropped off · +'+money(x.pay))},
+ photo:()=>toast('Photo update sent to Jordan 📸'),
+ cash:()=>{if(S.balance<=0){toast('Nothing to cash out yet');return}S.payouts.unshift({d:'Today',a:S.balance,k:'Instant'});const a=S.balance;S.balance=0;render();toast(money(a)+' sent to your bank ⚡')},
+ serve:e=>{S.serve[e.dataset.v]=!S.serve[e.dataset.v];render()},
+ reqAccess:()=>{S.reqAccess=true;render();toast('Request sent to property manager')},
+ pushgo:e=>{$('#pushHost').innerHTML='';S.role=e.dataset.r;S.tab[S.role]=e.dataset.v;render()},
+ jump:e=>{const v=e.dataset.v;if(v==='welcome'){S.role=null;S.sheet=null;render();return}const [r,t]=v.split(':');goto(r,t)},
+ push:e=>push(e.dataset.v),
+ reset:()=>{clearInterval(playT);clearTimeout(pushT);clearTimeout(replyT);S=initialState();Object.keys(scrollPos).forEach(k=>delete scrollPos[k]);$('#pushHost').innerHTML='';$('#toastHost').innerHTML='';render();toast('Demo reset')}
+};
+function sendChat(t){S.chat.push({f:'r',t});const w=$('#chatWrap');if(w)w.innerHTML=chatHTML();const i=$('#chatIn');if(i)i.value='';
+ clearTimeout(replyT);replyT=setTimeout(()=>{S.chat.push({f:'w',t:/pull/i.test(t)?'Just a little at the squirrels 😂':/treat/i.test(t)?'Got it, treat after the walk 🦴':'Got it 👍'});const w2=$('#chatWrap');if(w2){w2.innerHTML=chatHTML();const c=$('#content');c.scrollTop=c.scrollTop}},900)}
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){ev.preventDefault();f(el)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='chatIn'){ev.preventDefault();A.send()}if(ev.key==='Escape'&&S.sheet){A.closesheet()}});
+render();
+
+</script>
+</body>
+</html>
