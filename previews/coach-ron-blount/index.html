@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Coach Ron Blount · Player Development App (Concept)</title>
+<meta name="description" content="Unofficial interactive app concept for Coach Ron Blount (@coach_ronblount), Tampa Bay basketball skill development.">
+<meta property="og:title" content="Coach Ron Blount · Player Development App (Concept)">
+<meta property="og:description" content="Clickable app concept: today's training, drill library, session booking and progress tracking for Coach Ron Blount's hoopers. Unofficial design concept.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwajd-data.github.io/previews/coach-ron-blount/">
+<meta property="og:image" content="https://qwajd-data.github.io/previews/coach-ron-blount/assets/x-banner.jpg">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+:root{--bg:#0b0b0c;--card:#16161a;--card2:#1e1e23;--line:#2a2a31;--red:#e2231a;--red2:#ff4b3e;--orange:#f26a21;--white:#f6f5f2;--mute:#9a9aa3;--green:#2fd27a;--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#3a0d0b 0%,#120707 45%,#060606 100%);color:var(--white);min-height:100vh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:48px;align-items:center;max-width:1320px;margin:0 auto;padding:40px 32px 24px;min-height:calc(100vh - 54px)}
+.panel{background:rgba(20,20,24,.72);border:1px solid #2b2b32;border-radius:22px;padding:24px;backdrop-filter:blur(8px);max-width:360px}
+.panel.left{justify-self:end}.panel.right{justify-self:start}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red2);font-weight:700}
+.panel h1{font-family:Impact,"Anton","Oswald","Arial Narrow",sans-serif;font-weight:400;font-size:40px;line-height:1;margin:10px 0 8px;letter-spacing:.01em;text-transform:uppercase}
+.panel p{color:#c9c9cf;font-size:14px;line-height:1.5}
+.facts{list-style:none;margin:16px 0;display:grid;gap:8px}
+.facts li{font-size:13px;color:#dedee3;display:flex;gap:8px;line-height:1.4}
+.facts li b{color:var(--white)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;vertical-align:middle}
+.tag.real{background:rgba(47,210,122,.14);color:var(--green);border:1px solid rgba(47,210,122,.35)}
+.tag.concept{background:rgba(242,106,33,.14);color:#ffa36b;border:1px solid rgba(242,106,33,.35)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute);align-items:center}
+.ctrl-group{margin-top:16px}
+.ctrl-group h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.ctrl{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:#1d1d22;border:1px solid #2c2c33;margin-bottom:8px;font-size:14px;font-weight:600;transition:.15s}
+.ctrl:hover{background:#26262c;border-color:var(--red)}
+.ctrl.primary{background:var(--red);border-color:var(--red)}
+.ctrl.primary:hover{background:var(--red2)}
+/* phone */
+.phone{width:390px;height:844px;border-radius:58px;background:#000;padding:12px;box-shadow:0 0 0 2px #2c2c30,0 0 0 9px #111,0 40px 90px rgba(0,0,0,.65),0 0 120px rgba(226,35,26,.18);position:relative;flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--bg)}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:60}
+.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-size:15px;font-weight:600;z-index:50}
+.status .icons{display:flex;gap:6px;align-items:center}
+.views{position:absolute;top:50px;bottom:84px;left:0;right:0;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:6px 18px 24px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.active{opacity:1;pointer-events:auto;transform:none}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:84px;background:rgba(14,14,16,.94);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px 22px;z-index:40;backdrop-filter:blur(10px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#7d7d86;width:74px}
+.tab svg{width:24px;height:24px}
+.tab.active{color:var(--white)}
+.tab.active svg{color:var(--red2)}
+.hdr{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.hdr .hi{font-size:13px;color:var(--mute)}
+.hdr h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #2b2b31}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.iconbtn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red2);border:2px solid var(--card)}
+.hero{position:relative;border-radius:22px;overflow:hidden;height:212px;background:#111;margin-bottom:14px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.88) 100%)}
+.hero .in{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.hero .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb3ad;font-weight:800}
+.hero h3{font-family:Impact,"Anton","Oswald","Arial Narrow",sans-serif;font-weight:400;font-size:30px;line-height:1.02;text-transform:uppercase;margin:4px 0 6px}
+.hero .meta{font-size:12.5px;color:#ddd;display:flex;gap:12px}
+.hero .tag{position:absolute;top:12px;left:12px;z-index:3}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;background:var(--red);font-weight:800;font-size:15px;letter-spacing:.01em;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.done{background:var(--green);color:#04210f}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.card .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.card .v{font-size:26px;font-weight:800;margin-top:4px}
+.card .s{font-size:12px;color:var(--mute);margin-top:2px}
+.week{display:flex;gap:5px;margin-top:10px}
+.week span{flex:1;height:6px;border-radius:4px;background:#2b2b31}
+.week span.on{background:var(--red2)}
+.ring{width:54px;height:54px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}
+.sec h4{font-size:17px;font-weight:800}
+.sec a,.sec button{font-size:12.5px;color:var(--red2);font-weight:700}
+.session{display:flex;gap:12px;align-items:center}
+.datebox{width:54px;height:58px;border-radius:14px;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.datebox b{font-size:21px;line-height:1}.datebox small{font-size:10px;font-weight:800;letter-spacing:.1em}
+.session .t{font-weight:800;font-size:15px}.session .d{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.35}
+.realcard{display:flex;gap:12px;align-items:stretch;padding:0;overflow:hidden}
+.realcard img{width:104px;object-fit:cover;flex:none}
+.realcard .body{padding:12px 12px 12px 0}
+.realcard .t{font-weight:800;font-size:14.5px;margin:5px 0 3px}
+.realcard .d{font-size:12px;color:#c4c4cb;line-height:1.4}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin:0 -18px 12px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:#cfcfd5}
+.chip.on{background:var(--white);color:#0b0b0c;border-color:var(--white)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--mute);font-size:14px;margin-bottom:12px}
+.drill{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;text-align:left;width:100%}
+.drill .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#2a0f0d,#3d1410);border:1px solid #4a1a15}
+.drill .ic svg{width:28px;height:28px;color:var(--red2)}
+.drill .t{font-weight:800;font-size:15px}
+.drill .d{font-size:12px;color:var(--mute);margin-top:3px}
+.drill .lvl{margin-left:auto;font-size:11px;font-weight:800;color:#ffb3ad;background:rgba(226,35,26,.14);padding:4px 8px;border-radius:8px;flex:none}
+.feature{position:relative;border-radius:20px;overflow:hidden;height:150px;margin-bottom:14px}
+.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25))}
+.feature .in{position:absolute;inset:0;padding:14px;z-index:2;display:flex;flex-direction:column;justify-content:flex-end}
+.feature h3{font-family:Impact,"Anton","Oswald","Arial Narrow",sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.05}
+.feature p{font-size:12px;color:#ddd;margin-top:4px;max-width:230px}
+.feature .tag{position:absolute;top:12px;left:12px;z-index:3}
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;background:#141417;border-top-left-radius:28px;border-top-right-radius:28px;border-top:1px solid #33333a;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:80;overflow-y:auto;padding:10px 20px 30px;scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#3a3a42;margin:0 auto 14px}
+.sheet h3{font-size:22px;font-weight:800;margin:8px 0 4px}
+.sheet .sub{font-size:13px;color:var(--mute);margin-bottom:14px}
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sets div{background:var(--card2);border-radius:14px;padding:10px;text-align:center;border:1px solid var(--line)}
+.sets b{display:block;font-size:20px}.sets small{font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.cues{list-style:none;display:grid;gap:8px;margin-bottom:16px}
+.cues li{display:flex;gap:10px;font-size:13.5px;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cues li span{color:var(--red2);font-weight:900}
+.src{font-size:11.5px;color:var(--mute);margin:-4px 0 14px;line-height:1.4}
+/* book */
+.types{display:grid;gap:10px;margin-bottom:6px}
+.type{text-align:left;display:flex;gap:12px;align-items:center;padding:13px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);width:100%}
+.type.on{border-color:var(--red2);background:#1e1212}
+.type .t{font-weight:800;font-size:14.5px}
+.type .d{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
+.type .p{margin-left:auto;text-align:right;font-weight:800;font-size:14px;flex:none}
+.type .p small{display:block;font-size:10px;color:var(--mute);font-weight:700}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid #4a4a52;flex:none;display:grid;place-items:center}
+.type.on .radio{border-color:var(--red2)}
+.type.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red2)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{padding:10px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
+.day small{display:block;font-size:10.5px;color:var(--mute);font-weight:700}
+.day b{font-size:17px}
+.day.on{background:var(--red);border-color:var(--red)}.day.on small{color:#ffd5d2}
+.day.off{opacity:.35;pointer-events:none}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:11px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:700;text-align:center}
+.slot.on{background:var(--white);color:#0b0b0c}
+.slot.full{opacity:.35;text-decoration:line-through;pointer-events:none}
+.loc{display:flex;gap:10px;align-items:center;font-size:13px;color:#d4d4da;margin:14px 0}
+.note{font-size:11.5px;color:var(--mute);line-height:1.45;margin-top:10px;text-align:center}
+.confirm{text-align:center;padding-top:6px}
+.check{width:74px;height:74px;border-radius:50%;background:rgba(47,210,122,.15);display:grid;place-items:center;margin:4px auto 12px;border:2px solid var(--green)}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;text-align:left;margin:14px 0}
+.summary div{display:flex;justify-content:space-between;padding:10px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
+.summary div:last-child{border:0}.summary span{color:var(--mute)}
+/* progress */
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:8px 0;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute)}
+.seg button.on{background:var(--card2);color:var(--white)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:12px;padding:0 2px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--red2),#7a130e);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.bar small{font-size:10.5px;color:var(--mute);font-weight:700}
+.bar.today i{background:linear-gradient(180deg,#fff,#bdbdbd)}
+.log{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.log:last-child{border:0}
+.log .t{font-weight:700}.log .d{font-size:11.5px;color:var(--mute);margin-top:2px}
+.log .n{font-weight:800;color:var(--green);font-size:13px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.toggle-row:last-child{border:0}
+.toggle-row .t{font-weight:700;font-size:14px}.toggle-row .d{font-size:11.5px;color:var(--mute);margin-top:2px}
+.sw{width:50px;height:30px;border-radius:999px;background:#3a3a42;position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--green)}.sw.on::after{left:23px}
+.coach{display:flex;gap:12px;align-items:center}
+.coach img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 85%;border:2px solid var(--red)}
+/* push */
+.push{position:absolute;top:8px;left:10px;right:10px;z-index:90;background:rgba(38,38,44,.92);backdrop-filter:blur(18px);border-radius:22px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);box-shadow:0 16px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+.push.on{transform:translateY(42px)}
+.push .appic{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center;flex:none;font-family:Impact,"Anton","Arial Narrow",sans-serif;font-size:15px;letter-spacing:.02em}
+.push .top{display:flex;justify-content:space-between;font-size:12px;color:#bbb;font-weight:600}
+.push .t{font-size:14px;font-weight:800;margin-top:1px}
+.push .b{font-size:13px;color:#e4e4e8;line-height:1.35;margin-top:1px}
+.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,20px);background:#fff;color:#0b0b0c;font-size:13px;font-weight:800;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:95;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:#8d8d95;font-size:12.5px;padding:14px 16px 24px}
+.foot code{color:#c9c9cf}
+.inapp-note{font-size:10.5px;color:#6f6f78;text-align:center;margin-top:16px;line-height:1.4}
+@media (max-width:1180px){
+ .stage{grid-template-columns:1fr;justify-items:center;gap:28px}
+ .panel.left,.panel.right{justify-self:center;max-width:430px;width:100%}
+ .panel.left{order:2}.phone{order:1}.panel.right{order:3}
+}
+@media (max-width:600px){
+ body{background:var(--bg)}
+ .stage{padding:0;gap:20px;min-height:0}
+ .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
+ .screen{border-radius:0}
+ .island{display:none}
+ .panel{border-radius:18px;margin:0 14px;width:auto;max-width:none}
+ .panel.left,.panel.right{width:calc(100vw - 28px)}
+}
+</style>
+</head>
+<body>
+<main class="stage">
+ <aside class="panel left">
+  <div class="eyebrow">App Concept · Tampa Bay Hoops</div>
+  <h1>Coach Ron Blount</h1>
+  <p>A player-development app built around how Coach Ron already trains: small-group skill work, game-speed reps, film, and recruiting exposure.</p>
+  <ul class="facts">
+   <li>🏀 <span><b>Basketball skill development</b> trainer, Tampa Bay, FL <span class="tag real">Real</span></span></li>
+   <li>🏆 <span><b>2025 Hillsborough County Coach of the Year</b> (Bay Area Hoops), SLAM Tampa Spartans <span class="tag real">Real</span></span></li>
+   <li>📍 <span>Trains at <b>@prov15ion_strengthandskill</b> <span class="tag real">Real</span></span></li>
+   <li>🎓 <span>Asst. Coach / Recruiting Coordinator, <b>A1 Elite Tampa</b> (PRO16 League) <span class="tag real">Real</span></span></li>
+  </ul>
+  <div class="legend"><span class="tag real">Real</span> pulled from public posts <span class="tag concept">Concept</span> sample / placeholder</div>
+ </aside>
+
+ <div class="phone" id="phone">
+  <div class="screen" id="screen">
+   <div class="island"></div>
+   <div class="status"><span>9:41</span><span class="icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.3 10.3 0 0 0 8 .6 10.3 10.3 0 0 0 .7 3.5L2 4.9a8.4 8.4 0 0 1 6-2.4Zm0 3.8c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4 6.6 6.6 0 0 0 3.3 6.2l1.3 1.4C5.5 6.8 6.7 6.3 8 6.3Zm0 3.7 2-2.1a2.9 2.9 0 0 0-4 0L8 10Z"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="23.5" y="4" width="1.5" height="4" rx=".7" fill="#fff" opacity=".5"/></svg>
+   </span></div>
+
+   <div class="push" id="push"><div class="appic">CR</div><div style="flex:1;min-width:0"><div class="top"><span>COACH RON</span><span>now</span></div><div class="t" id="pushT">Session reminder</div><div class="b" id="pushB">Small Group starts in 1 hr at ProV15ION.</div></div></div>
+
+   <div class="views">
+    <!-- HOME -->
+    <section class="view active" id="v-home">
+     <div class="hdr"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">JR</div><div><div class="hi">Saturday · Week 3</div><h2>What's good, Hooper</h2></div></div><button class="iconbtn" onclick="demo.push('feedback')" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="dot"></span></button></div>
+     <div class="hero"><img src="assets/x-banner.jpg" alt="Coach Ron Blount cutting down the net"><span class="tag concept">Today · sample plan</span>
+      <div class="in"><div class="label">Today's focus</div><h3>Pick &amp; Roll<br>Decision Making</h3><div class="meta"><span>⏱ 60 min</span><span>🏀 5 drills</span><span>🔥 Game speed</span></div></div></div>
+     <button class="btn" id="startBtn" onclick="demo.openDrill('pnr')"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg>Start Today's Session</button>
+     <div class="row">
+      <div class="card"><div class="k">Streak</div><div class="v" id="streakV">4 days</div><div class="week" id="weekBar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div></div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><div class="k">Readiness</div><div class="v">86</div><div class="s">Legs fresh</div></div><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2b2b31" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#2fd27a" stroke-width="4" stroke-linecap="round" stroke-dasharray="81 95" transform="rotate(-90 18 18)"/></svg></div>
+     </div>
+     <div class="sec"><h4>Next session</h4><button onclick="demo.go('book')">Book more</button></div>
+     <div class="card session"><div class="datebox"><small>SUN</small><b>13</b></div><div><div class="t">Small Group · 6 players max</div><div class="d">Pick &amp; roll reads · 4:00 PM<br>ProV15ION Strength &amp; Skill</div></div><span class="tag concept" style="margin-left:auto">Sample</span></div>
+     <div class="sec"><h4>From Coach Ron's feed</h4></div>
+     <div class="card realcard"><img src="assets/ig-sunday-service.jpg" alt="Coach Ron Blount leading a small-group training session"><div class="body"><span class="tag real">Real · Instagram</span><div class="t">"Sunday Service"</div><div class="d">Sundays Aug 30 – Sep 20 · $125 · limited to 15 players. Ball handling, shooting, 3-level scoring, passing + IQ reads. With @juwan_d_23.</div></div></div>
+     <p class="inapp-note">Athlete name, streak, readiness &amp; schedule are sample data.</p>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="view" id="v-programs">
+     <div class="hdr"><div><div class="hi">Drill library</div><h2>Programs</h2></div><div class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div></div>
+     <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search drills, sets, film…</div>
+     <div class="chips" id="chips"></div>
+     <div class="feature"><img src="assets/ig-sunday-service.jpg" alt="Small group training"><span class="tag real">Real focus areas</span><div class="in"><h3>Pro Level Reps</h3><p>Game shots off multiple actions · Horns set · Rescreens · Shot separation</p></div></div>
+     <div id="drillList"></div>
+     <p class="inapp-note">Focus areas come from Coach Ron's public posts. Sets, reps &amp; cues are sample content for the concept.</p>
+    </section>
+
+    <!-- BOOK -->
+    <section class="view" id="v-book">
+     <div class="hdr"><div><div class="hi">Train with Coach Ron</div><h2>Book a Session</h2></div><span class="tag concept">Demo</span></div>
+     <div class="types" id="types"></div>
+     <div class="sec"><h4 id="monthLbl">December 2026</h4></div>
+     <div class="days" id="days"></div>
+     <div class="sec"><h4>Available times</h4><span style="font-size:12px;color:var(--mute)" id="spotsLbl"></span></div>
+     <div class="slots" id="slots"></div>
+     <div class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4b3e" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>ProV15ION Strength &amp; Skill · Tampa Bay</span></div>
+     <button class="btn" id="bookBtn" onclick="demo.requestBooking()">Request Booking</button>
+     <p class="note">Concept booking flow. Times and prices for 1-on-1, small group &amp; film sessions are placeholders until Coach Ron sets them.</p>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="view" id="v-progress">
+     <div class="hdr"><div><div class="hi">Your development</div><h2>Progress</h2></div><div class="avatar">JR</div></div>
+     <div class="seg" id="seg"><button class="on" data-m="makes">Makes</button><button data-m="three">3PT %</button><button data-m="handle">Handle</button></div>
+     <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><div class="k" id="mLbl">Shots made · this week</div><div class="v" id="mVal">1,240</div></div><div style="color:var(--green);font-weight:800;font-size:13px" id="mDelta">▲ 12% vs last wk</div></div>
+      <div class="chart" id="chart"></div></div>
+     <div class="row">
+      <div class="card"><div class="k">Sessions</div><div class="v" id="sessCount">11</div><div class="s">logged this month</div></div>
+      <div class="card"><div class="k">Film notes</div><div class="v">3</div><div class="s">from Coach Ron</div></div>
+     </div>
+     <div class="sec"><h4>Logged sessions</h4></div>
+     <div class="card" style="padding:4px 14px" id="logList"></div>
+     <div class="sec"><h4>Coach check-ins</h4></div>
+     <div class="card" style="padding:12px 14px">
+      <div class="coach" style="padding-bottom:10px;border-bottom:1px solid var(--line)"><img src="assets/ig-head-coach.jpg" alt="Coach Ron Blount"><div><div style="font-weight:800">Coach Ron Blount</div><div style="font-size:12px;color:var(--mute)">Player Development · Tampa Bay</div></div></div>
+      <div class="toggle-row"><div><div class="t">Session reminders</div><div class="d">1 hour before every booked session</div></div><button class="sw on" onclick="this.classList.toggle('on')" aria-label="Session reminders"></button></div>
+      <div class="toggle-row"><div><div class="t">Drill feedback alerts</div><div class="d">When Coach Ron reviews your film</div></div><button class="sw on" onclick="this.classList.toggle('on')" aria-label="Drill feedback alerts"></button></div>
+      <div class="toggle-row"><div><div class="t">New session drops</div><div class="d">Small-group spots go fast</div></div><button class="sw" onclick="this.classList.toggle('on')" aria-label="New session drops"></button></div>
+     </div>
+     <div style="display:grid;gap:8px;margin-top:12px">
+      <button class="btn" onclick="demo.push('reminder')">🔔 Test Push Notification</button>
+      <button class="btn ghost" onclick="demo.push('feedback')">Simulate drill feedback</button>
+     </div>
+     <p class="inapp-note">All stats, logs and alerts are sample data for this concept.</p>
+    </section>
+   </div>
+
+   <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
+    <button class="tab" data-tab="programs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>Drills</button>
+    <button class="tab" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</button>
+    <button class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
+   </nav>
+
+   <div class="scrim" id="scrim" onclick="demo.closeSheet()"></div>
+   <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+   <div class="toast" id="toast"></div>
+  </div>
+ </div>
+
+ <aside class="panel right">
+  <div class="eyebrow">Demo controls</div>
+  <div class="ctrl-group"><h3>Jump to screen</h3>
+   <button class="ctrl" onclick="demo.go('home')">🏠 Today</button>
+   <button class="ctrl" onclick="demo.go('programs')">🏀 Programs &amp; Drills</button>
+   <button class="ctrl" onclick="demo.go('book')">📅 Book a Session</button>
+   <button class="ctrl" onclick="demo.go('progress')">📈 Progress &amp; Coach</button>
+  </div>
+  <div class="ctrl-group"><h3>Live push notifications</h3>
+   <button class="ctrl primary" onclick="demo.push('reminder')">🔔 Session reminder in 1 hr</button>
+   <button class="ctrl" onclick="demo.push('feedback')">🎥 New drill feedback</button>
+   <button class="ctrl" onclick="demo.push('drop')">🚨 New small-group spots</button>
+  </div>
+  <div class="ctrl-group"><h3>Demo</h3>
+   <button class="ctrl" onclick="demo.reset()">↺ Reset demo</button>
+  </div>
+ </aside>
+</main>
+<footer class="foot">Unofficial design concept for Coach Ron Blount (<code>@coach_ronblount</code>). Not affiliated with or endorsed by Coach Ron Blount, SLAM Tampa, A1 Elite or ProV15ION. Sample data is labeled.</footer>
+
+<script>
+(function(){
+ const ICONS={
+  pnr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 8l8 8M14 6h4v4"/></svg>',
+  shot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="17" r="4"/><path d="M12 13V3M8 7l4-4 4 4"/></svg>',
+  handle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M12 13v3M8 21h8M10 18l2-2 2 2"/></svg>',
+  iq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
+  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
+  score:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4V12H4zM10 20h4V7h-4zM16 20h4V3h-4z"/></svg>'
+ };
+ const DRILLS=[
+  {id:'pnr',cat:'IQ & Reads',ic:'pnr',t:'Pick & Roll Decision Making',d:'Reject · snake · pocket pass · skip',lvl:'Varsity',sets:['4','6 reps','60s'],cues:['Read the big first: drop, hedge or switch decides your read.','Get your shoulder under the screener\'s hip, no daylight.','Two dribbles max to make the pocket pass or kick-out.','Snake it back middle when the big is in drop.'],src:'Real focus: Coach Ron\'s small-group post ("Emphasis on Pick and Roll decision making", 6 players max).'},
+  {id:'horns',cat:'Shooting',ic:'shot',t:'Horns Set: Game Shots',d:'Catch-and-shoot off multiple actions',lvl:'Pro reps',sets:['5','8 shots','45s'],cues:['Sprint the cut and come off the elbow screen shot-ready.','Hands and feet ready before the catch.','Same shot pocket every rep, game speed only.'],src:'Real focus: "Game shots coming off of multiple actions. Horns set." (Oct 2026 post at ProV15ION).'},
+  {id:'rescreen',cat:'Scoring',ic:'pnr',t:'Rescreen Situations',d:'Flip the angle, attack the second screen',lvl:'Pro reps',sets:['4','6 reps','60s'],cues:['Reject-then-rescreen: sell the first action.','Hit the gap the defender gives you on the rescreen.','Finish or kick, never pick up dead.'],src:'Real focus: "Rescreen situations" (Oct 2026 post).'},
+  {id:'separation',cat:'Scoring',ic:'score',t:'Shot Separation Series',d:'Step-back · side-step · hang dribble',lvl:'Advanced',sets:['3','10 reps','45s'],cues:['Create space with the plant foot, not the shoulder.','Land balanced, rise straight up.','Same footwork both directions.'],src:'Real focus: "Shot separation" (Oct 2026 post).'},
+  {id:'three',cat:'Scoring',ic:'score',t:'3-Level Scoring Ladder',d:'Rim · mid-range · three, every rotation',lvl:'All levels',sets:['3','15 makes','90s'],cues:['Finish through contact at the rim with both hands.','Pull-up mid: stop on a dime, high release.','Three: make it in rhythm before moving spots.'],src:'Real focus: "3 level scoring" (Sunday Service curriculum).'},
+  {id:'handle',cat:'Ball Handling',ic:'handle',t:'Ball Handling Pressure Series',d:'Two-ball · tennis ball · live D',lvl:'All levels',sets:['5','40s on','20s off'],cues:['Eyes up the whole set.','Pound it below the knee to change speed.','Finish each set with a live 1-on-1 rep.'],src:'Real focus: "Ball handling" (Sunday Service curriculum).'},
+  {id:'passing',cat:'IQ & Reads',ic:'iq',t:'Passing + IQ Reads',d:'Advantage passing, 2-on-1 to 4-on-3',lvl:'Varsity',sets:['4','5 trips','60s'],cues:['Play with the advantage, keep it moving.','Pass to where your teammate is going.','Talk: call the read before you make it.'],src:'Real focus: "Passing + IQ reads" (Sunday Service curriculum).'},
+  {id:'transition',cat:'Film',ic:'film',t:'Transition Offense Breakdown',d:'Film study · 5 min clip + quiz',lvl:'Film',sets:['1','5 min','Quiz'],cues:['Fill your lanes wide, run to the corners.','First three steps decide the break.','Spot the early-offense trigger.'],src:'Real topic: "Transition Offense" video on the Coach Ron Blount YouTube channel. Quiz is concept.'}
+ ];
+ const CATS=['All','Ball Handling','Shooting','Scoring','IQ & Reads','Film'];
+ const TYPES=[
+  {id:'small',t:'Small Group Training',d:'6 players max · skill work & P&R reads',p:'Ask Coach',ps:'pricing TBD',tag:'concept'},
+  {id:'sunday',t:'"Sunday Service" Group',d:'15 players max · 4-Sunday run (past session)',p:'$125',ps:'per past run · real',tag:'real'},
+  {id:'one',t:'1-on-1 Skill Session',d:'60 min · individual development plan',p:'$—',ps:'concept',tag:'concept'},
+  {id:'film',t:'Film + Recruiting Review',d:'45 min · game film & exposure plan',p:'$—',ps:'concept',tag:'concept'}
+ ];
+ const SLOTS={small:['7:00 AM','4:00 PM','5:30 PM','7:00 PM'],sunday:['10:00 AM','12:00 PM','2:00 PM'],one:['6:30 AM','3:30 PM','5:00 PM','6:30 PM','8:00 PM'],film:['6:00 PM','7:00 PM','8:00 PM']};
+ const FULL={small:['5:30 PM'],sunday:['12:00 PM'],one:['5:00 PM'],film:[]};
+ const METRICS={makes:{lbl:'Shots made · this week',val:'1,240',delta:'▲ 12% vs last wk',data:[140,210,0,260,180,230,220]},three:{lbl:'3PT % · this week',val:'38.6%',delta:'▲ 3.1 pts',data:[33,36,0,41,35,39,40]},handle:{lbl:'Handle series · best time',val:'2:41',delta:'▼ 9s faster',data:[60,66,0,72,70,78,82]}};
+ const PUSH={reminder:['Session reminder','Small Group starts in 1 hr at ProV15ION. Bring two balls 🏀'],feedback:['New drill feedback from Coach Ron','"Better read on the drop coverage. Snake it back middle next rep." 🎥'],drop:['New small-group spots','Sunday small group just opened 6 spots. Book before they\'re gone 🚨']};
+ const $=s=>document.querySelector(s);
+ let state;
+ function initState(){state={tab:'home',cat:'All',type:'small',day:1,slot:null,metric:'makes',logs:[{t:'Ball Handling Pressure Series',d:'Fri · 35 min',n:'+5 sets'},{t:'3-Level Scoring Ladder',d:'Thu · 50 min',n:'+45 makes'},{t:'Small Group · P&R Reads',d:'Wed · 60 min',n:'w/ Coach Ron'}],sessions:11,streak:4,booked:false}}
+ function go(tab){state.tab=tab;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+tab));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const v=$('#v-'+tab);if(v)v.scrollTop=0;closeSheet()}
+ function renderChips(){$('#chips').innerHTML=CATS.map(c=>'<button class="chip'+(c===state.cat?' on':'')+'" data-c="'+c+'">'+c+'</button>').join('');document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{state.cat=b.dataset.c;renderChips();renderDrills()})}
+ function renderDrills(){const list=DRILLS.filter(d=>state.cat==='All'||d.cat===state.cat);$('#drillList').innerHTML=list.map(d=>'<button class="card drill" data-id="'+d.id+'"><div class="ic">'+ICONS[d.ic]+'</div><div style="min-width:0"><div class="t">'+d.t+'</div><div class="d">'+d.d+'</div></div><span class="lvl">'+d.lvl+'</span></button>').join('');document.querySelectorAll('#drillList .drill').forEach(b=>b.onclick=()=>openDrill(b.dataset.id))}
+ function openDrill(id){const d=DRILLS.find(x=>x.id===id);if(!d)return;$('#sheetBody').innerHTML='<span class="tag real">Real focus</span> <span class="tag concept">Sample sets</span><h3>'+d.t+'</h3><div class="sub">'+d.cat+' · '+d.lvl+' · '+d.d+'</div><div class="sets"><div><b>'+d.sets[0]+'</b><small>Sets</small></div><div><b>'+d.sets[1]+'</b><small>Reps</small></div><div><b>'+d.sets[2]+'</b><small>Rest</small></div></div><div style="font-weight:800;margin-bottom:8px">Coaching cues</div><ul class="cues">'+d.cues.map((c,i)=>'<li><span>'+(i+1)+'</span>'+c+'</li>').join('')+'</ul><p class="src">'+d.src+'</p><button class="btn" id="logBtn">▶ Start / Log Session</button><div style="height:8px"></div><button class="btn ghost" onclick="demo.closeSheet()">Close</button>';$('#logBtn').onclick=()=>{const b=$('#logBtn');if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='✓ Session logged';state.logs.unshift({t:d.t,d:'Today · just now',n:'+'+d.sets[0]+' sets'});state.sessions++;if(state.streak===4){state.streak=5}renderProgress();renderHome();toast('Logged to Progress ✓')};$('#scrim').classList.add('on');$('#sheet').classList.add('on');$('#sheet').scrollTop=0}
+ function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on')}
+ function renderHome(){$('#streakV').textContent=state.streak+' days';$('#weekBar').innerHTML=Array.from({length:7},(_,i)=>'<span'+(i<state.streak?' class="on"':'')+'></span>').join('')}
+ const DAYN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+ function renderBook(){$('#types').innerHTML=TYPES.map(t=>'<button class="type'+(t.id===state.type?' on':'')+'" data-t="'+t.id+'"><span class="radio"></span><div style="min-width:0"><div class="t">'+t.t+' <span class="tag '+t.tag+'">'+(t.tag==='real'?'Real':'Concept')+'</span></div><div class="d">'+t.d+'</div></div><div class="p">'+t.p+'<small>'+t.ps+'</small></div></button>').join('');document.querySelectorAll('#types .type').forEach(b=>b.onclick=()=>{state.type=b.dataset.t;state.slot=null;if(state.type==='sunday')state.day=1;renderBook()});
+  const start=13;let h='';for(let i=0;i<7;i++){const dn=DAYN[i];const off=state.type==='sunday'?i!==0:(i===6);h+='<button class="day'+(state.day===i+1&&!off?' on':'')+(off?' off':'')+'" data-d="'+(i+1)+'"><small>'+dn+'</small><b>'+(start+i)+'</b></button>'}$('#days').innerHTML=h;if(state.type==='sunday'&&state.day!==1)state.day=1;document.querySelectorAll('#days .day').forEach(b=>b.onclick=()=>{state.day=+b.dataset.d;state.slot=null;renderBook()});
+  const s=SLOTS[state.type],f=FULL[state.type];$('#slots').innerHTML=s.map(x=>'<button class="slot'+(f.includes(x)?' full':'')+(state.slot===x?' on':'')+'" data-s="'+x+'">'+x+'</button>').join('');document.querySelectorAll('#slots .slot').forEach(b=>b.onclick=()=>{state.slot=b.dataset.s;renderBook()});
+  $('#spotsLbl').textContent=state.type==='small'?'6 max per session':state.type==='sunday'?'15 max':'';const bb=$('#bookBtn');bb.textContent=state.slot?'Request Booking · '+DAYN[state.day-1]+' '+(12+state.day)+', '+state.slot:'Select a time';bb.style.opacity=state.slot?1:.55}
+ function requestBooking(){if(!state.slot){toast('Pick a time slot first');return}const t=TYPES.find(x=>x.id===state.type);$('#sheetBody').innerHTML='<div class="confirm"><div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2fd27a" stroke-width="3"><path d="M5 12.5 10 17 19 7"/></svg></div><h3>Request sent!</h3><div class="sub">Coach Ron will confirm your spot. You\'ll get a push when it\'s locked in.</div><div class="summary"><div><span>Session</span><b>'+t.t+'</b></div><div><span>When</span><b>'+DAYN[state.day-1]+', Dec '+(12+state.day)+' · '+state.slot+'</b></div><div><span>Where</span><b>ProV15ION</b></div><div><span>Price</span><b>'+t.p+'</b></div></div><p class="note" style="margin-bottom:14px">Demo confirmation. No real booking was made.</p><button class="btn" onclick="demo.closeSheet()">Done</button></div></div>';$('#scrim').classList.add('on');$('#sheet').classList.add('on');setTimeout(()=>{if(state.tab==='book')push('confirm')},1400)}
+ function renderProgress(){const m=METRICS[state.metric];$('#mLbl').textContent=m.lbl;$('#mVal').textContent=m.val;$('#mDelta').textContent=m.delta;const mx=Math.max(...m.data);const days=['M','T','W','T','F','S','S'];$('#chart').innerHTML=m.data.map((v,i)=>'<div class="bar'+(i===5?' today':'')+'"><i style="height:'+(v?Math.max(8,v/mx*100):4)+'%"></i><small>'+days[i]+'</small></div>').join('');document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===state.metric));$('#sessCount').textContent=state.sessions;$('#logList').innerHTML=state.logs.slice(0,4).map(l=>'<div class="log"><div><div class="t">'+l.t+'</div><div class="d">'+l.d+'</div></div><span class="n">'+l.n+'</span></div>').join('')}
+ let pushTimer;
+ function push(kind){const p=kind==='confirm'?['Booking request received','Coach Ron will confirm your session shortly ✅']:PUSH[kind]||PUSH.reminder;$('#pushT').textContent=p[0];$('#pushB').textContent=p[1];const el=$('#push');el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(pushTimer);pushTimer=setTimeout(()=>el.classList.remove('on'),window.__holdPush?999999:4200)}
+ let toastTimer;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),1800)}
+ function reset(){initState();clearTimeout(toastTimer);document.querySelector('#toast').classList.remove('on');renderChips();renderDrills();renderBook();renderProgress();renderHome();$('#push').classList.remove('on');document.querySelectorAll('.sw').forEach((s,i)=>s.classList.toggle('on',i<2));go('home')}
+ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+ document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{state.metric=b.dataset.m;renderProgress()});
+ $('#push').onclick=()=>{$('#push').classList.remove('on');go('progress')};
+ window.demo={go,push,reset,openDrill,closeSheet,requestBooking,selectSlot:(type,day,slot)=>{state.type=type;state.day=day;state.slot=slot;renderBook()}};
+ reset();
+})();
+</script>
+</body>
+</html>
