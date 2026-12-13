@@ -326,8 +326,12 @@ strong { font-weight: 600; color: var(--text); }
 .tier-featured { border-color: rgba(15, 118, 110, .5); background: linear-gradient(180deg, #ecfdf8, #f7fffc); }
 .tier-name { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 .tier-featured .tier-name { color: var(--accent); }
-.tier-price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; line-height: 1.15; margin-top: .15rem; font-variant-numeric: tabular-nums; }
-.tier-price span { font-family: var(--font-sans); font-size: .95rem; font-weight: 500; color: var(--text-muted); }
+.tier-quote {
+  display: inline-block; margin-top: .4rem;
+  font-size: .98rem; font-weight: 600; line-height: 1.3;
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.tier-quote:hover { color: var(--accent-ink); }
 .tier-time { font-size: .85rem; color: var(--text-muted); }
 .tier ul, .retainer ul { margin-top: .7rem; display: grid; gap: .4rem; }
 .tier li, .retainer li { position: relative; padding-left: 1.25rem; font-size: .9rem; color: var(--text-soft); line-height: 1.5; }
