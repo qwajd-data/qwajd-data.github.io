@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Off the Clock · Nurses Networking App">
+<meta property="og:description" content="Unofficial interactive concept of the Off the Clock companion app: RSVP to Houston mixers, browse the nurse network, get VIP alerts, and carry a digital event pass.">
+<title>Off the Clock app · interactive concept</title>
+<link rel="icon" href="assets/logo-green-square.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--green:#47704C;--forest:#1E3324;--deep:#14231a;--cream:#FBF6EE;--paper:#F3ECE0;--ink:#151515;--gold:#B8955A;--sage:#DDE6D7;--muted:#6a6f67;--line:rgba(21,21,21,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;min-height:100vh;background:radial-gradient(1200px 700px at 50% 0%,#2b4733 0%,#14231a 60%,#0d1611 100%);color:var(--cream);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}
+img{display:block}
+.stage{display:grid;grid-template-columns:1fr auto 1fr;gap:56px;align-items:center;max-width:1400px;margin:0 auto;padding:48px 40px;min-height:100vh}
+.side h1{font-family:Cormorant,serif;font-weight:500;font-size:46px;line-height:1.02}
+.side h1 em{color:#cfe0c8}
+.k{font-family:Cinzel,serif;letter-spacing:.26em;font-size:11px;color:var(--gold);font-weight:700}
+.side p{color:#b9c2b5;font-size:14px;margin-top:14px;max-width:330px}
+.ctl{display:grid;gap:10px;margin-top:28px;max-width:300px}
+.ctl button{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:14px;border:1px solid rgba(251,246,238,.16);background:rgba(255,255,255,.04);color:var(--cream);font-weight:700;font-size:14px;text-align:left}
+.ctl button.on{background:var(--cream);color:var(--ink)}
+.ctl button.push{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.ctl small{opacity:.6;font-weight:600}
+.legend{max-width:330px;justify-self:start}
+.legend .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(251,246,238,.1);font-size:13px;color:#c9d0c5}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px}
+.legend b{color:var(--cream)}
+/* phone */
+#phone{width:414px;height:868px;border-radius:64px;background:#0b0b0b;padding:12px;box-shadow:0 0 0 2px #2a2a2a,0 50px 100px -30px rgba(0,0,0,.7),inset 0 0 0 2px #1c1c1c;position:relative}
+.screen{width:390px;height:844px;border-radius:52px;overflow:hidden;background:var(--cream);color:var(--ink);position:relative}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;background:#000;border-radius:20px;z-index:30}
+.status{height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 40px;font-weight:700;font-size:16px;position:relative;z-index:25}
+.status .ic{display:flex;gap:6px;align-items:center}
+.views{position:absolute;top:54px;left:0;right:0;bottom:84px;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:4px 20px 26px;display:none;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top{display:flex;justify-content:space-between;align-items:center;margin:4px 0 16px}
+.top img{height:38px}
+.iconbtn{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.iconbtn i{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.hi{font-family:Cormorant,serif;font-size:32px;font-weight:500;line-height:1.05}
+.hi em{color:var(--green)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--sage);color:var(--forest)}
+.tag.c{background:#F1E3C8;color:#7a5a22}
+.tag.r{background:var(--forest);color:var(--cream)}
+.feat{margin-top:16px;border-radius:26px;overflow:hidden;background:var(--deep);color:var(--cream);position:relative}
+.feat img{width:100%;height:170px;object-fit:cover;opacity:.85}
+.feat .ov{position:absolute;top:12px;left:12px}
+.feat .bd{padding:16px 18px 18px}
+.feat h3{font-family:Cormorant,serif;font-weight:500;font-size:28px;line-height:1}
+.feat h3 em{color:#cfe0c8}
+.feat .m{display:flex;gap:14px;font-size:11.5px;color:#c3cbbf;margin:10px 0 14px;font-weight:600}
+.cta{width:100%;padding:14px;border-radius:999px;border:0;background:var(--cream);color:var(--ink);font-weight:800;font-size:14px}
+.cta.dark{background:var(--ink);color:var(--cream)}
+.cta.done{background:var(--green);color:#fff}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.qa button{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 4px;font-size:11px;font-weight:700;color:var(--ink);display:grid;gap:6px;justify-items:center}
+.qa span{width:34px;height:34px;border-radius:12px;background:var(--sage);display:grid;place-items:center;font-size:16px;color:var(--forest)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 10px}
+.sh b{font-family:Cormorant,serif;font-size:24px;font-weight:600}
+.sh small{font-size:11px;color:var(--muted);font-weight:700}
+.hs{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.rc{flex:none;width:200px;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.rc img{width:100%;height:118px;object-fit:cover}
+.rc div{padding:10px 12px}
+.rc b{font-size:13px;display:block;line-height:1.25}
+.rc small{font-size:11px;color:var(--muted)}
+.quote{margin-top:18px;background:var(--paper);border-radius:20px;padding:16px 18px}
+.quote p{font-family:Cormorant,serif;font-style:italic;font-size:21px;line-height:1.15}
+.quote small{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-weight:700}
+/* network */
+.search{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--muted);margin:12px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:12px;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.met{margin:14px 0 4px;background:var(--forest);color:var(--cream);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.met b{font-family:Cormorant,serif;font-size:34px;line-height:1}
+.met small{font-size:12px;color:#c3cbbf;font-weight:600}
+.pc{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;margin-top:10px}
+.av{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-family:Cormorant,serif;font-weight:600;font-size:22px;color:var(--cream);flex:none}
+.pc .t{flex:1;min-width:0}
+.pc b{font-size:14px;display:block}
+.pc small{font-size:11.5px;color:var(--muted);display:block}
+.pc .tg{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pc .tg span{font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--paper);color:var(--forest)}
+.cn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 12px;font-weight:800;font-size:11.5px;color:var(--ink);flex:none}
+.cn.ok{background:var(--green);border-color:var(--green);color:#fff}
+/* alerts */
+.drop{margin-top:14px;border-radius:26px;background:linear-gradient(160deg,#1E3324,#0f1a13);color:var(--cream);padding:20px;position:relative;overflow:hidden}
+.drop:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(184,149,90,.35)}
+.drop h3{font-family:Cormorant,serif;font-weight:500;font-size:28px;line-height:1;margin:10px 0 6px}
+.cd{display:flex;gap:8px;margin:16px 0}
+.cd div{flex:1;background:rgba(251,246,238,.08);border:1px solid rgba(251,246,238,.12);border-radius:14px;padding:10px 0;text-align:center}
+.cd b{font-family:Cormorant,serif;font-size:32px;font-weight:600;display:block;line-height:1}
+.cd small{font-size:9.5px;letter-spacing:.16em;color:var(--gold);font-weight:800}
+.tog{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px}
+.tog b{font-size:14px;display:block}.tog small{font-size:11.5px;color:var(--muted)}
+.sw{width:50px;height:30px;border-radius:999px;background:#d8d6d0;position:relative;border:0;flex:none;transition:.2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.sw.on{background:var(--green)}.sw.on:after{left:23px}
+.testbtn{margin-top:14px;width:100%;padding:14px;border-radius:16px;border:1.5px dashed var(--green);background:var(--sage);color:var(--forest);font-weight:800;font-size:13.5px}
+.nl{margin-top:10px}
+.ni{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ni .ic{width:36px;height:36px;border-radius:12px;background:var(--paper);display:grid;place-items:center;flex:none}
+.ni b{font-size:13px;display:block}.ni small{font-size:11.5px;color:var(--muted)}
+/* push banner */
+.push{position:absolute;top:10px;left:10px;right:10px;z-index:40;background:rgba(250,248,244,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:24px;padding:13px 14px;display:flex;gap:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.4);transform:translateY(-140%);transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.push.on{transform:translateY(46px)}
+.push img{width:40px;height:40px;border-radius:10px;flex:none}
+.push .h{display:flex;justify-content:space-between;font-size:11.5px;color:#6b6b6b;font-weight:700;letter-spacing:.02em}
+.push b{font-size:14px;display:block;margin-top:2px}
+.push p{font-size:13px;color:#333;line-height:1.3}
+/* pass */
+.pass{margin-top:14px;border-radius:28px;background:var(--forest);color:var(--cream);overflow:hidden;position:relative}
+.pass .ph{padding:20px 20px 14px;display:flex;justify-content:space-between;align-items:flex-start}
+.pass .ph img{height:54px}
+.pass .qr{background:var(--cream);margin:0 20px;border-radius:20px;padding:16px;display:flex;gap:16px;align-items:center;color:var(--ink)}
+.pass .qr svg{width:122px;height:122px;flex:none}
+.pass .qr b{font-family:Cormorant,serif;font-size:24px;font-weight:600;line-height:1;display:block}
+.pass .qr small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.pass .tear{display:flex;justify-content:space-between;padding:16px 20px 18px;font-size:11px;color:#c3cbbf;font-weight:600}
+.pass .tear b{display:block;color:var(--cream);font-size:13px;margin-top:2px}
+.sv{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:10px}
+.sv img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}
+.sv b{font-size:13.5px;display:block}.sv small{font-size:11.5px;color:var(--muted)}
+.perk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perk div{background:var(--paper);border-radius:18px;padding:14px}
+.perk b{font-family:Cormorant,serif;font-size:22px;font-weight:600;display:block;line-height:1.05}
+.perk small{font-size:11px;color:var(--muted)}
+/* tabbar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;background:rgba(251,246,238,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 10px 0;z-index:20}
+.tab{background:none;border:0;display:grid;justify-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#9a9c96;letter-spacing:.02em}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--forest)}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:21}
+.toast{position:absolute;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;transition:.3s;z-index:35;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-size:11.5px;color:rgba(251,246,238,.45)}
+@media (max-width:1100px){.stage{grid-template-columns:1fr;justify-items:center;gap:30px;padding:30px 16px 60px}.side,.legend{justify-self:center;text-align:left;width:100%;max-width:414px}.foot{position:static;padding-bottom:20px}}
+@media (max-width:440px){#phone{zoom:.85}}
+</style></head><body>
+<div class="stage">
+ <div class="side">
+  <div class="k">Interactive app concept</div>
+  <h1 style="margin-top:12px">Off the Clock,<br><em>in your pocket.</em></h1>
+  <p>A companion app that keeps Houston’s healthcare community connected between mixers: RSVP in one tap, find the people you met, and never miss a ticket drop.</p>
+  <div class="ctl" id="ctl">
+   <button data-go="home" class="on">Home / Events <small>01</small></button>
+   <button data-go="network">Nurse Network <small>02</small></button>
+   <button data-go="alerts">VIP Alerts <small>03</small></button>
+   <button data-go="pass">Event Pass / VIP <small>04</small></button>
+   <button class="push" data-test-push>Trigger live push notification &#9889;</button>
+  </div>
+ </div>
+
+ <div id="phone"><div class="screen" id="screen">
+  <div class="island"></div>
+  <div class="status"><span id="clock">6:00</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#111"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#111"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#111"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#111"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.3 6.8a6.6 6.6 0 0 1 9.4 0l-1.4 1.4a4.6 4.6 0 0 0-6.6 0zM1 4.5a9.9 9.9 0 0 1 14 0l-1.4 1.4a7.9 7.9 0 0 0-11.2 0z" fill="#111"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#111" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="#111"/><rect x="24.5" y="4.5" width="2" height="4" rx="1" fill="#111" opacity=".4"/></svg></span></div>
+
+  <div class="push" id="push"><img src="assets/logo-green-square.png" alt=""><div style="flex:1"><div class="h"><span>OFF THE CLOCK</span><span>now</span></div><b>✨ Early-bird tickets just dropped</b><p>VIPs get first access to the next Houston mixer. Tap to grab your spot before it goes public.</p></div></div>
+
+  <div class="views">
+   <!-- HOME -->
+   <div class="view on" id="v-home">
+    <div class="top"><img src="assets/logo-script-ink.png" alt="Off the Clock"><button class="iconbtn" data-go="alerts" aria-label="Alerts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i></i></button></div>
+    <div class="hi">Good evening, <em>Ava.</em></div>
+    <div class="sub">Clocked out? Your people are waiting.</div>
+    <div class="feat">
+     <img src="assets/flyer-community-collage.jpg" alt="">
+     <span class="tag c ov">Concept · date TBA</span>
+     <div class="bd"><div class="k" style="font-size:9.5px">NEXT HOUSTON MIXER</div><h3 style="margin-top:6px">The Next <em>Off the Clock</em></h3>
+     <div class="m"><span>📅 2027 · TBA</span><span>📍 Houston, TX</span><span>👥 All healthcare</span></div>
+     <button class="cta" id="rsvpbtn">RSVP · Get Early Access</button></div>
+    </div>
+    <div class="qa">
+     <button data-rsvp-quick><span>✓</span>RSVP</button>
+     <button data-go="network"><span>◎</span>Network</button>
+     <button data-go="pass"><span>▦</span>My Pass</button>
+     <button data-toast="Vendor inquiry started (demo)"><span>✦</span>Vendors</button>
+    </div>
+    <div class="sh"><b>2026 Recaps</b><small>REAL EVENTS · ENDED</small></div>
+    <div class="hs">
+     <div class="rc"><img src="assets/flyer-wellness-rooftop.jpg" alt=""><div><b>Wellness on the Rooftop</b><small>Oct 8 · Skylawn at POST Houston</small></div></div>
+     <div class="rc"><img src="assets/flyer-healthstack-social.jpg" alt="" style="object-position:50% 18%"><div><b>Healthcare Networking Social</b><small>Aug 13 · Porsche River Oaks</small></div></div>
+     <div class="rc"><img src="assets/venue-best-regards-bar.jpg" alt=""><div><b>Off The Clock Nurses Networking</b><small>Feb 5 · Best Regards, Heights</small></div></div>
+    </div>
+    <div class="quote"><p>“Always a great time with Off the Clock! ✨”</p><small>ATTENDEE COMMENT · INSTAGRAM, AUG 2026</small></div>
+   </div>
+
+   <!-- NETWORK -->
+   <div class="view" id="v-network">
+    <div class="top"><div><div class="hi">Nurse <em>Network</em></div><div class="sub">Find the people you met off the clock.</div></div><span class="tag c">Sample</span></div>
+    <div class="search">⌕ Search name, specialty, or hospital…</div>
+    <div class="chips" id="netchips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="icu">ICU</button><button class="chip" data-f="np">NP</button><button class="chip" data-f="travel">Travel</button><button class="chip" data-f="biz">Nursepreneurs</button><button class="chip" data-f="aes">Aesthetics</button><button class="chip" data-f="stu">Students</button></div>
+    <div class="met"><b>6</b><small>people you met at your last mixer are on the app. Connect before the moment fades.</small></div>
+    <div id="netlist">
+     <div class="pc" data-f="icu"><span class="av" style="background:#47704C">AJ</span><div class="t"><b>Ava J., BSN, RN</b><small>CVICU · Texas Medical Center</small><div class="tg"><span>ICU</span><span>Mentor</span></div></div><button class="cn">Connect</button></div>
+     <div class="pc" data-f="np biz"><span class="av" style="background:#B8955A">MT</span><div class="t"><b>Marcus T., FNP-C</b><small>Family NP · launching mobile IV</small><div class="tg"><span>NP</span><span>Nursepreneur</span></div></div><button class="cn">Connect</button></div>
+     <div class="pc" data-f="travel"><span class="av" style="background:#1E3324">KL</span><div class="t"><b>Kiara L., RN</b><small>Travel L&amp;D · new to Houston</small><div class="tg"><span>Travel</span><span>L&amp;D</span></div></div><button class="cn">Connect</button></div>
+     <div class="pc" data-f="aes biz"><span class="av" style="background:#7d6a52">DR</span><div class="t"><b>Dana R., MSN</b><small>Nurse injector · med spa owner</small><div class="tg"><span>Aesthetics</span><span>Nursepreneur</span></div></div><button class="cn">Connect</button></div>
+     <div class="pc" data-f="stu"><span class="av" style="background:#5d7f8a">JN</span><div class="t"><b>Jordan N.</b><small>BSN student · seeking ICU mentor</small><div class="tg"><span>Student</span></div></div><button class="cn">Connect</button></div>
+     <div class="pc" data-f="np icu"><span class="av" style="background:#8a5d5d">SO</span><div class="t"><b>Simone O., AGACNP</b><small>Acute care NP · hospitalist team</small><div class="tg"><span>NP</span><span>ICU</span></div></div><button class="cn">Connect</button></div>
+    </div>
+   </div>
+
+   <!-- ALERTS -->
+   <div class="view" id="v-alerts">
+    <div class="top"><div><div class="hi">VIP <em>Alerts</em></div><div class="sub">Be first when tickets drop.</div></div><span class="tag c">Concept</span></div>
+    <div class="drop"><span class="tag" style="background:var(--gold);color:var(--ink)">VIP Early Bird</span><h3>Next mixer tickets<br>go live in</h3>
+     <div class="cd"><div><b id="cdh">02</b><small>HRS</small></div><div><b id="cdm">14</b><small>MIN</small></div><div><b id="cds">36</b><small>SEC</small></div></div>
+     <button class="cta" id="remind">🔔 Remind me at drop</button></div>
+    <div class="tog"><div><b>Event Drops</b><small>New mixers, socials &amp; wellness sessions</small></div><button class="sw on" aria-label="toggle"></button></div>
+    <div class="tog"><div><b>Early-Bird Tickets</b><small>VIP access before tickets go public</small></div><button class="sw on" aria-label="toggle"></button></div>
+    <div class="tog"><div><b>Job &amp; Collab Leads</b><small>Roles &amp; partnerships from the community</small></div><button class="sw" aria-label="toggle"></button></div>
+    <button class="testbtn" data-test-push>⚡ Send Test Push Notification</button>
+    <div class="sh"><b>Recent</b><small>DEMO FEED</small></div>
+    <div class="nl">
+     <div class="ni"><span class="ic">🥂</span><div><b>“We’ll be back!” ✨</b><small>Next Houston date announcement coming soon</small></div></div>
+     <div class="ni"><span class="ic">🧘🏾‍♀️</span><div><b>Wellness on the Rooftop recap is up</b><small>Relive the skyline stretch at POST Houston</small></div></div>
+     <div class="ni"><span class="ic">🤝</span><div><b>3 new connections from your last event</b><small>Kiara, Marcus &amp; Dana accepted</small></div></div>
+    </div>
+   </div>
+
+   <!-- PASS -->
+   <div class="view" id="v-pass">
+    <div class="top"><div><div class="hi">My <em>Pass</em></div><div class="sub">Tap in at the door. No lines.</div></div><span class="tag c">Concept</span></div>
+    <div class="pass">
+     <div class="ph"><img src="assets/logo-full-cream.png" alt="Off the Clock"><span class="tag" style="background:var(--gold);color:var(--ink)">VIP</span></div>
+     <div class="qr"><svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg><div><small>ADMIT ONE</small><b>Ava Johnson</b><small>BSN, RN · CVICU</small><small style="margin-top:10px;font-weight:800;color:var(--green)">EARLY ACCESS · +1</small></div></div>
+     <div class="tear"><div>EVENT<b>Next OTC Mixer</b></div><div>DATE<b>2027 · TBA</b></div><div>CITY<b>Houston</b></div></div>
+    </div>
+    <div class="sh"><b>Saved RSVPs</b><small>CONCEPT</small></div>
+    <div class="sv"><img src="assets/flyer-community-collage.jpg" alt=""><div><b>Next Off the Clock Mixer</b><small>Early access reserved · date TBA</small></div></div>
+    <div class="sv"><img src="assets/flyer-wellness-rooftop.jpg" alt=""><div><b>Wellness on the Rooftop</b><small>Attended · Oct 8, 2026 ✓</small></div></div>
+    <div class="sh"><b>Member Perks</b><small>CONCEPT</small></div>
+    <div class="perk"><div><b>Early-bird first</b><small>24-hr VIP window before public sale</small></div><div><b>Partner codes</b><small>e.g. OTC26 · 15% off HealthStack ’26</small></div><div><b>Fast check-in</b><small>Scan &amp; go at the door</small></div><div><b>Collab board</b><small>Jobs, panels &amp; vendor calls</small></div></div>
+   </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <nav class="tabbar">
+   <button class="tab on" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Events</button>
+   <button class="tab" data-tab="network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.6.1 4.7 1.9 5.5 5.4"/></svg>Network</button>
+   <button class="tab" data-tab="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Alerts</button>
+   <button class="tab" data-tab="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M12 10h5M12 14h3"/></svg>Pass</button>
+  </nav>
+  <div class="homebar"></div>
+ </div></div>
+
+ <div class="legend">
+  <div class="k">Real vs. concept</div>
+  <div class="row"><span class="dot" style="background:#cfe0c8"></span><span><b>Real:</b> logo, forest-green/cream palette, 2026 events (Feb 5 Best Regards · Aug 13 HealthStack Social · Oct 8 Wellness on the Rooftop), flyers &amp; venue photos from public listings.</span></div>
+  <div class="row"><span class="dot" style="background:var(--gold)"></span><span><b>Concept:</b> next-mixer date, member profiles, VIP countdown, push alerts, digital pass &amp; perks.</span></div>
+  <div class="row"><span class="dot" style="background:#fff"></span><span>Unofficial design concept for Off The Clock Nurses Networking.</span></div>
+ </div>
+</div>
+<div class="foot">Unofficial design concept for Off The Clock Nurses Networking · @offtheclocknursesnetworking</div>
+<script>
+(function(){
+ var tabs=['home','network','alerts','pass'];
+ function go(t){
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+t)});
+  document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+  document.querySelectorAll('#ctl [data-go]').forEach(function(b){b.classList.toggle('on',b.dataset.go===t)});
+  var v=document.getElementById('v-'+t); if(v) v.scrollTop=0;
+ }
+ window.otcGo=go;
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.tab)})});
+ document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+ var toastT; function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},1800)}
+ document.querySelectorAll('[data-toast]').forEach(function(b){b.addEventListener('click',function(){toast(b.dataset.toast)})});
+ var rb=document.getElementById('rsvpbtn');
+ function rsvp(){rb.textContent='✓ You’re on the early-access list';rb.classList.add('done');toast('RSVP saved to your Pass')}
+ rb.addEventListener('click',rsvp);
+ document.querySelector('[data-rsvp-quick]').addEventListener('click',rsvp);
+ document.querySelectorAll('#netchips .chip').forEach(function(c){c.addEventListener('click',function(){
+  document.querySelectorAll('#netchips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=c.dataset.f;
+  document.querySelectorAll('#netlist .pc').forEach(function(p){p.style.display=(f==='all'||p.dataset.f.split(' ').indexOf(f)>=0)?'flex':'none'})})});
+ document.querySelectorAll('.cn').forEach(function(b){b.addEventListener('click',function(){b.textContent='✓ Sent';b.classList.add('ok')})});
+ document.querySelectorAll('.sw').forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('on')})});
+ document.getElementById('remind').addEventListener('click',function(){this.textContent='✓ Reminder set';toast('We’ll ping you at drop time')});
+ var pushT; function push(){var p=document.getElementById('push');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');clearTimeout(pushT);pushT=setTimeout(function(){p.classList.remove('on')},5000)}
+ window.otcPush=push;
+ document.querySelectorAll('[data-test-push]').forEach(function(b){b.addEventListener('click',push)});
+ document.getElementById('push').addEventListener('click',function(){this.classList.remove('on');go('pass')});
+ // countdown
+ var end=Date.now()+(2*3600+14*60+36)*1000;
+ function pad(n){return (n<10?'0':'')+n}
+ function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1000));document.getElementById('cdh').textContent=pad(Math.floor(s/3600));document.getElementById('cdm').textContent=pad(Math.floor(s%3600/60));document.getElementById('cds').textContent=pad(s%60)}
+ tick(); setInterval(tick,1000);
+ // QR-style pattern (decorative, not scannable)
+ var N=29,svg=document.getElementById('qr'),seed=7,out='';
+ function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ function finder(x,y){return '<rect x="'+x+'" y="'+y+'" width="7" height="7" fill="#151515"/><rect x="'+(x+1)+'" y="'+(y+1)+'" width="5" height="5" fill="#FBF6EE"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3" fill="#151515"/>'}
+ function inF(x,y){return (x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9)}
+ for(var y=0;y<N;y++)for(var x=0;x<N;x++){if(inF(x,y))continue;if(rnd()>0.52)out+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#1E3324"/>'}
+ svg.innerHTML=out+finder(0,0)+finder(N-7,0)+finder(0,N-7);
+ // clock
+ var d=new Date(); document.getElementById('clock').textContent='6:30';
+})();
+</script>
+</body></html>
