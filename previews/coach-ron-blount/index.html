@@ -4,387 +4,832 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Coach Ron Blount · Player Development App (Concept)</title>
-<meta name="description" content="Unofficial interactive app concept for Coach Ron Blount (@coach_ronblount), Tampa Bay basketball skill development.">
-<meta property="og:title" content="Coach Ron Blount · Player Development App (Concept)">
-<meta property="og:description" content="Clickable app concept: today's training, drill library, session booking and progress tracking for Coach Ron Blount's hoopers. Unofficial design concept.">
+<title>Coach Ron Blount · Instagram Link-in-Bio (Concept)</title>
+<meta name="description" content="Unofficial Instagram link-in-bio concept for Coach Ron Blount (@coach_ronblount). Parents book training packages and pay with Venmo, Cash App, Zelle, or card in the phone browser. Every booking alerts him by email and SMS. No app download.">
+<meta property="og:title" content="Coach Ron Blount · Instagram Link-in-Bio (Concept)">
+<meta property="og:description" content="One link from his Instagram bio. Book a training package and pay with Venmo, Cash App, Zelle, or card in the browser. Coach Ron gets an email and a text. No app download. Unofficial concept.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qwajd-data.github.io/previews/coach-ron-blount/">
 <meta property="og:image" content="https://qwajd-data.github.io/previews/coach-ron-blount/assets/x-banner.jpg">
-<meta name="theme-color" content="#0b0b0c">
+<meta property="og:image:alt" content="Coach Ron Blount cutting down a net">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coach Ron Blount · Instagram Link-in-Bio (Concept)">
+<meta name="twitter:description" content="Book and pay from his Instagram bio. Venmo, Cash App, Zelle, or card. Email and SMS alerts. No app download.">
+<meta name="twitter:image" content="https://qwajd-data.github.io/previews/coach-ron-blount/assets/x-banner.jpg">
+<meta name="theme-color" content="#09090b">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff2d2d'/%3E%3Cpath d='M8 21.5c2.2-4 5-6.2 8-6.6 3 .4 5.8 2.6 8 6.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='12' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0b0b0c;--card:#16161a;--card2:#1e1e23;--line:#2a2a31;--red:#e2231a;--red2:#ff4b3e;--orange:#f26a21;--white:#f6f5f2;--mute:#9a9aa3;--green:#2fd27a;--radius:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#3a0d0b 0%,#120707 45%,#060606 100%);color:var(--white);min-height:100vh}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:48px;align-items:center;max-width:1320px;margin:0 auto;padding:40px 32px 24px;min-height:calc(100vh - 54px)}
-.panel{background:rgba(20,20,24,.72);border:1px solid #2b2b32;border-radius:22px;padding:24px;backdrop-filter:blur(8px);max-width:360px}
-.panel.left{justify-self:end}.panel.right{justify-self:start}
-.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red2);font-weight:700}
-.panel h1{font-family:Impact,"Anton","Oswald","Arial Narrow",sans-serif;font-weight:400;font-size:40px;line-height:1;margin:10px 0 8px;letter-spacing:.01em;text-transform:uppercase}
-.panel p{color:#c9c9cf;font-size:14px;line-height:1.5}
-.facts{list-style:none;margin:16px 0;display:grid;gap:8px}
-.facts li{font-size:13px;color:#dedee3;display:flex;gap:8px;line-height:1.4}
-.facts li b{color:var(--white)}
-.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;vertical-align:middle}
-.tag.real{background:rgba(47,210,122,.14);color:var(--green);border:1px solid rgba(47,210,122,.35)}
-.tag.concept{background:rgba(242,106,33,.14);color:#ffa36b;border:1px solid rgba(242,106,33,.35)}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mute);align-items:center}
-.ctrl-group{margin-top:16px}
-.ctrl-group h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
-.ctrl{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:#1d1d22;border:1px solid #2c2c33;margin-bottom:8px;font-size:14px;font-weight:600;transition:.15s}
-.ctrl:hover{background:#26262c;border-color:var(--red)}
-.ctrl.primary{background:var(--red);border-color:var(--red)}
-.ctrl.primary:hover{background:var(--red2)}
-/* phone */
-.phone{width:390px;height:844px;border-radius:58px;background:#000;padding:12px;box-shadow:0 0 0 2px #2c2c30,0 0 0 9px #111,0 40px 90px rgba(0,0,0,.65),0 0 120px rgba(226,35,26,.18);position:relative;flex:none}
-.screen{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden;background:var(--bg)}
-.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:60}
-.status{position:absolute;top:0;left:0;right:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-size:15px;font-weight:600;z-index:50}
-.status .icons{display:flex;gap:6px;align-items:center}
-.views{position:absolute;top:50px;bottom:84px;left:0;right:0;overflow:hidden}
-.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:6px 18px 24px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s;scrollbar-width:none}
-.view::-webkit-scrollbar{display:none}
-.view.active{opacity:1;pointer-events:auto;transform:none}
-.tabbar{position:absolute;bottom:0;left:0;right:0;height:84px;background:rgba(14,14,16,.94);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 6px 22px;z-index:40;backdrop-filter:blur(10px)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#7d7d86;width:74px}
-.tab svg{width:24px;height:24px}
-.tab.active{color:var(--white)}
-.tab.active svg{color:var(--red2)}
-.hdr{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
-.hdr .hi{font-size:13px;color:var(--mute)}
-.hdr h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
-.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--orange));display:grid;place-items:center;font-weight:800;font-size:14px;border:2px solid #2b2b31}
-.iconbtn{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid var(--line);position:relative}
-.iconbtn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red2);border:2px solid var(--card)}
-.hero{position:relative;border-radius:22px;overflow:hidden;height:212px;background:#111;margin-bottom:14px}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.88) 100%)}
-.hero .in{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
-.hero .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb3ad;font-weight:800}
-.hero h3{font-family:Impact,"Anton","Oswald","Arial Narrow",sans-serif;font-weight:400;font-size:30px;line-height:1.02;text-transform:uppercase;margin:4px 0 6px}
-.hero .meta{font-size:12.5px;color:#ddd;display:flex;gap:12px}
-.hero .tag{position:absolute;top:12px;left:12px;z-index:3}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:14px;background:var(--red);font-weight:800;font-size:15px;letter-spacing:.01em;transition:.15s}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--card2);border:1px solid var(--line)}
-.btn.done{background:var(--green);color:#04210f}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.card .k{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.card .v{font-size:26px;font-weight:800;margin-top:4px}
-.card .s{font-size:12px;color:var(--mute);margin-top:2px}
-.week{display:flex;gap:5px;margin-top:10px}
-.week span{flex:1;height:6px;border-radius:4px;background:#2b2b31}
-.week span.on{background:var(--red2)}
-.ring{width:54px;height:54px}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px}
-.sec h4{font-size:17px;font-weight:800}
-.sec a,.sec button{font-size:12.5px;color:var(--red2);font-weight:700}
-.session{display:flex;gap:12px;align-items:center}
-.datebox{width:54px;height:58px;border-radius:14px;background:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
-.datebox b{font-size:21px;line-height:1}.datebox small{font-size:10px;font-weight:800;letter-spacing:.1em}
-.session .t{font-weight:800;font-size:15px}.session .d{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.35}
-.realcard{display:flex;gap:12px;align-items:stretch;padding:0;overflow:hidden}
-.realcard img{width:104px;object-fit:cover;flex:none}
-.realcard .body{padding:12px 12px 12px 0}
-.realcard .t{font-weight:800;font-size:14.5px;margin:5px 0 3px}
-.realcard .d{font-size:12px;color:#c4c4cb;line-height:1.4}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin:0 -18px 12px;padding-left:18px;padding-right:18px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:#cfcfd5}
-.chip.on{background:var(--white);color:#0b0b0c;border-color:var(--white)}
-.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--mute);font-size:14px;margin-bottom:12px}
-.drill{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;text-align:left;width:100%}
-.drill .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#2a0f0d,#3d1410);border:1px solid #4a1a15}
-.drill .ic svg{width:28px;height:28px;color:var(--red2)}
-.drill .t{font-weight:800;font-size:15px}
-.drill .d{font-size:12px;color:var(--mute);margin-top:3px}
-.drill .lvl{margin-left:auto;font-size:11px;font-weight:800;color:#ffb3ad;background:rgba(226,35,26,.14);padding:4px 8px;border-radius:8px;flex:none}
-.feature{position:relative;border-radius:20px;overflow:hidden;height:150px;margin-bottom:14px}
-.feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feature::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.25))}
-.feature .in{position:absolute;inset:0;padding:14px;z-index:2;display:flex;flex-direction:column;justify-content:flex-end}
-.feature h3{font-family:Impact,"Anton","Oswald","Arial Narrow",sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.05}
-.feature p{font-size:12px;color:#ddd;margin-top:4px;max-width:230px}
-.feature .tag{position:absolute;top:12px;left:12px;z-index:3}
-/* sheet */
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:70}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:86%;background:#141417;border-top-left-radius:28px;border-top-right-radius:28px;border-top:1px solid #33333a;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:80;overflow-y:auto;padding:10px 20px 30px;scrollbar-width:none}
-.sheet::-webkit-scrollbar{display:none}
-.sheet.on{transform:none}
-.grab{width:40px;height:5px;border-radius:3px;background:#3a3a42;margin:0 auto 14px}
-.sheet h3{font-size:22px;font-weight:800;margin:8px 0 4px}
-.sheet .sub{font-size:13px;color:var(--mute);margin-bottom:14px}
-.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.sets div{background:var(--card2);border-radius:14px;padding:10px;text-align:center;border:1px solid var(--line)}
-.sets b{display:block;font-size:20px}.sets small{font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-.cues{list-style:none;display:grid;gap:8px;margin-bottom:16px}
-.cues li{display:flex;gap:10px;font-size:13.5px;line-height:1.4;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.cues li span{color:var(--red2);font-weight:900}
-.src{font-size:11.5px;color:var(--mute);margin:-4px 0 14px;line-height:1.4}
-/* book */
-.types{display:grid;gap:10px;margin-bottom:6px}
-.type{text-align:left;display:flex;gap:12px;align-items:center;padding:13px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);width:100%}
-.type.on{border-color:var(--red2);background:#1e1212}
-.type .t{font-weight:800;font-size:14.5px}
-.type .d{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.35}
-.type .p{margin-left:auto;text-align:right;font-weight:800;font-size:14px;flex:none}
-.type .p small{display:block;font-size:10px;color:var(--mute);font-weight:700}
-.radio{width:20px;height:20px;border-radius:50%;border:2px solid #4a4a52;flex:none;display:grid;place-items:center}
-.type.on .radio{border-color:var(--red2)}
-.type.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--red2)}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.day{padding:10px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
-.day small{display:block;font-size:10.5px;color:var(--mute);font-weight:700}
-.day b{font-size:17px}
-.day.on{background:var(--red);border-color:var(--red)}.day.on small{color:#ffd5d2}
-.day.off{opacity:.35;pointer-events:none}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.slot{padding:11px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:700;text-align:center}
-.slot.on{background:var(--white);color:#0b0b0c}
-.slot.full{opacity:.35;text-decoration:line-through;pointer-events:none}
-.loc{display:flex;gap:10px;align-items:center;font-size:13px;color:#d4d4da;margin:14px 0}
-.note{font-size:11.5px;color:var(--mute);line-height:1.45;margin-top:10px;text-align:center}
-.confirm{text-align:center;padding-top:6px}
-.check{width:74px;height:74px;border-radius:50%;background:rgba(47,210,122,.15);display:grid;place-items:center;margin:4px auto 12px;border:2px solid var(--green)}
-.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 14px;text-align:left;margin:14px 0}
-.summary div{display:flex;justify-content:space-between;padding:10px 0;font-size:13.5px;border-bottom:1px solid var(--line)}
-.summary div:last-child{border:0}.summary span{color:var(--mute)}
-/* progress */
-.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:12px}
-.seg button{flex:1;padding:8px 0;border-radius:9px;font-size:13px;font-weight:700;color:var(--mute)}
-.seg button.on{background:var(--card2);color:var(--white)}
-.chart{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:12px;padding:0 2px}
-.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--red2),#7a130e);transition:height .5s cubic-bezier(.2,.8,.2,1)}
-.bar small{font-size:10.5px;color:var(--mute);font-weight:700}
-.bar.today i{background:linear-gradient(180deg,#fff,#bdbdbd)}
-.log{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.log:last-child{border:0}
-.log .t{font-weight:700}.log .d{font-size:11.5px;color:var(--mute);margin-top:2px}
-.log .n{font-weight:800;color:var(--green);font-size:13px}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.toggle-row:last-child{border:0}
-.toggle-row .t{font-weight:700;font-size:14px}.toggle-row .d{font-size:11.5px;color:var(--mute);margin-top:2px}
-.sw{width:50px;height:30px;border-radius:999px;background:#3a3a42;position:relative;transition:.2s;flex:none}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
-.sw.on{background:var(--green)}.sw.on::after{left:23px}
-.coach{display:flex;gap:12px;align-items:center}
-.coach img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 85%;border:2px solid var(--red)}
-/* push */
-.push{position:absolute;top:8px;left:10px;right:10px;z-index:90;background:rgba(38,38,44,.92);backdrop-filter:blur(18px);border-radius:22px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.9,.25,1.15);box-shadow:0 16px 40px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
-.push.on{transform:translateY(42px)}
-.push .appic{width:38px;height:38px;border-radius:10px;background:var(--red);display:grid;place-items:center;flex:none;font-family:Impact,"Anton","Arial Narrow",sans-serif;font-size:15px;letter-spacing:.02em}
-.push .top{display:flex;justify-content:space-between;font-size:12px;color:#bbb;font-weight:600}
-.push .t{font-size:14px;font-weight:800;margin-top:1px}
-.push .b{font-size:13px;color:#e4e4e8;line-height:1.35;margin-top:1px}
-.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,20px);background:#fff;color:#0b0b0c;font-size:13px;font-weight:800;padding:10px 16px;border-radius:999px;opacity:0;transition:.25s;z-index:95;white-space:nowrap}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.foot{text-align:center;color:#8d8d95;font-size:12.5px;padding:14px 16px 24px}
-.foot code{color:#c9c9cf}
-.inapp-note{font-size:10.5px;color:#6f6f78;text-align:center;margin-top:16px;line-height:1.4}
-@media (max-width:1180px){
- .stage{grid-template-columns:1fr;justify-items:center;gap:28px}
- .panel.left,.panel.right{justify-self:center;max-width:430px;width:100%}
- .panel.left{order:2}.phone{order:1}.panel.right{order:3}
+:root{
+  --bg:#09090b;--card:#141416;--card2:#1c1c21;--line:rgba(255,255,255,.1);
+  --text:#f6f3ee;--mute:#a8a8b2;--red:#ff2d2d;--red2:#ff5a3c;--green:#3dd68c;
+  --venmo:#3d95ce;--cash:#00c244;--zelle:#7c4dff;--gold:#e7c27a;
+  --shadow:0 30px 70px rgba(0,0,0,.45);
 }
-@media (max-width:600px){
- body{background:var(--bg)}
- .stage{padding:0;gap:20px;min-height:0}
- .phone{width:100vw;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none}
- .screen{border-radius:0}
- .island{display:none}
- .panel{border-radius:18px;margin:0 14px;width:auto;max-width:none}
- .panel.left,.panel.right{width:calc(100vw - 28px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:
+  radial-gradient(900px 520px at 50% -12%,rgba(255,45,45,.22),transparent 58%),
+  radial-gradient(700px 480px at 100% 110%,rgba(124,77,255,.16),transparent 55%),
+  #050506;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;text-align:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:36px;align-items:center;max-width:1280px;margin:0 auto;padding:28px 28px 12px;min-height:calc(100vh - 64px)}
+.panel{background:rgba(18,18,22,.78);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:22px;backdrop-filter:blur(10px);max-width:340px;width:100%;box-shadow:var(--shadow)}
+.panel.left{justify-self:end}.panel.right{justify-self:start}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);font-weight:800}
+.panel h2{font-size:32px;line-height:.95;letter-spacing:-.03em;margin:8px 0 10px;font-weight:800}
+.panel .lead{color:#d5d5dc;font-size:14px;line-height:1.45}
+.points{list-style:none;display:grid;gap:10px;margin-top:16px}
+.points li{display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:13px;line-height:1.35;color:#dddde3}
+.points b{display:block;color:#fff;font-size:13.5px}
+.num{width:26px;height:26px;border-radius:8px;background:rgba(255,45,45,.14);color:#ffb4aa;display:grid;place-items:center;font-size:12px;font-weight:800}
+.fine{color:var(--mute);font-size:11.5px;line-height:1.4;margin-top:12px}
+.ctrl-group{margin-top:16px}
+.ctrl-group h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.ctrl{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#1b1b20;border:1px solid #2c2c33;margin-bottom:7px;font-size:13.5px;font-weight:700}
+.ctrl:hover{border-color:var(--red);background:#24242b}
+.ctrl.primary{background:var(--red);border-color:var(--red);color:#fff}
+.ctrl.primary:hover{background:#ff4438}
+.phone{width:390px;height:min(844px,calc(100vh - 48px));min-height:700px;border-radius:54px;background:#000;padding:10px;box-shadow:0 0 0 2px #2a2a2e,0 0 0 8px #111,0 40px 80px rgba(0,0,0,.55),0 0 100px rgba(255,45,45,.14);position:relative;flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:118px;height:32px;background:#000;border-radius:20px;z-index:60}
+.status{position:absolute;top:0;left:0;right:0;height:48px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 26px 6px;font-size:14px;font-weight:700;z-index:50;pointer-events:none}
+.status .icons{display:flex;gap:5px;align-items:center}
+.views{position:relative;flex:1;min-height:0}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:52px 16px 18px;opacity:0;visibility:hidden;pointer-events:none;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.active{opacity:1;visibility:visible;pointer-events:auto}
+.tabbar{flex:none;height:76px;background:rgba(12,12,14,.94);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px 16px;z-index:40;backdrop-filter:blur(12px)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:#8d8d96;width:74px;padding-top:2px}
+.tab svg{width:22px;height:22px}
+.tab.active{color:#fff}
+.tab.active svg{stroke:var(--red2)}
+.tab.has::after{content:"";position:absolute;top:0;right:16px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px #0e0e10}
+.hero{position:relative;height:96px;border-radius:18px;overflow:hidden;margin-bottom:0;background:#111}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:12% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.15) 40%,rgba(0,0,0,.45))}
+.igpill{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:rgba(10,10,12,.78);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px;backdrop-filter:blur(8px)}
+.igdot{width:8px;height:8px;border-radius:50%;background:conic-gradient(#f9ce34,#ee2a7b,#6228d7,#f9ce34);flex:none}
+.ident{margin-top:-34px;position:relative;z-index:2}
+.avatarwrap{padding:2px;border-radius:50%;background:conic-gradient(from 210deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);display:inline-block}
+.avatar{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:50% 40%;border:3px solid var(--bg);background:#222}
+.who{margin-top:8px}
+.name{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.ighandle{color:#eee;font-size:13px;font-weight:650;margin-top:3px}
+.cred{color:var(--mute);font-size:12px;margin-top:2px;line-height:1.35}
+h1{font-size:30px;line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:12px 0 6px}
+.lede{color:#c9c9d1;font-size:13.5px;line-height:1.4}
+.payrow{display:flex;gap:6px;margin:12px 0}
+.paychip{flex:1;text-align:center;font-size:11px;font-weight:800;padding:7px 0;border-radius:999px;border:1px solid transparent}
+.paychip.venmo{background:rgba(61,149,206,.18);color:#9fd4f5}
+.paychip.cash{background:rgba(0,194,68,.16);color:#8ef0b0}
+.paychip.zelle{background:rgba(124,77,255,.18);color:#d2c4ff}
+.paychip.card{background:rgba(255,255,255,.08);color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 12px;border-radius:14px;background:var(--red);color:#fff;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#fff;margin-top:8px}
+.btn.venmo{background:var(--venmo)}
+.btn.cash,.btn.cashapp{background:var(--cash);color:#04140a}
+.btn.zelle{background:var(--zelle)}
+.btn.card{background:#0a0a0c;border:1px solid #3a3a40}
+.btn[disabled]{opacity:.6}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.trust b{display:block;font-size:12.5px;letter-spacing:-.01em}
+.trust span{display:block;color:var(--mute);font-size:11.5px;line-height:1.3;margin-top:3px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 6px}
+.sec h3{font-size:15px;font-weight:800}
+.seg{display:flex;background:#141416;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;text-align:center;padding:8px 6px;border-radius:9px;font-size:12.5px;font-weight:800;color:var(--mute)}
+.seg button.on{background:#2a2a31;color:#fff}
+.offer{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;margin-bottom:8px}
+.offer > span:first-child{min-width:0;flex:1}
+.offer .t{display:block;font-weight:800;font-size:14px}
+.offer .d{display:block;color:var(--mute);font-size:12px;margin-top:2px;line-height:1.3}
+.offer .pr{margin-left:auto;font-weight:800;font-size:14px;flex:none;text-align:right}
+.offer .pr small{display:block;font-weight:700;color:var(--mute);font-size:10px}
+.igcard{display:grid;grid-template-columns:96px 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:8px}
+.igcard img{width:96px;height:100%;min-height:112px;object-fit:cover}
+.igcard div{padding:10px 12px}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:rgba(231,194,122,.12);border:1px solid rgba(231,194,122,.3);padding:3px 6px;border-radius:999px}
+.igcard b{display:block;margin:5px 0 3px;font-size:13.5px}
+.igcard p,.note{color:#c4c4cc;font-size:12px;line-height:1.4}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red2);font-weight:800}
+.view h2.screen-title{font-size:23px;letter-spacing:-.03em;font-weight:800;margin:0 0 4px}
+.packgrid,.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pack,.payopt{background:var(--card);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;padding:7px 10px;text-align:left;width:100%}
+.pack.on{border-color:var(--red2);background:#2a1412}
+.pack .pname{display:block;font-weight:800;font-size:13.5px;letter-spacing:-.01em}
+.pack .pprice{float:right;font-weight:800;font-size:14px;text-align:right}
+.pack .pprice small{display:block;font-size:10px;font-weight:700;color:var(--mute)}
+.pack .pdetail{display:block;clear:both;color:var(--mute);font-size:11.5px;margin-top:4px;line-height:1.3}
+.pack .save{display:block;color:var(--green);font-size:11px;font-weight:800;margin-top:3px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+.slot{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 0}
+.slot b{display:block;font-size:12px}
+.slot small{color:var(--mute);font-size:10px;font-weight:700}
+.slot.on{background:#fff;color:#111;border-color:#fff}
+.slot.on small{color:#444}
+.paylabel{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:2px 0 8px}
+.payopt{display:flex;gap:8px;align-items:center;min-height:44px}
+.payopt .mk{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:11px;flex:none;color:#fff}
+.payopt .mk.venmo{background:var(--venmo)}
+.payopt .mk.cash,.payopt .mk.cashapp{background:var(--cash);color:#04140a}
+.payopt .mk.zelle{background:var(--zelle)}
+.payopt .mk.card{background:#2a2a30;border:1px solid #444}
+.payopt .nm{font-weight:800;font-size:13px;line-height:1.15}
+.payopt .sub{display:block;color:var(--mute);font-size:10.5px;font-weight:700;margin-top:2px}
+.payopt.on{background:#1a120f}
+.payopt.on.venmo{border-color:var(--venmo)}
+.payopt.on.cash,.payopt.on.cashapp{border-color:var(--cash);background:#102216}
+.payopt.on.zelle{border-color:var(--zelle)}
+.payopt.on.card{border-color:#fff}
+.method{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px;margin-top:6px}
+.method .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.handle{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700}
+.copy{flex:none;background:#fff;color:#111;font-size:12px;font-weight:800;border-radius:999px;padding:6px 10px}
+.linkbox{margin-top:8px;background:#0e0e11;border-radius:10px;padding:8px 10px;font-size:11.5px;color:#cfcfd6}
+.linkbox span{display:block;color:var(--mute);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.memo{margin-top:8px;font-size:12.5px;color:#e4e4ea;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.names label{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.names input{width:100%;margin-top:4px;background:#0e0e11;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px}
+.sticky{padding-top:8px}
+.a1hero{background:linear-gradient(160deg,#3a120f,#141416 55%);border:1px solid rgba(255,90,60,.35);border-radius:18px;padding:14px;margin-bottom:12px}
+.a1hero h2{font-size:24px;letter-spacing:-.03em;margin:6px 0 4px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd0c6;background:rgba(255,45,45,.16);border:1px solid rgba(255,90,60,.4);padding:4px 8px;border-radius:999px}
+.noapp{background:linear-gradient(180deg,#143226,#0e2419);border:1px solid rgba(61,214,140,.4);border-radius:16px;padding:10px 12px}
+.noapp b{display:block;color:#c8f8df;font-size:16px;letter-spacing:-.02em}
+.noapp p{color:#d7efe3;font-size:13px;line-height:1.35;margin-top:4px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#fff;margin-top:6px}
+.mail,.thread{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-top:8px}
+.mail .from,.thread .who{font-size:11px;color:var(--mute);font-weight:700}
+.mail h3{font-size:15px;letter-spacing:-.02em;margin:4px 0 6px}
+.mail p,.bubble{font-size:13.5px;line-height:1.4;color:#eee}
+.bubble{background:#2c2c33;border-radius:16px 16px 16px 5px;padding:10px 12px;margin-top:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:7px 10px;font-size:12px;font-weight:800;color:#ddd}
+.chip.on{background:#fff;color:#111;border-color:#fff}
+.check{width:64px;height:64px;border-radius:50%;margin:4px auto 8px;display:grid;place-items:center;background:rgba(61,214,140,.14);border:2px solid var(--green);color:var(--green)}
+.confirm{text-align:center}
+.confirm h2{font-size:28px;letter-spacing:-.03em}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px;text-align:left;margin:12px 0}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.summary div:last-child{border:0}
+.summary span{color:var(--mute)}
+.summary b{font-weight:800;text-align:right}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.58);opacity:0;pointer-events:none;transition:opacity .25s;z-index:70}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:#121214;border-top-left-radius:26px;border-top-right-radius:26px;border-top:1px solid #333;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:80;overflow-y:auto;padding:8px 18px 22px;scrollbar-width:none}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#3a3a42;margin:4px auto 12px}
+.sheetbrand{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sheetamt{font-size:40px;font-weight:800;letter-spacing:-.04em;margin:4px 0}
+.sheetto,.sheetnote{font-size:14px;color:#ddd;line-height:1.35}
+.sheetnote{margin:8px 0 14px;color:#bbb}
+.banner{position:absolute;top:8px;left:10px;right:10px;z-index:90;background:rgba(36,36,42,.94);backdrop-filter:blur(16px);border-radius:20px;padding:12px;display:flex;gap:10px;align-items:flex-start;transform:translateY(-150%);transition:transform .4s cubic-bezier(.2,.9,.25,1.1);box-shadow:0 16px 40px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);text-align:left}
+.banner.on{transform:none}
+.bmark{width:36px;height:36px;border-radius:10px;background:#3a6ea5;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.banner .top{display:flex;justify-content:space-between;font-size:11px;color:#bbb;font-weight:700}
+.banner .t{font-size:14px;font-weight:800;margin-top:1px}
+.banner .b{font-size:12.5px;color:#e6e6ea;line-height:1.3;margin-top:1px}
+.toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-10px);background:#fff;color:#111;font-size:13px;font-weight:800;padding:10px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:95;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:#8d8d96;font-size:12px;line-height:1.45;padding:8px 20px 28px;max-width:820px;margin:0 auto}
+.foot code{color:#d0d0d6}
+.inphone{color:#7d7d86;font-size:11px;line-height:1.4;text-align:center;margin-top:12px}
+@media (max-width:1100px){
+  .stage{grid-template-columns:1fr;justify-items:center;gap:22px}
+  .panel.left,.panel.right{justify-self:center;max-width:460px}
+}
+@media (max-width:760px){
+  html,body{height:100%;overflow:hidden;background:#09090b}
+  .stage{display:flex;flex-direction:column;padding:0;gap:0;min-height:0;height:100dvh;overflow:hidden}
+  .panel,.foot{display:none}
+  .phone{order:-1;width:100%;height:100dvh;min-height:0;border-radius:0;padding:0;box-shadow:none}
+  .screen{border-radius:0}
+  .island{display:none}
+  .panel{margin:0 14px;max-width:none}
+  .panel.right{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
 }
 </style>
 </head>
 <body>
 <main class="stage">
- <aside class="panel left">
-  <div class="eyebrow">App Concept · Tampa Bay Hoops</div>
-  <h1>Coach Ron Blount</h1>
-  <p>A player-development app built around how Coach Ron already trains: small-group skill work, game-speed reps, film, and recruiting exposure.</p>
-  <ul class="facts">
-   <li>🏀 <span><b>Basketball skill development</b> trainer, Tampa Bay, FL <span class="tag real">Real</span></span></li>
-   <li>🏆 <span><b>2025 Hillsborough County Coach of the Year</b> (Bay Area Hoops), SLAM Tampa Spartans <span class="tag real">Real</span></span></li>
-   <li>📍 <span>Trains at <b>@prov15ion_strengthandskill</b> <span class="tag real">Real</span></span></li>
-   <li>🎓 <span>Asst. Coach / Recruiting Coordinator, <b>A1 Elite Tampa</b> (PRO16 League) <span class="tag real">Real</span></span></li>
-  </ul>
-  <div class="legend"><span class="tag real">Real</span> pulled from public posts <span class="tag concept">Concept</span> sample / placeholder</div>
- </aside>
+  <aside class="panel left">
+    <div class="eyebrow">Concept · Instagram link-in-bio</div>
+    <h2>Coach Ron Blount</h2>
+    <p class="lead">Parents tap the single link in his Instagram bio, book a package, and pay in the phone browser. His posts and engagement stay on Instagram.</p>
+    <ul class="points">
+      <li><span class="num">1</span><span><b>Instagram stays Instagram.</b> This hub only books and takes payment. It does not replace his content.</span></li>
+      <li><span class="num">2</span><span><b>No app download.</b> Every booking sends email and SMS to Coach Ron. Nothing to install.</span></li>
+      <li><span class="num">3</span><span><b>Venmo, Cash App, Zelle, or card.</b> One-tap link, handle copy, instant receipt. No payment screenshots in DMs.</span></li>
+      <li><span class="num">4</span><span><b>A1 Basketball, same link.</b> 1-on-1 training and A1 clinics can both live on this hub.</span></li>
+    </ul>
+    <p class="fine">Prices, times, payment handles, and the inbox <code>coach-alerts@ronblount.demo</code> are placeholders.</p>
+  </aside>
 
- <div class="phone" id="phone">
-  <div class="screen" id="screen">
-   <div class="island"></div>
-   <div class="status"><span>9:41</span><span class="icons">
-    <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-    <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.3 10.3 0 0 0 8 .6 10.3 10.3 0 0 0 .7 3.5L2 4.9a8.4 8.4 0 0 1 6-2.4Zm0 3.8c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.6 6.6 0 0 0 8 4.4 6.6 6.6 0 0 0 3.3 6.2l1.3 1.4C5.5 6.8 6.7 6.3 8 6.3Zm0 3.7 2-2.1a2.9 2.9 0 0 0-4 0L8 10Z"/></svg>
-    <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="23.5" y="4" width="1.5" height="4" rx=".7" fill="#fff" opacity=".5"/></svg>
-   </span></div>
+  <div class="phone" id="phone">
+    <div class="screen" id="screen">
+      <div class="island" aria-hidden="true"></div>
+      <div class="status" aria-hidden="true"><span>9:41</span><span class="icons">
+        <svg width="17" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.4c2.2 0 4.2.9 5.7 2.3l1.2-1.3A9.8 9.8 0 0 0 8 .4 9.8 9.8 0 0 0 1.1 3.4l1.2 1.3A7.8 7.8 0 0 1 8 2.4Zm0 3.6c1.2 0 2.4.5 3.2 1.2l1.2-1.3A6.2 6.2 0 0 0 8 4.2a6.2 6.2 0 0 0-4.4 1.7l1.2 1.3A4.4 4.4 0 0 1 8 6Zm0 3.5 1.9-2a2.7 2.7 0 0 0-3.8 0L8 9.5Z"/></svg>
+        <svg width="25" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#fff"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#fff"/></svg>
+      </span></div>
 
-   <div class="push" id="push"><div class="appic">CR</div><div style="flex:1;min-width:0"><div class="top"><span>COACH RON</span><span>now</span></div><div class="t" id="pushT">Session reminder</div><div class="b" id="pushB">Small Group starts in 1 hr at ProV15ION.</div></div></div>
+      <button class="banner" id="banner" type="button" data-act="banner">
+        <div class="bmark">Mail</div>
+        <div style="flex:1;min-width:0">
+          <div class="top"><span>Mail · Messages</span><span>now</span></div>
+          <div class="t" id="banT">Email + SMS to Coach Ron</div>
+          <div class="b" id="banB">New booking. No app to open.</div>
+        </div>
+      </button>
 
-   <div class="views">
-    <!-- HOME -->
-    <section class="view active" id="v-home">
-     <div class="hdr"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">JR</div><div><div class="hi">Saturday · Week 3</div><h2>What's good, Hooper</h2></div></div><button class="iconbtn" onclick="demo.push('feedback')" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="dot"></span></button></div>
-     <div class="hero"><img src="assets/x-banner.jpg" alt="Coach Ron Blount cutting down the net"><span class="tag concept">Today · sample plan</span>
-      <div class="in"><div class="label">Today's focus</div><h3>Pick &amp; Roll<br>Decision Making</h3><div class="meta"><span>⏱ 60 min</span><span>🏀 5 drills</span><span>🔥 Game speed</span></div></div></div>
-     <button class="btn" id="startBtn" onclick="demo.openDrill('pnr')"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg>Start Today's Session</button>
-     <div class="row">
-      <div class="card"><div class="k">Streak</div><div class="v" id="streakV">4 days</div><div class="week" id="weekBar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div></div>
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><div class="k">Readiness</div><div class="v">86</div><div class="s">Legs fresh</div></div><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2b2b31" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#2fd27a" stroke-width="4" stroke-linecap="round" stroke-dasharray="81 95" transform="rotate(-90 18 18)"/></svg></div>
-     </div>
-     <div class="sec"><h4>Next session</h4><button onclick="demo.go('book')">Book more</button></div>
-     <div class="card session"><div class="datebox"><small>SUN</small><b>13</b></div><div><div class="t">Small Group · 6 players max</div><div class="d">Pick &amp; roll reads · 4:00 PM<br>ProV15ION Strength &amp; Skill</div></div><span class="tag concept" style="margin-left:auto">Sample</span></div>
-     <div class="sec"><h4>From Coach Ron's feed</h4></div>
-     <div class="card realcard"><img src="assets/ig-sunday-service.jpg" alt="Coach Ron Blount leading a small-group training session"><div class="body"><span class="tag real">Real · Instagram</span><div class="t">"Sunday Service"</div><div class="d">Sundays Aug 30 – Sep 20 · $125 · limited to 15 players. Ball handling, shooting, 3-level scoring, passing + IQ reads. With @juwan_d_23.</div></div></div>
-     <p class="inapp-note">Athlete name, streak, readiness &amp; schedule are sample data.</p>
-    </section>
+      <div class="views">
+        <section class="view active" id="v-hub" aria-label="Instagram link in bio">
+          <div class="hero">
+            <img src="assets/x-banner.jpg" alt="Coach Ron Blount cutting down a net" width="1500" height="499">
+            <div class="igpill"><span class="igdot" aria-hidden="true"></span> Instagram link in bio</div>
+          </div>
+          <div class="ident">
+            <div class="avatarwrap"><img class="avatar" src="assets/avatar.jpg" alt="" width="280" height="280"></div>
+          </div>
+          <div class="who">
+            <div class="name">Coach Ron Blount</div>
+            <div class="ighandle">@coach_ronblount · Tampa Bay</div>
+            <div class="cred">2025 Hillsborough County Coach of the Year · Bay Area Hoops</div>
+          </div>
+          <h1>Book and pay in 30 seconds.</h1>
+          <p class="lede">One link from his Instagram bio. Pick a package, pay in this browser, and the spot is booked. Film and posts stay on Instagram.</p>
+          <div class="payrow" role="group" aria-label="Payment methods">
+            <button class="paychip venmo" type="button" data-act="paychip" data-pay="venmo">Venmo</button>
+            <button class="paychip cash" type="button" data-act="paychip" data-pay="cashapp">Cash App</button>
+            <button class="paychip zelle" type="button" data-act="paychip" data-pay="zelle">Zelle</button>
+            <button class="paychip card" type="button" data-act="paychip" data-pay="card">Card</button>
+          </div>
+          <button class="btn" type="button" data-act="buy" data-id="pack4">Book a training package</button>
+          <button class="btn ghost" type="button" data-act="go" data-to="a1">A1 Basketball clinics</button>
+          <div class="trust">
+            <div><b>No app download</b><span>Not for parents. Not for Coach Ron.</span></div>
+            <div><b>Email + SMS</b><span>Instant alert to his inbox and his phone.</span></div>
+          </div>
+          <div class="sec"><h3>On this link</h3></div>
+          <div class="seg" id="hubSeg" role="tablist" aria-label="What to book">
+            <button type="button" class="on" data-act="group" data-g="train" role="tab" aria-selected="true">1-on-1 training</button>
+            <button type="button" data-act="group" data-g="a1" role="tab" aria-selected="false">A1 Basketball</button>
+          </div>
+          <div id="hubList" style="margin-top:56px"></div>
+          <article class="igcard">
+            <img src="assets/ig-sunday-service.jpg" alt="Training clip that stays on Instagram" width="640" height="640">
+            <div>
+              <span class="tag">Stays on Instagram</span>
+              <b>Clips and announcements</b>
+              <p>This link does not replace @coach_ronblount. It takes the booking and the payment so DMs stay for conversation.</p>
+            </div>
+          </article>
+          <p class="inphone">Unofficial concept, not an official page. Sample prices, times, and demo payment handles.</p>
+        </section>
 
-    <!-- PROGRAMS -->
-    <section class="view" id="v-programs">
-     <div class="hdr"><div><div class="hi">Drill library</div><h2>Programs</h2></div><div class="iconbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div></div>
-     <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search drills, sets, film…</div>
-     <div class="chips" id="chips"></div>
-     <div class="feature"><img src="assets/ig-sunday-service.jpg" alt="Small group training"><span class="tag real">Real focus areas</span><div class="in"><h3>Pro Level Reps</h3><p>Game shots off multiple actions · Horns set · Rescreens · Shot separation</p></div></div>
-     <div id="drillList"></div>
-     <p class="inapp-note">Focus areas come from Coach Ron's public posts. Sets, reps &amp; cues are sample content for the concept.</p>
-    </section>
+        <section class="view" id="v-pay" aria-label="Training packages and checkout"></section>
+        <section class="view" id="v-a1" aria-label="A1 Basketball"></section>
+        <section class="view" id="v-alert" aria-label="Coach alert preview"></section>
+        <section class="view" id="v-receipt" aria-label="Booking confirmation"></section>
+      </div>
 
-    <!-- BOOK -->
-    <section class="view" id="v-book">
-     <div class="hdr"><div><div class="hi">Train with Coach Ron</div><h2>Book a Session</h2></div><span class="tag concept">Demo</span></div>
-     <div class="types" id="types"></div>
-     <div class="sec"><h4 id="monthLbl">December 2026</h4></div>
-     <div class="days" id="days"></div>
-     <div class="sec"><h4>Available times</h4><span style="font-size:12px;color:var(--mute)" id="spotsLbl"></span></div>
-     <div class="slots" id="slots"></div>
-     <div class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4b3e" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>ProV15ION Strength &amp; Skill · Tampa Bay</span></div>
-     <button class="btn" id="bookBtn" onclick="demo.requestBooking()">Request Booking</button>
-     <p class="note">Concept booking flow. Times and prices for 1-on-1, small group &amp; film sessions are placeholders until Coach Ron sets them.</p>
-    </section>
+      <nav class="tabbar" aria-label="Sections">
+        <button class="tab active" type="button" data-act="go" data-to="hub" data-tab="hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>Hub</button>
+        <button class="tab" type="button" data-act="go" data-to="pay" data-tab="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Packages</button>
+        <button class="tab" type="button" data-act="go" data-to="a1" data-tab="a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4c2 2.4 3 5 3 8s-1 5.6-3 8c-2-2.4-3-5-3-8s1-5.6 3-8Z"/><path d="M4.5 9.5h15M4.5 14.5h15"/></svg>A1</button>
+        <button class="tab" type="button" data-act="go" data-to="alert" data-tab="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Alerts</button>
+      </nav>
 
-    <!-- PROGRESS -->
-    <section class="view" id="v-progress">
-     <div class="hdr"><div><div class="hi">Your development</div><h2>Progress</h2></div><div class="avatar">JR</div></div>
-     <div class="seg" id="seg"><button class="on" data-m="makes">Makes</button><button data-m="three">3PT %</button><button data-m="handle">Handle</button></div>
-     <div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><div><div class="k" id="mLbl">Shots made · this week</div><div class="v" id="mVal">1,240</div></div><div style="color:var(--green);font-weight:800;font-size:13px" id="mDelta">▲ 12% vs last wk</div></div>
-      <div class="chart" id="chart"></div></div>
-     <div class="row">
-      <div class="card"><div class="k">Sessions</div><div class="v" id="sessCount">11</div><div class="s">logged this month</div></div>
-      <div class="card"><div class="k">Film notes</div><div class="v">3</div><div class="s">from Coach Ron</div></div>
-     </div>
-     <div class="sec"><h4>Logged sessions</h4></div>
-     <div class="card" style="padding:4px 14px" id="logList"></div>
-     <div class="sec"><h4>Coach check-ins</h4></div>
-     <div class="card" style="padding:12px 14px">
-      <div class="coach" style="padding-bottom:10px;border-bottom:1px solid var(--line)"><img src="assets/ig-head-coach.jpg" alt="Coach Ron Blount"><div><div style="font-weight:800">Coach Ron Blount</div><div style="font-size:12px;color:var(--mute)">Player Development · Tampa Bay</div></div></div>
-      <div class="toggle-row"><div><div class="t">Session reminders</div><div class="d">1 hour before every booked session</div></div><button class="sw on" onclick="this.classList.toggle('on')" aria-label="Session reminders"></button></div>
-      <div class="toggle-row"><div><div class="t">Drill feedback alerts</div><div class="d">When Coach Ron reviews your film</div></div><button class="sw on" onclick="this.classList.toggle('on')" aria-label="Drill feedback alerts"></button></div>
-      <div class="toggle-row"><div><div class="t">New session drops</div><div class="d">Small-group spots go fast</div></div><button class="sw" onclick="this.classList.toggle('on')" aria-label="New session drops"></button></div>
-     </div>
-     <div style="display:grid;gap:8px;margin-top:12px">
-      <button class="btn" onclick="demo.push('reminder')">🔔 Test Push Notification</button>
-      <button class="btn ghost" onclick="demo.push('feedback')">Simulate drill feedback</button>
-     </div>
-     <p class="inapp-note">All stats, logs and alerts are sample data for this concept.</p>
-    </section>
-   </div>
-
-   <nav class="tabbar" id="tabbar">
-    <button class="tab active" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</button>
-    <button class="tab" data-tab="programs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg>Drills</button>
-    <button class="tab" data-tab="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</button>
-    <button class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progress</button>
-   </nav>
-
-   <div class="scrim" id="scrim" onclick="demo.closeSheet()"></div>
-   <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
-   <div class="toast" id="toast"></div>
+      <div class="scrim" id="scrim" data-act="close-sheet"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div id="sheetBody"></div></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
   </div>
- </div>
 
- <aside class="panel right">
-  <div class="eyebrow">Demo controls</div>
-  <div class="ctrl-group"><h3>Jump to screen</h3>
-   <button class="ctrl" onclick="demo.go('home')">🏠 Today</button>
-   <button class="ctrl" onclick="demo.go('programs')">🏀 Programs &amp; Drills</button>
-   <button class="ctrl" onclick="demo.go('book')">📅 Book a Session</button>
-   <button class="ctrl" onclick="demo.go('progress')">📈 Progress &amp; Coach</button>
-  </div>
-  <div class="ctrl-group"><h3>Live push notifications</h3>
-   <button class="ctrl primary" onclick="demo.push('reminder')">🔔 Session reminder in 1 hr</button>
-   <button class="ctrl" onclick="demo.push('feedback')">🎥 New drill feedback</button>
-   <button class="ctrl" onclick="demo.push('drop')">🚨 New small-group spots</button>
-  </div>
-  <div class="ctrl-group"><h3>Demo</h3>
-   <button class="ctrl" onclick="demo.reset()">↺ Reset demo</button>
-  </div>
- </aside>
+  <aside class="panel right">
+    <div class="eyebrow">Demo controls</div>
+    <div class="ctrl-group">
+      <h3>Jump</h3>
+      <button class="ctrl" type="button" onclick="demo.go('hub')">Instagram link-in-bio</button>
+      <button class="ctrl primary" type="button" onclick="demo.checkout()">Training package checkout</button>
+      <button class="ctrl" type="button" onclick="demo.go('a1')">A1 Basketball</button>
+      <button class="ctrl" type="button" onclick="demo.go('alert')">Coach Alert Preview</button>
+    </div>
+    <div class="ctrl-group">
+      <h3>Payment method</h3>
+      <button class="ctrl" type="button" onclick="demo.checkout('venmo')">Venmo link + copy</button>
+      <button class="ctrl" type="button" onclick="demo.checkout('cashapp')">Cash App link + copy</button>
+      <button class="ctrl" type="button" onclick="demo.checkout('zelle')">Zelle handle copy</button>
+      <button class="ctrl" type="button" onclick="demo.checkout('card')">Card / Apple Pay</button>
+    </div>
+    <div class="ctrl-group">
+      <h3>After they pay</h3>
+      <button class="ctrl" type="button" onclick="demo.receipt()">Booking confirmation + alert</button>
+      <button class="ctrl" type="button" onclick="demo.replay()">Replay email &amp; SMS banner</button>
+      <button class="ctrl" type="button" onclick="demo.reset()">Reset demo</button>
+    </div>
+    <p class="fine">Nothing here charges a card or opens Venmo, Cash App, Zelle, or Apple Pay.</p>
+  </aside>
 </main>
-<footer class="foot">Unofficial design concept for Coach Ron Blount (<code>@coach_ronblount</code>). Not affiliated with or endorsed by Coach Ron Blount, SLAM Tampa, A1 Elite or ProV15ION. Sample data is labeled.</footer>
+<footer class="foot">Unofficial design concept for Coach Ron Blount (<code>@coach_ronblount</code>). Not affiliated with or endorsed by Coach Ron Blount, A1 Basketball, ProV15ION, or SLAM Tampa. The inbox <code>coach-alerts@ronblount.demo</code>, payment handles, prices, and times are placeholders. No booking or payment is made.</footer>
 
 <script>
 (function(){
- const ICONS={
-  pnr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8 8l8 8M14 6h4v4"/></svg>',
-  shot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="17" r="4"/><path d="M12 13V3M8 7l4-4 4 4"/></svg>',
-  handle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M12 13v3M8 21h8M10 18l2-2 2 2"/></svg>',
-  iq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>',
-  film:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>',
-  score:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4V12H4zM10 20h4V7h-4zM16 20h4V3h-4z"/></svg>'
- };
- const DRILLS=[
-  {id:'pnr',cat:'IQ & Reads',ic:'pnr',t:'Pick & Roll Decision Making',d:'Reject · snake · pocket pass · skip',lvl:'Varsity',sets:['4','6 reps','60s'],cues:['Read the big first: drop, hedge or switch decides your read.','Get your shoulder under the screener\'s hip, no daylight.','Two dribbles max to make the pocket pass or kick-out.','Snake it back middle when the big is in drop.'],src:'Real focus: Coach Ron\'s small-group post ("Emphasis on Pick and Roll decision making", 6 players max).'},
-  {id:'horns',cat:'Shooting',ic:'shot',t:'Horns Set: Game Shots',d:'Catch-and-shoot off multiple actions',lvl:'Pro reps',sets:['5','8 shots','45s'],cues:['Sprint the cut and come off the elbow screen shot-ready.','Hands and feet ready before the catch.','Same shot pocket every rep, game speed only.'],src:'Real focus: "Game shots coming off of multiple actions. Horns set." (Oct 2026 post at ProV15ION).'},
-  {id:'rescreen',cat:'Scoring',ic:'pnr',t:'Rescreen Situations',d:'Flip the angle, attack the second screen',lvl:'Pro reps',sets:['4','6 reps','60s'],cues:['Reject-then-rescreen: sell the first action.','Hit the gap the defender gives you on the rescreen.','Finish or kick, never pick up dead.'],src:'Real focus: "Rescreen situations" (Oct 2026 post).'},
-  {id:'separation',cat:'Scoring',ic:'score',t:'Shot Separation Series',d:'Step-back · side-step · hang dribble',lvl:'Advanced',sets:['3','10 reps','45s'],cues:['Create space with the plant foot, not the shoulder.','Land balanced, rise straight up.','Same footwork both directions.'],src:'Real focus: "Shot separation" (Oct 2026 post).'},
-  {id:'three',cat:'Scoring',ic:'score',t:'3-Level Scoring Ladder',d:'Rim · mid-range · three, every rotation',lvl:'All levels',sets:['3','15 makes','90s'],cues:['Finish through contact at the rim with both hands.','Pull-up mid: stop on a dime, high release.','Three: make it in rhythm before moving spots.'],src:'Real focus: "3 level scoring" (Sunday Service curriculum).'},
-  {id:'handle',cat:'Ball Handling',ic:'handle',t:'Ball Handling Pressure Series',d:'Two-ball · tennis ball · live D',lvl:'All levels',sets:['5','40s on','20s off'],cues:['Eyes up the whole set.','Pound it below the knee to change speed.','Finish each set with a live 1-on-1 rep.'],src:'Real focus: "Ball handling" (Sunday Service curriculum).'},
-  {id:'passing',cat:'IQ & Reads',ic:'iq',t:'Passing + IQ Reads',d:'Advantage passing, 2-on-1 to 4-on-3',lvl:'Varsity',sets:['4','5 trips','60s'],cues:['Play with the advantage, keep it moving.','Pass to where your teammate is going.','Talk: call the read before you make it.'],src:'Real focus: "Passing + IQ reads" (Sunday Service curriculum).'},
-  {id:'transition',cat:'Film',ic:'film',t:'Transition Offense Breakdown',d:'Film study · 5 min clip + quiz',lvl:'Film',sets:['1','5 min','Quiz'],cues:['Fill your lanes wide, run to the corners.','First three steps decide the break.','Spot the early-offense trigger.'],src:'Real topic: "Transition Offense" video on the Coach Ron Blount YouTube channel. Quiz is concept.'}
- ];
- const CATS=['All','Ball Handling','Shooting','Scoring','IQ & Reads','Film'];
- const TYPES=[
-  {id:'small',t:'Small Group Training',d:'6 players max · skill work & P&R reads',p:'Ask Coach',ps:'pricing TBD',tag:'concept'},
-  {id:'sunday',t:'"Sunday Service" Group',d:'15 players max · 4-Sunday run (past session)',p:'$125',ps:'per past run · real',tag:'real'},
-  {id:'one',t:'1-on-1 Skill Session',d:'60 min · individual development plan',p:'$—',ps:'concept',tag:'concept'},
-  {id:'film',t:'Film + Recruiting Review',d:'45 min · game film & exposure plan',p:'$—',ps:'concept',tag:'concept'}
- ];
- const SLOTS={small:['7:00 AM','4:00 PM','5:30 PM','7:00 PM'],sunday:['10:00 AM','12:00 PM','2:00 PM'],one:['6:30 AM','3:30 PM','5:00 PM','6:30 PM','8:00 PM'],film:['6:00 PM','7:00 PM','8:00 PM']};
- const FULL={small:['5:30 PM'],sunday:['12:00 PM'],one:['5:00 PM'],film:[]};
- const METRICS={makes:{lbl:'Shots made · this week',val:'1,240',delta:'▲ 12% vs last wk',data:[140,210,0,260,180,230,220]},three:{lbl:'3PT % · this week',val:'38.6%',delta:'▲ 3.1 pts',data:[33,36,0,41,35,39,40]},handle:{lbl:'Handle series · best time',val:'2:41',delta:'▼ 9s faster',data:[60,66,0,72,70,78,82]}};
- const PUSH={reminder:['Session reminder','Small Group starts in 1 hr at ProV15ION. Bring two balls 🏀'],feedback:['New drill feedback from Coach Ron','"Better read on the drop coverage. Snake it back middle next rep." 🎥'],drop:['New small-group spots','Sunday small group just opened 6 spots. Book before they\'re gone 🚨']};
- const $=s=>document.querySelector(s);
- let state;
- function initState(){state={tab:'home',cat:'All',type:'small',day:1,slot:null,metric:'makes',logs:[{t:'Ball Handling Pressure Series',d:'Fri · 35 min',n:'+5 sets'},{t:'3-Level Scoring Ladder',d:'Thu · 50 min',n:'+45 makes'},{t:'Small Group · P&R Reads',d:'Wed · 60 min',n:'w/ Coach Ron'}],sessions:11,streak:4,booked:false}}
- function go(tab){state.tab=tab;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='v-'+tab));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const v=$('#v-'+tab);if(v)v.scrollTop=0;closeSheet()}
- function renderChips(){$('#chips').innerHTML=CATS.map(c=>'<button class="chip'+(c===state.cat?' on':'')+'" data-c="'+c+'">'+c+'</button>').join('');document.querySelectorAll('#chips .chip').forEach(b=>b.onclick=()=>{state.cat=b.dataset.c;renderChips();renderDrills()})}
- function renderDrills(){const list=DRILLS.filter(d=>state.cat==='All'||d.cat===state.cat);$('#drillList').innerHTML=list.map(d=>'<button class="card drill" data-id="'+d.id+'"><div class="ic">'+ICONS[d.ic]+'</div><div style="min-width:0"><div class="t">'+d.t+'</div><div class="d">'+d.d+'</div></div><span class="lvl">'+d.lvl+'</span></button>').join('');document.querySelectorAll('#drillList .drill').forEach(b=>b.onclick=()=>openDrill(b.dataset.id))}
- function openDrill(id){const d=DRILLS.find(x=>x.id===id);if(!d)return;$('#sheetBody').innerHTML='<span class="tag real">Real focus</span> <span class="tag concept">Sample sets</span><h3>'+d.t+'</h3><div class="sub">'+d.cat+' · '+d.lvl+' · '+d.d+'</div><div class="sets"><div><b>'+d.sets[0]+'</b><small>Sets</small></div><div><b>'+d.sets[1]+'</b><small>Reps</small></div><div><b>'+d.sets[2]+'</b><small>Rest</small></div></div><div style="font-weight:800;margin-bottom:8px">Coaching cues</div><ul class="cues">'+d.cues.map((c,i)=>'<li><span>'+(i+1)+'</span>'+c+'</li>').join('')+'</ul><p class="src">'+d.src+'</p><button class="btn" id="logBtn">▶ Start / Log Session</button><div style="height:8px"></div><button class="btn ghost" onclick="demo.closeSheet()">Close</button>';$('#logBtn').onclick=()=>{const b=$('#logBtn');if(b.classList.contains('done'))return;b.classList.add('done');b.textContent='✓ Session logged';state.logs.unshift({t:d.t,d:'Today · just now',n:'+'+d.sets[0]+' sets'});state.sessions++;if(state.streak===4){state.streak=5}renderProgress();renderHome();toast('Logged to Progress ✓')};$('#scrim').classList.add('on');$('#sheet').classList.add('on');$('#sheet').scrollTop=0}
- function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on')}
- function renderHome(){$('#streakV').textContent=state.streak+' days';$('#weekBar').innerHTML=Array.from({length:7},(_,i)=>'<span'+(i<state.streak?' class="on"':'')+'></span>').join('')}
- const DAYN=['SUN','MON','TUE','WED','THU','FRI','SAT'];
- function renderBook(){$('#types').innerHTML=TYPES.map(t=>'<button class="type'+(t.id===state.type?' on':'')+'" data-t="'+t.id+'"><span class="radio"></span><div style="min-width:0"><div class="t">'+t.t+' <span class="tag '+t.tag+'">'+(t.tag==='real'?'Real':'Concept')+'</span></div><div class="d">'+t.d+'</div></div><div class="p">'+t.p+'<small>'+t.ps+'</small></div></button>').join('');document.querySelectorAll('#types .type').forEach(b=>b.onclick=()=>{state.type=b.dataset.t;state.slot=null;if(state.type==='sunday')state.day=1;renderBook()});
-  const start=13;let h='';for(let i=0;i<7;i++){const dn=DAYN[i];const off=state.type==='sunday'?i!==0:(i===6);h+='<button class="day'+(state.day===i+1&&!off?' on':'')+(off?' off':'')+'" data-d="'+(i+1)+'"><small>'+dn+'</small><b>'+(start+i)+'</b></button>'}$('#days').innerHTML=h;if(state.type==='sunday'&&state.day!==1)state.day=1;document.querySelectorAll('#days .day').forEach(b=>b.onclick=()=>{state.day=+b.dataset.d;state.slot=null;renderBook()});
-  const s=SLOTS[state.type],f=FULL[state.type];$('#slots').innerHTML=s.map(x=>'<button class="slot'+(f.includes(x)?' full':'')+(state.slot===x?' on':'')+'" data-s="'+x+'">'+x+'</button>').join('');document.querySelectorAll('#slots .slot').forEach(b=>b.onclick=()=>{state.slot=b.dataset.s;renderBook()});
-  $('#spotsLbl').textContent=state.type==='small'?'6 max per session':state.type==='sunday'?'15 max':'';const bb=$('#bookBtn');bb.textContent=state.slot?'Request Booking · '+DAYN[state.day-1]+' '+(12+state.day)+', '+state.slot:'Select a time';bb.style.opacity=state.slot?1:.55}
- function requestBooking(){if(!state.slot){toast('Pick a time slot first');return}const t=TYPES.find(x=>x.id===state.type);$('#sheetBody').innerHTML='<div class="confirm"><div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2fd27a" stroke-width="3"><path d="M5 12.5 10 17 19 7"/></svg></div><h3>Request sent!</h3><div class="sub">Coach Ron will confirm your spot. You\'ll get a push when it\'s locked in.</div><div class="summary"><div><span>Session</span><b>'+t.t+'</b></div><div><span>When</span><b>'+DAYN[state.day-1]+', Dec '+(12+state.day)+' · '+state.slot+'</b></div><div><span>Where</span><b>ProV15ION</b></div><div><span>Price</span><b>'+t.p+'</b></div></div><p class="note" style="margin-bottom:14px">Demo confirmation. No real booking was made.</p><button class="btn" onclick="demo.closeSheet()">Done</button></div></div>';$('#scrim').classList.add('on');$('#sheet').classList.add('on');setTimeout(()=>{if(state.tab==='book')push('confirm')},1400)}
- function renderProgress(){const m=METRICS[state.metric];$('#mLbl').textContent=m.lbl;$('#mVal').textContent=m.val;$('#mDelta').textContent=m.delta;const mx=Math.max(...m.data);const days=['M','T','W','T','F','S','S'];$('#chart').innerHTML=m.data.map((v,i)=>'<div class="bar'+(i===5?' today':'')+'"><i style="height:'+(v?Math.max(8,v/mx*100):4)+'%"></i><small>'+days[i]+'</small></div>').join('');document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===state.metric));$('#sessCount').textContent=state.sessions;$('#logList').innerHTML=state.logs.slice(0,4).map(l=>'<div class="log"><div><div class="t">'+l.t+'</div><div class="d">'+l.d+'</div></div><span class="n">'+l.n+'</span></div>').join('')}
- let pushTimer;
- function push(kind){const p=kind==='confirm'?['Booking request received','Coach Ron will confirm your session shortly ✅']:PUSH[kind]||PUSH.reminder;$('#pushT').textContent=p[0];$('#pushB').textContent=p[1];const el=$('#push');el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(pushTimer);pushTimer=setTimeout(()=>el.classList.remove('on'),window.__holdPush?999999:4200)}
- let toastTimer;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),1800)}
- function reset(){initState();clearTimeout(toastTimer);document.querySelector('#toast').classList.remove('on');renderChips();renderDrills();renderBook();renderProgress();renderHome();$('#push').classList.remove('on');document.querySelectorAll('.sw').forEach((s,i)=>s.classList.toggle('on',i<2));go('home')}
- document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.tab));
- document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{state.metric=b.dataset.m;renderProgress()});
- $('#push').onclick=()=>{$('#push').classList.remove('on');go('progress')};
- window.demo={go,push,reset,openDrill,closeSheet,requestBooking,selectSlot:(type,day,slot)=>{state.type=type;state.day=day;state.slot=slot;renderBook()}};
- reset();
+  const ITEMS = [
+    {id:'single', group:'train', name:'Single Session', detail:'60 minutes · 1-on-1', price:85, unit:'session', save:'', per:''},
+    {id:'pack4', group:'train', name:'4-Session Pack', detail:'$75 a session · 8 weeks', price:300, unit:'pack', save:'Save $40', per:''},
+    {id:'pack8', group:'train', name:'8-Session Pack', detail:'$70 a session · 16 weeks', price:560, unit:'pack', save:'Save $120', per:''},
+    {id:'group', group:'train', name:'Small Group', detail:'6 players max · 75 min', price:45, unit:'player', save:'', per:'/ player'},
+    {id:'a1-clinic', group:'a1', name:'A1 Skills Clinic', detail:'Saturday · 90 minutes', price:50, unit:'player', save:'', per:'/ player'},
+    {id:'a1-shoot', group:'a1', name:'A1 Shooting Lab', detail:'Thursday · 60 minutes', price:40, unit:'player', save:'', per:'/ player'},
+    {id:'a1-team', group:'a1', name:'A1 Team Session', detail:'Small-sided · 75 minutes', price:35, unit:'player', save:'', per:'/ player'}
+  ];
+  const PAYS = [
+    {id:'venmo', name:'Venmo', short:'Venmo', hint:'1-tap link', handle:'@RonBlountDemo', mark:'V'},
+    {id:'cashapp', name:'Cash App', short:'Cash App', hint:'1-tap link', handle:'$RonBlountDemo', mark:'$'},
+    {id:'zelle', name:'Zelle', short:'Zelle', hint:'Copy recipient', handle:'pay@ronblount.demo', mark:'Z'},
+    {id:'card', name:'Card / Apple Pay', short:'Apple Pay', hint:'Wallet or card', handle:'', mark:'AP'}
+  ];
+  const SLOTS = {
+    train:[
+      {d:'Sun', date:'Dec 20', t:'4:00 PM', where:'ProV15ION'},
+      {d:'Tue', date:'Dec 22', t:'6:30 PM', where:'ProV15ION'},
+      {d:'Thu', date:'Dec 24', t:'7:00 AM', where:'ProV15ION'},
+      {d:'Sat', date:'Dec 26', t:'10:00 AM', where:'ProV15ION'}
+    ],
+    a1:[
+      {d:'Sat', date:'Dec 19', t:'9:00 AM', where:'Tampa Bay'},
+      {d:'Sun', date:'Dec 20', t:'1:00 PM', where:'Tampa Bay'},
+      {d:'Thu', date:'Dec 24', t:'6:00 PM', where:'Tampa Bay'}
+    ]
+  };
+
+  function fresh(){
+    return {
+      group:'train', catalog:'train', itemId:'pack4', payId:'venmo', slot:0,
+      player:'Jordan', parent:'Alex Reeves',
+      alertItem:'pack4', alertPay:'venmo', alertSlot:0,
+      booked:null, paying:false, channel:'email'
+    };
+  }
+  let state = fresh();
+  let toastTimer, bannerTimer, payTimer;
+
+  const $ = (s, r=document) => r.querySelector(s);
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function itemBy(id){ return ITEMS.find(i => i.id === id) || ITEMS[1]; }
+  function payBy(id){ return PAYS.find(p => p.id === id) || PAYS[0]; }
+  function money(n){ return '$' + n; }
+  function cleanName(s){ return String(s || '').trim().replace(/\.+$/, ''); }
+  function priceLabel(item){ return money(item.price) + (item.per || ''); }
+  function codeFor(item, pay){
+    const s = item.id + ':' + pay.id;
+    let h = 2166136261;
+    for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return 'RB-' + (1000 + (h >>> 0) % 9000);
+  }
+  function slotsFor(group){ return SLOTS[group] || SLOTS.train; }
+  function clamp(group, key){
+    if(state[key] >= slotsFor(group).length) state[key] = 0;
+  }
+  function memoFor(item, slot, player){
+    const who = (player || '').trim() || 'Player';
+    return item.name + ' · ' + who + ' · ' + slot.d + ' ' + slot.date + ' · ' + slot.t;
+  }
+  function ctxFrom(itemId, payId, slotIndex, parent, player, code){
+    const item = itemBy(itemId);
+    const pay = payBy(payId);
+    const list = slotsFor(item.group);
+    const slot = list[slotIndex] || list[0];
+    return {item, pay, slot, parent: cleanName(parent) || 'Alex Reeves', player: cleanName(player) || 'Jordan', code: code || codeFor(item, pay)};
+  }
+  function bookedCtx(){
+    const b = state.booked;
+    if(!b) return null;
+    return ctxFrom(b.itemId, b.payId, b.slot, b.parent, b.player, b.code);
+  }
+  function alertMatches(){
+    const b = state.booked;
+    return !!(b && b.itemId === state.alertItem && b.payId === state.alertPay && b.slot === state.alertSlot);
+  }
+  function alertCtx(){
+    if(alertMatches()) return bookedCtx();
+    return ctxFrom(state.alertItem, state.alertPay, state.alertSlot, 'Alex Reeves', 'Jordan');
+  }
+  function emailLines(ctx){
+    return [
+      ctx.parent + ' booked ' + ctx.item.name + ' for ' + ctx.player + '.',
+      ctx.slot.d + ', ' + ctx.slot.date + ' · ' + ctx.slot.t + ' · ' + ctx.slot.where + '.',
+      'Paid ' + priceLabel(ctx.item) + ' with ' + ctx.pay.short + '. Code ' + ctx.code + '.',
+      'No screenshot needed. No app to open.'
+    ];
+  }
+  function smsText(ctx){
+    return 'Paid. ' + ctx.item.name + ' · ' + priceLabel(ctx.item) + ' · ' + ctx.pay.short + '. ' +
+      ctx.parent + ' for ' + ctx.player + '. ' + ctx.slot.d + ' ' + ctx.slot.date + ', ' + ctx.slot.t +
+      ' · ' + ctx.slot.where + '. Code ' + ctx.code + '. Nothing to download.';
+  }
+  function linkFor(pay, item){ return 'pay.ronblount.demo/' + pay.id + '/' + item.id; }
+
+  function toast(m){
+    const t = $('#toast');
+    t.textContent = m;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('on'), 1800);
+  }
+  function flashBanner(){
+    const ctx = bookedCtx();
+    if(!ctx) return;
+    $('#banT').textContent = 'Email + SMS to Coach Ron';
+    $('#banB').textContent = ctx.item.name + ' · ' + priceLabel(ctx.item) + ' · ' + ctx.pay.short + '. No app to open.';
+    const el = $('#banner');
+    el.classList.remove('on');
+    void el.offsetWidth;
+    el.classList.add('on');
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(() => el.classList.remove('on'), 4600);
+  }
+  function hideBanner(){ $('#banner').classList.remove('on'); clearTimeout(bannerTimer); }
+
+  function syncTabs(id){
+    const current = id === 'receipt' ? 'pay' : id;
+    document.querySelectorAll('.tab').forEach(t => {
+      const on = t.dataset.tab === current;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-current', on ? 'page' : 'false');
+    });
+    const alertTab = document.querySelector('.tab[data-tab="alert"]');
+    if(alertTab) alertTab.classList.toggle('has', !!state.booked);
+  }
+  function show(id){
+    if(id === 'receipt' && !state.booked) seedBooking();
+    state.tab = id;
+    document.querySelectorAll('.view').forEach(v => {
+      const on = v.id === 'v-' + id;
+      v.classList.toggle('active', on);
+      v.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    syncTabs(id);
+    const view = $('#v-' + id);
+    if(view) view.scrollTop = 0;
+    if(id === 'hub') renderHub();
+    if(id === 'pay') renderPay();
+    if(id === 'a1') renderA1();
+    if(id === 'alert') renderAlert();
+    if(id === 'receipt') renderReceipt();
+    const hash = {hub:'hub', pay:'checkout', a1:'a1', alert:'alert', receipt:'receipt'}[id] || 'hub';
+    if(location.hash !== '#' + hash) history.replaceState(null, '', '#' + hash);
+  }
+
+  function renderHub(){
+    const list = ITEMS.filter(i => i.group === state.group);
+    $('#hubList').innerHTML = list.map(i =>
+      '<button class="offer" type="button" data-act="buy" data-id="' + i.id + '">' +
+        '<span><span class="t">' + esc(i.name) + '</span><span class="d">' + esc(i.detail) + '</span></span>' +
+        '<span class="pr">' + money(i.price) + (i.per ? '<small>' + esc(i.per) + '</small>' : '') + '</span></button>'
+    ).join('');
+    document.querySelectorAll('#hubSeg button').forEach(b => {
+      const on = b.dataset.g === state.group;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderPay(){
+    const items = ITEMS.filter(i => i.group === state.catalog);
+    clamp(state.catalog, 'slot');
+    const item = items.some(i => i.id === state.itemId) ? itemBy(state.itemId) : items[0];
+    state.itemId = item.id;
+    const pay = payBy(state.payId);
+    const slot = slotsFor(item.group)[state.slot];
+    const packs = items.map(i =>
+      '<button class="pack' + (i.id === item.id ? ' on' : '') + '" type="button" data-act="item" data-id="' + i.id + '" aria-pressed="' + (i.id === item.id) + '">' +
+        '<span class="pprice">' + money(i.price) + (i.per ? '<small>' + esc(i.per) + '</small>' : '') + '</span>' +
+        '<span class="pname">' + esc(i.name) + '</span>' +
+        '<span class="pdetail">' + esc(i.detail) + '</span>' +
+        (i.save ? '<span class="save">' + esc(i.save) + '</span>' : '') +
+      '</button>'
+    ).join('');
+    const slots = slotsFor(item.group).map((s, idx) =>
+      '<button class="slot' + (idx === state.slot ? ' on' : '') + '" type="button" data-act="slot" data-i="' + idx + '"><b>' + esc(s.d) + '</b><small>' + esc(s.t) + '</small></button>'
+    ).join('');
+    const pays = PAYS.map(p =>
+      '<button class="payopt ' + p.id + (p.id === pay.id ? ' on' : '') + '" type="button" data-act="pay" data-pay="' + p.id + '" aria-pressed="' + (p.id === pay.id) + '">' +
+        '<span class="mk ' + p.id + '">' + p.mark + '</span>' +
+        '<span><span class="nm">' + esc(p.name) + '</span><span class="sub">' + esc(p.hint) + '</span></span></button>'
+    ).join('');
+    const handleRow = pay.handle
+      ? '<div class="row"><span><span class="kicker">Demo handle</span><div class="handle">' + esc(pay.handle) + '</div></span>' +
+        '<button class="copy" type="button" data-act="copy">Copy</button></div>'
+      : '<div class="row"><span><span class="kicker">In the browser</span><div class="handle">Apple Pay or card</div></span></div>';
+    const linkRow = (pay.id === 'venmo' || pay.id === 'cashapp')
+      ? '<div class="linkbox"><span>One-tap payment link</span>' + esc(linkFor(pay, item)) + '</div>'
+      : (pay.id === 'zelle'
+        ? '<div class="linkbox"><span>Zelle recipient · demo</span>' + esc(pay.handle) + '</div>'
+        : '<div class="linkbox"><span>Demo card</span>Visa ···· 4242 · Apple Pay ready</div>');
+    $('#v-pay').innerHTML =
+      '<div class="kicker">Checkout · about 30 seconds</div>' +
+      '<h2 class="screen-title">' + (state.catalog === 'a1' ? 'A1 Basketball' : 'Training packages') + '</h2>' +
+      '<div class="seg" role="tablist" aria-label="Catalog">' +
+        '<button type="button" data-act="catalog" data-g="train"' + (state.catalog === 'train' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>1-on-1</button>' +
+        '<button type="button" data-act="catalog" data-g="a1"' + (state.catalog === 'a1' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>A1 Basketball</button>' +
+      '</div>' +
+      '<div class="packgrid" style="margin-top:10px">' + packs + '</div>' +
+      '<div class="paylabel" style="margin-top:12px">Time · sample</div>' +
+      '<div class="slots">' + slots + '</div>' +
+      '<div class="paylabel">Pay with</div>' +
+      '<div class="paygrid">' + pays + '</div>' +
+      '<div class="method">' + handleRow + linkRow +
+        '<div class="memo" id="liveMemo"><b>Note. </b>' + esc(memoFor(item, slot, state.player)) + '</div></div>' +
+      '<button class="btn" type="button" data-act="open-sheet" style="margin-top:10px">Continue · ' + esc(priceLabel(item)) + ' with ' + esc(pay.short) + '</button>' +
+      '<p class="inphone">Demo only. The receipt and Coach Ron\'s email and SMS are instant. No money moves.</p>';
+  }
+
+  function renderA1(){
+    const cards = ITEMS.filter(i => i.group === 'a1').map(i =>
+      '<button class="offer" type="button" data-act="buy" data-id="' + i.id + '">' +
+        '<span><span class="t">' + esc(i.name) + '</span><span class="d">' + esc(i.detail) + ' · ' + esc(slotsFor('a1')[0].where) + '</span></span>' +
+        '<span class="pr">' + money(i.price) + '<small>/ player</small></span></button>'
+    ).join('');
+    $('#v-a1').innerHTML =
+      '<div class="a1hero"><span class="badge">Optional · same bio link</span>' +
+      '<h2>A1 Basketball</h2>' +
+      '<p class="lede">List clinics next to 1-on-1 training. Parents already have the Instagram link. They pick A1 or individual work, then pay the same way.</p></div>' +
+      cards +
+      '<div class="noapp" style="margin-top:8px"><b>Same checkout</b><p>Venmo, Cash App, Zelle, or Card / Apple Pay. Coach Ron gets the same email and SMS, with no app to install.</p></div>' +
+      '<p class="inphone">Sample A1 sessions and prices, so the hub can show both programs.</p>';
+  }
+
+  function messageBlock(ctx, channel){
+    if(channel === 'sms'){
+      return '<div class="thread"><div class="who">Messages · Coach Ron\'s phone</div><div class="bubble">' + esc(smsText(ctx)) + '</div></div>';
+    }
+    const lines = emailLines(ctx).map(line => '<p>' + esc(line) + '</p>').join('');
+    return '<div class="mail"><div class="from">To coach-alerts@ronblount.demo · from bookings@ronblount.demo</div>' +
+      '<h3>Paid · ' + esc(ctx.item.name) + ' · ' + esc(priceLabel(ctx.item)) + ' · ' + esc(ctx.pay.short) + '</h3>' + lines + '</div>';
+  }
+
+  function renderAlert(){
+    clamp(itemBy(state.alertItem).group, 'alertSlot');
+    const ctx = alertCtx();
+    const itemChips = ITEMS.map(i =>
+      '<button class="chip' + (i.id === state.alertItem ? ' on' : '') + '" type="button" data-act="alert-item" data-id="' + i.id + '">' + esc(i.name) + '</button>'
+    ).join('');
+    const payChips = PAYS.map(p =>
+      '<button class="chip' + (p.id === state.alertPay ? ' on' : '') + '" type="button" data-act="alert-pay" data-pay="' + p.id + '">' + esc(p.short) + '</button>'
+    ).join('');
+    const status = alertMatches()
+      ? 'This is the alert from the booking just made in this demo.'
+      : (state.booked ? 'Previewing a different package. The live booking is still in his inbox.' : 'Sample alert. Finish a checkout to send one from a booking.');
+    $('#v-alert').innerHTML =
+      '<div class="kicker">Coach Alert Preview</div>' +
+      '<h2 class="screen-title">No app download.</h2>' +
+      '<div class="noapp"><b>Instant email + SMS to Coach Ron</b>' +
+      '<p>Every package and clinic lands in his normal inbox and his normal texts. One place. He does not install anything, and he does not chase a screenshot in Instagram DMs.</p>' +
+      '<div class="mono">coach-alerts@ronblount.demo</div></div>' +
+      '<p class="note" style="margin-top:8px">' + esc(status) + '</p>' +
+      '<div class="chips" aria-label="Preview a package">' + itemChips + '</div>' +
+      '<div class="chips" aria-label="Preview a payment method">' + payChips + '</div>' +
+      '<div class="sec"><h3>Email</h3><span class="tag">Demo inbox</span></div>' +
+      messageBlock(ctx, 'email') +
+      '<div class="sec"><h3>SMS</h3></div>' +
+      messageBlock(ctx, 'sms') +
+      '<button class="btn ghost" type="button" data-act="replay">Replay the alert</button>' +
+      '<p class="inphone">Placeholder inbox only. Not a real email address or phone number.</p>';
+  }
+
+  function renderReceipt(){
+    const ctx = bookedCtx();
+    if(!ctx){ show('pay'); return; }
+    const ch = state.channel === 'sms' ? 'sms' : 'email';
+    $('#v-receipt').innerHTML =
+      '<div class="confirm"><div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5 10 17.5 19 7"/></svg></div>' +
+      '<div class="kicker">Receipt · ' + esc(ctx.code) + '</div>' +
+      '<h2>You\'re booked.</h2>' +
+      '<p class="lede">The receipt is instant. Coach Ron already has the same booking by email and SMS.</p></div>' +
+      '<div class="summary">' +
+        '<div><span>Package</span><b>' + esc(ctx.item.name) + '</b></div>' +
+        '<div><span>When</span><b>' + esc(ctx.slot.d + ', ' + ctx.slot.date + ' · ' + ctx.slot.t) + '</b></div>' +
+        '<div><span>Where</span><b>' + esc(ctx.slot.where) + '</b></div>' +
+        '<div><span>Player</span><b>' + esc(ctx.player) + '</b></div>' +
+        '<div><span>Paid with</span><b>' + esc(ctx.pay.name) + '</b></div>' +
+        '<div><span>Total</span><b>' + esc(priceLabel(ctx.item)) + '</b></div>' +
+      '</div>' +
+      '<div class="noapp"><b>No app download</b><p>Instant email + SMS to Coach Ron. This is his regular inbox and his regular texts.</p><div class="mono">coach-alerts@ronblount.demo</div></div>' +
+      '<div class="seg" style="margin-top:12px" role="tablist" aria-label="Alert channel">' +
+        '<button type="button" data-act="channel" data-ch="email"' + (ch === 'email' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>Email</button>' +
+        '<button type="button" data-act="channel" data-ch="sms"' + (ch === 'sms' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>SMS</button>' +
+      '</div>' +
+      messageBlock(ctx, ch) +
+      '<button class="btn" type="button" data-act="go" data-to="alert" style="margin-top:12px">Open Coach Alert Preview</button>' +
+      '<button class="btn ghost" type="button" data-act="replay">Replay email &amp; SMS</button>' +
+      '<button class="btn ghost" type="button" data-act="go" data-to="hub">Back to the bio link</button>' +
+      '<p class="inphone">Demo confirmation. No real booking or payment was made.</p>';
+  }
+
+  function openSheet(){
+    const player = state.player.trim();
+    const parent = state.parent.trim();
+    if(!player || !parent){ toast('Add a parent and player name'); return; }
+    const item = itemBy(state.itemId);
+    const pay = payBy(state.payId);
+    const slot = slotsFor(item.group)[state.slot];
+    const memo = memoFor(item, slot, player);
+    $('#sheetBody').innerHTML =
+      '<div class="grab"></div>' +
+      '<div class="sheetbrand" id="sheetTitle">' + esc(pay.name) + '</div>' +
+      '<div class="sheetamt">' + esc(priceLabel(item)) + '</div>' +
+      '<div class="sheetto">' + (pay.handle ? 'To ' + esc(pay.handle) : 'Apple Pay · Visa ···· 4242') + '</div>' +
+      '<div class="sheetnote" id="sheetNote">' + esc(memo) + ' · ' + esc(slot.where) + '</div>' +
+      '<div class="names">' +
+        '<label>Parent<input data-field="parent" maxlength="40" autocomplete="off" value="' + esc(parent) + '"></label>' +
+        '<label>Player<input data-field="player" maxlength="40" autocomplete="off" value="' + esc(player) + '"></label>' +
+      '</div>' +
+      '<button class="btn ' + pay.id + '" id="confirmBtn" type="button" data-act="confirm-pay" style="margin-top:12px">Pay ' + esc(priceLabel(item)) + '</button>' +
+      '<button class="btn ghost" type="button" data-act="close-sheet">Cancel</button>' +
+      '<p class="inphone">Demo only. This does not open Venmo, Cash App, Zelle, or Apple Pay, and no money moves.</p>';
+    $('#sheet').scrollTop = 0;
+    $('#scrim').classList.add('on');
+    $('#sheet').classList.add('on');
+  }
+  function closeSheet(){
+    clearTimeout(payTimer);
+    state.paying = false;
+    $('#scrim').classList.remove('on');
+    $('#sheet').classList.remove('on');
+  }
+  function seedBooking(){
+    const item = itemBy(state.itemId);
+    const pay = payBy(state.payId);
+    clamp(item.group, 'slot');
+    state.booked = {
+      itemId: item.id, payId: pay.id, slot: state.slot,
+      parent: state.parent.trim() || 'Alex Reeves',
+      player: state.player.trim() || 'Jordan',
+      code: codeFor(item, pay)
+    };
+    state.alertItem = item.id;
+    state.alertPay = pay.id;
+    state.alertSlot = state.slot;
+    syncTabs(state.tab);
+  }
+  function finishPay(){
+    state.paying = false;
+    closeSheet();
+    seedBooking();
+    show('receipt');
+    flashBanner();
+  }
+  function confirmPay(){
+    if(state.paying) return;
+    state.paying = true;
+    const btn = $('#confirmBtn');
+    if(btn){ btn.disabled = true; btn.textContent = 'Confirming…'; }
+    payTimer = setTimeout(finishPay, 700);
+  }
+  async function copyHandle(){
+    const pay = payBy(state.payId);
+    if(!pay.handle){ toast('Apple Pay uses the wallet'); return; }
+    try { await navigator.clipboard.writeText(pay.handle); }
+    catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = pay.handle;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const btn = document.querySelector('#v-pay [data-act="copy"]');
+    if(btn){
+      btn.textContent = 'Copied';
+      setTimeout(() => { if(btn.isConnected) btn.textContent = 'Copy'; }, 1200);
+    }
+    toast('Copied ' + pay.handle);
+  }
+  function setCatalog(g){
+    state.catalog = g;
+    const items = ITEMS.filter(i => i.group === g);
+    if(!items.some(i => i.id === state.itemId)) state.itemId = items[0].id;
+    clamp(g, 'slot');
+    renderPay();
+  }
+
+  function onClick(e){
+    const b = e.target.closest('[data-act]');
+    if(!b || !$('#screen').contains(b)) return;
+    const act = b.dataset.act;
+    if(act === 'go'){ hideBanner(); show(b.dataset.to); return; }
+    if(act === 'group'){ state.group = b.dataset.g; renderHub(); return; }
+    if(act === 'buy'){
+      const item = itemBy(b.dataset.id);
+      state.itemId = item.id;
+      state.catalog = item.group;
+      state.slot = 0;
+      show('pay');
+      return;
+    }
+    if(act === 'paychip'){
+      state.catalog = 'train';
+      state.itemId = 'pack4';
+      state.payId = b.dataset.pay;
+      state.slot = 0;
+      show('pay');
+      return;
+    }
+    if(act === 'catalog'){ setCatalog(b.dataset.g); return; }
+    if(act === 'item'){ state.itemId = b.dataset.id; renderPay(); return; }
+    if(act === 'slot'){ state.slot = +b.dataset.i; renderPay(); return; }
+    if(act === 'pay'){ state.payId = b.dataset.pay; renderPay(); return; }
+    if(act === 'copy'){ copyHandle(); return; }
+    if(act === 'open-sheet'){ openSheet(); return; }
+    if(act === 'close-sheet'){ closeSheet(); return; }
+    if(act === 'confirm-pay'){ confirmPay(); return; }
+    if(act === 'channel'){ state.channel = b.dataset.ch; renderReceipt(); return; }
+    if(act === 'alert-item'){
+      state.alertItem = b.dataset.id;
+      clamp(itemBy(state.alertItem).group, 'alertSlot');
+      renderAlert();
+      return;
+    }
+    if(act === 'alert-pay'){ state.alertPay = b.dataset.pay; renderAlert(); return; }
+    if(act === 'replay'){
+      if(!state.booked) seedBooking();
+      flashBanner();
+      return;
+    }
+    if(act === 'banner'){ hideBanner(); show('alert'); }
+  }
+  function onInput(e){
+    const field = e.target.dataset.field;
+    if(!field) return;
+    state[field] = e.target.value;
+    const item = itemBy(state.itemId);
+    const slot = slotsFor(item.group)[state.slot];
+    const line = memoFor(item, slot, state.player);
+    const memo = $('#liveMemo');
+    if(memo) memo.innerHTML = '<b>Note. </b>' + esc(line);
+    const sheetNote = $('#sheetNote');
+    if(sheetNote) sheetNote.textContent = line + ' · ' + slot.where;
+  }
+
+  $('#screen').addEventListener('click', onClick);
+  $('#screen').addEventListener('input', onInput);
+
+  function checkout(pay){
+    state.catalog = 'train';
+    state.itemId = 'pack4';
+    state.slot = 0;
+    if(pay) state.payId = pay;
+    show('pay');
+  }
+  function reset(){
+    clearTimeout(payTimer);
+    state = fresh();
+    closeSheet();
+    hideBanner();
+    show('hub');
+    toast('Demo reset');
+  }
+  window.demo = {
+    go: show,
+    checkout: checkout,
+    receipt(){ seedBooking(); show('receipt'); flashBanner(); },
+    replay(){ if(!state.booked) seedBooking(); flashBanner(); },
+    reset: reset
+  };
+
+  function boot(){
+    const h = (location.hash || '').replace('#', '');
+    const pays = ['venmo','cashapp','zelle','card'];
+    if(h === 'a1') show('a1');
+    else if(h === 'alert') show('alert');
+    else if(h === 'receipt'){ seedBooking(); show('receipt'); }
+    else if(h === 'checkout' || pays.includes(h)){
+      state.catalog = 'train';
+      state.itemId = 'pack4';
+      if(pays.includes(h)) state.payId = h;
+      show('pay');
+    } else show('hub');
+  }
+  boot();
 })();
 </script>
 </body>
