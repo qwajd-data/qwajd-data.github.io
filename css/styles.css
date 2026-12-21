@@ -534,33 +534,25 @@ strong { font-weight: 600; color: var(--text); }
   font-size: .85rem; color: var(--text-muted);
 }
 
-/* ---------- Reveal animation ---------- */
-.no-js .reveal { opacity: 1; }
-.js-ready .reveal, html:not(.no-js) .reveal {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .6s ease var(--reveal-delay, 0ms), transform .6s cubic-bezier(.2, .7, .3, 1) var(--reveal-delay, 0ms);
+/* Copy and cards stay fully opaque. A fade-in left hero text and
+   lower cards at opacity 0 when the page was captured or first painted. */
+.reveal,
+.hero-copy > *,
+.hero-visual {
+  opacity: 1;
+  transform: none;
+  animation: none;
 }
-html:not(.no-js) .reveal.is-visible { opacity: 1; transform: none; }
 
-/* Hero entrance */
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.no-js) .hero-copy > * { animation: rise .7s cubic-bezier(.2, .7, .3, 1) both; }
-  html:not(.no-js) .hero-copy > *:nth-child(2) { animation-delay: .08s; }
-  html:not(.no-js) .hero-copy > *:nth-child(3) { animation-delay: .14s; }
-  html:not(.no-js) .hero-copy > *:nth-child(4) { animation-delay: .2s; }
-  html:not(.no-js) .hero-copy > *:nth-child(5) { animation-delay: .26s; }
-  html:not(.no-js) .hero-copy > *:nth-child(6) { animation-delay: .32s; }
-  html:not(.no-js) .hero-visual { animation: rise .9s .2s cubic-bezier(.2, .7, .3, 1) both; }
   .hv-float-a { animation: float 7s ease-in-out infinite; }
   .hv-float-b { animation: float 8s ease-in-out -3s infinite; }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  html:not(.no-js) .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- Founder + process ---------- */
