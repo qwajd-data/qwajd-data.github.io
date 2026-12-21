@@ -1,6 +1,30 @@
-/* Personal site behaviour: quant dashboard link from config, mobile nav, scroll reveal. */
+/* Personal site behaviour: legacy hash routes, quant dashboard link, mobile nav, scroll reveal. */
 (function () {
   "use strict";
+
+  /* Old single-page hashes still resolve after the split into separate pages. */
+  var legacySections = {
+    about: "about.html",
+    experience: "experience.html",
+    projects: "projects.html",
+    skills: "skills.html",
+    contact: "contact.html",
+    "about-title": "about.html",
+    "experience-title": "experience.html",
+    "projects-title": "projects.html",
+    "skills-title": "skills.html",
+    "contact-title": "contact.html",
+    "quant-title": "projects.html#quant-title",
+    "aegis-title": "projects.html#aegis-title",
+    "ria-title": "projects.html#ria-title",
+    "proj-nlp-title": "projects.html#proj-nlp-title",
+    "proj-ml-title": "projects.html#proj-ml-title",
+    "proj-chat-title": "projects.html#proj-chat-title"
+  };
+  var hashId = (window.location.hash || "").replace(/^#/, "");
+  if (hashId && legacySections[hashId] && !document.getElementById(hashId)) {
+    window.location.replace(legacySections[hashId]);
+  }
 
   var cfg = window.SITE_CONFIG || {};
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,7 +86,7 @@
         toggle.focus();
       }
     });
-    window.matchMedia("(min-width: 960px)").addEventListener("change", closeNav);
+    window.matchMedia("(min-width: 1080px)").addEventListener("change", closeNav);
   }
 
   /* ---- Header shadow on scroll ---- */
