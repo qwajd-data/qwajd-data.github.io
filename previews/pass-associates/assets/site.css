@@ -40,13 +40,6 @@ h3{font-size:20px;letter-spacing:-.02em}
 .tel{font-weight:750;text-decoration:none;color:var(--accent)}
 .tel:hover{text-decoration:underline}
 
-.ribbon{background:var(--navy);color:#E8EEF4;font-size:13.5px}
-.ribbon .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 0}
-.ribbon strong{color:#fff}
-.ribbon-x{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1}
-.ribbon-x:hover{background:rgba(255,255,255,.18)}
-.ribbon[hidden]{display:none}
-
 .site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{min-height:var(--nav-h)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--nav-h)}
@@ -94,13 +87,6 @@ h3{font-size:20px;letter-spacing:-.02em}
 .page-hero{padding:40px 0 12px;background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
 .page-hero .lead{margin-top:14px}
 .page-hero h1{max-width:20ch}
-
-.stats{background:var(--navy);color:#fff;padding:22px 0}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stats-row div{padding:6px 10px;border-left:1px solid rgba(255,255,255,.16)}
-.stats-row div:first-child{border-left:0}
-.stats-row b{display:block;font-size:28px;letter-spacing:-.03em;color:#8FD0C0}
-.stats-row span{display:block;font-size:13px;color:#D5DEE8;margin-top:2px}
 
 section{padding:72px 0}
 section[id],.hero,.service-block,.step,.scard{scroll-margin-top:calc(var(--nav-h) + 16px)}
@@ -275,7 +261,7 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
 }
 @media (max-width:900px){
   .hero-grid,.form-grid,.team-grid,.finder-grid,.standards,.service-block{grid-template-columns:1fr}
-  .hero-meta,.stats-row,.explore-grid,.sector-grid{grid-template-columns:1fr 1fr}
+  .hero-meta,.explore-grid,.sector-grid{grid-template-columns:1fr 1fr}
   h1{max-width:none}
 }
 @media (max-width:640px){
@@ -283,9 +269,7 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
   .brand small{display:none}
   .brand b{font-size:14.5px;white-space:nowrap}
   .hero{padding-top:28px}
-  .hero-meta,.stats-row,.explore-grid,.sector-grid,.pgrid,.checks,.radios,.fields,.callouts{grid-template-columns:1fr}
-  .stats-row div{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
-  .stats-row div:first-child{border-top:0;padding-top:6px}
+  .hero-meta,.explore-grid,.sector-grid,.pgrid,.checks,.radios,.fields,.callouts{grid-template-columns:1fr}
   section{padding:52px 0}
   section.tight,.explore{padding:36px 0 48px}
   .person{grid-template-columns:1fr}
