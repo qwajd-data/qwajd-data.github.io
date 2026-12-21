@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pass Associates, Inc. · Environmental &amp; Technical Consulting (Design Preview)</title>
-<meta name="description" content="Unlisted design preview for Pass Associates, Inc., an environmental and technical consulting firm specializing in asbestos, mold, lead, and radon. Placeholder contact details and example project stories.">
-<meta property="og:title" content="Pass Associates, Inc. · Environmental &amp; Technical Consulting">
-<meta property="og:description" content="Unlisted design preview. Asbestos, mold, lead, and radon consulting for commercial, institutional, and residential buildings.">
+<title>PASS Associates, Inc. · Environmental &amp; Technical Consulting (Design Preview)</title>
+<meta name="description" content="Unlisted design preview for PASS Associates, Inc., a Flower Mound, TX environmental consulting firm serving the Dallas–Fort Worth Metroplex and North Texas with asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing.">
+<meta property="og:title" content="PASS Associates, Inc. · Environmental &amp; Technical Consulting">
+<meta property="og:description" content="Unlisted design preview. Asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing for Dallas–Fort Worth and North Texas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qwajd-data.github.io/previews/pass-associates/">
 <meta name="theme-color" content="#111827">
@@ -69,6 +69,9 @@ h3{font-size:20px;letter-spacing:-.02em}
 .links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--slate)}
 .links a:hover{color:var(--amber)}
 .links a.btn-primary,.links a.btn-primary:hover{color:#fff}
+.nav-phone{font-weight:750;color:var(--amber)!important;white-space:nowrap}
+.tel{font-weight:750;text-decoration:none}
+.tel:hover{text-decoration:underline}
 .menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .menu span,.menu span:before,.menu span:after{display:block;width:18px;height:2px;background:var(--ink);margin:0 auto;position:relative}
 .menu span:before,.menu span:after{content:"";position:absolute;left:0}
@@ -97,9 +100,20 @@ h3{font-size:20px;letter-spacing:-.02em}
 .trust{padding:8px 0 28px}
 .trust-row{display:flex;flex-wrap:wrap;gap:10px}
 .trust-row span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--slate)}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.cred-list{list-style:none;display:grid;gap:10px}
+.cred-list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cred-list b{display:block;font-size:14px}
+.cred-list span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.contact-facts{display:grid;gap:12px;margin-top:18px}
+.contact-facts div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.contact-facts b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.contact-facts a{font-weight:750;text-decoration:none;color:var(--ink)}
+.contact-facts a:hover{color:var(--amber)}
+.ph-inline{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-d);border:1px solid #C9B48A;border-radius:999px;padding:2px 6px}
 
 section{padding:78px 0}
-section[id],.form-sec,.sectors,.hero{scroll-margin-top:18px}
+section[id],.form-sec,.sectors,.hero,.trust{scroll-margin-top:18px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .sec-head p{max-width:46ch;color:var(--mute)}
 
@@ -216,7 +230,7 @@ footer.site li{overflow-wrap:anywhere}
   .links a{padding:10px 8px}
   .links .btn{width:100%}
   .hero{padding-top:32px}
-  .hero-grid,.panel.on,.form-grid{grid-template-columns:1fr}
+  .hero-grid,.panel.on,.form-grid,.about-grid{grid-template-columns:1fr}
   .visual{min-height:0}
   h1{max-width:none}
   .sgrid,.pgrid,.cgrid,.igrid,.rgrid,.fgrid,.checks,.radios,.fields{grid-template-columns:1fr}
@@ -234,7 +248,7 @@ footer.site li{overflow-wrap:anywhere}
 
 <div class="ribbon" id="ribbon" role="region" aria-label="Design preview notice">
   <div class="wrap">
-    <p><strong>Unlisted design preview for Pass Associates.</strong> Placeholder phone, email, location, certifications, and example project stories are ready to swap with the firm’s final details.</p>
+    <p><strong>Unlisted design preview for PASS Associates.</strong> Phone, Flower Mound address, service area, and Texas DSHS asbestos consultant credentials are in place. No public email is published, so the email line stays a labeled placeholder. Case studies and reviews remain example copy.</p>
     <button class="ribbon-x" type="button" id="ribbonClose" aria-label="Dismiss preview notice">×</button>
   </div>
 </div>
@@ -243,15 +257,17 @@ footer.site li{overflow-wrap:anywhere}
   <div class="wrap">
     <a class="brand" href="#top" id="top">
       <img src="assets/logo.svg" width="38" height="38" alt="">
-      <span><b>Pass Associates, Inc.</b><small>Environmental &amp; Technical Consulting</small></span>
+      <span><b>PASS Associates, Inc.</b><small>Environmental &amp; Technical Consulting</small></span>
     </a>
     <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
     <nav class="links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#industries">Industries</a>
       <a href="#process">Process</a>
       <a href="#cases">Case Studies</a>
       <a href="#insights">Insights</a>
+      <a class="nav-phone" href="tel:+12144618743">(214) 461-8743</a>
       <a class="btn btn-primary btn-sm" href="#request">Request Assessment</a>
     </nav>
   </div>
@@ -261,17 +277,17 @@ footer.site li{overflow-wrap:anywhere}
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Asbestos · Mold · Lead · Radon</p>
+        <p class="kicker">PASS Associates, Inc. · Flower Mound, TX</p>
         <h1 id="hero-title">Building environmental science with regulatory-ready clarity.</h1>
-        <p class="lead">Pass Associates advises commercial, institutional, and residential owners with inspection, laboratory coordination, and compliance consulting grounded in EPA, AHERA, NESHAP, HUD, and OSHA practice.</p>
+        <p class="lead">PASS Associates advises commercial, institutional, and residential owners across the Dallas–Fort Worth Metroplex and North Texas with asbestos testing and surveys, indoor air quality and mold inspections, lead-based paint consulting, and radon gas testing.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="#request">Request a Site Assessment</a>
-          <a class="btn btn-ghost" href="#services">Explore Core Services</a>
+          <a class="btn btn-primary" href="tel:+12144618743">Call (214) 461-8743</a>
+          <a class="btn btn-ghost" href="#request">Request a Site Assessment</a>
         </div>
         <div class="hero-meta">
-          <div><b>Science-led fieldwork</b><span>Accredited sampling and documented chain of custody</span></div>
-          <div><b>Compliance documentation</b><span>Reports written for owners, lenders, and agencies</span></div>
-          <div><b>Project oversight</b><span>From survey through clearance and closeout</span></div>
+          <div><b>30+ Years of Experience</b><span>Serving Dallas–Fort Worth and North Texas</span></div>
+          <div><b>Texas DSHS Licensed</b><span>Asbestos Consultant · IAC #105041</span></div>
+          <div><b>Flower Mound office</b><span>2221 Justin Road, #119-431, Flower Mound, TX 75028</span></div>
         </div>
       </div>
       <aside class="visual" aria-label="Single building sciences visual">
@@ -308,10 +324,30 @@ footer.site li{overflow-wrap:anywhere}
   </section>
 
   <div class="trust">
-    <div class="wrap trust-row" aria-label="Regulatory frameworks referenced in this preview">
-      <span>EPA</span><span>AHERA</span><span>NESHAP</span><span>HUD</span><span>OSHA</span><span>RRP</span><span>IEQ practice</span>
+    <div class="wrap trust-row" aria-label="Verified credentials and service area">
+      <span>30+ Years of Experience</span>
+      <span>Texas DSHS Licensed Asbestos Consultant · IAC #105041</span>
+      <span>Dallas–Fort Worth Metroplex &amp; North Texas</span>
+      <span>Flower Mound, TX</span>
     </div>
   </div>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <p class="kicker">About</p>
+        <h2 id="about-title">About PASS Associates, Inc.</h2>
+        <p class="lead" style="margin-top:14px">PASS Associates is an environmental and technical consulting firm based in Flower Mound, Texas. For more than 30 years, the firm has served building owners, contractors, and institutions across the Dallas–Fort Worth Metroplex and North Texas.</p>
+        <p class="lead" style="margin-top:14px">Core work covers asbestos testing and surveys, indoor air quality (IAQ) and mold inspections, lead-based paint (LBP) consulting and testing, and radon gas testing. Call <a class="tel" href="tel:+12144618743">(214) 461-8743</a> or submit the inquiry form to start a project conversation.</p>
+      </div>
+      <ul class="cred-list">
+        <li><b>30+ Years of Experience</b><span>Dallas–Fort Worth Metroplex and North Texas</span></li>
+        <li><b>Texas DSHS Licensed Asbestos Consultant</b><span>IAC #105041</span></li>
+        <li><b>Office</b><span>2221 Justin Road, #119-431, Flower Mound, TX 75028</span></li>
+        <li><b>Phone</b><span><a class="tel" href="tel:+12144618743">(214) 461-8743</a></span></li>
+      </ul>
+    </div>
+  </section>
 
   <section id="services" aria-labelledby="services-title">
     <div class="wrap">
@@ -320,18 +356,18 @@ footer.site li{overflow-wrap:anywhere}
           <p class="kicker">Core services</p>
           <h2 id="services-title">Four disciplines. One documented standard of care.</h2>
         </div>
-        <p>Select a practice area to review typical scope, methods, and the compliance frameworks this preview is written around.</p>
+        <p>Select a practice area to review typical scope for asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing.</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Core services">
-        <button class="tab" role="tab" id="tab-asbestos" aria-controls="panel-asbestos" aria-selected="true">Asbestos</button>
-        <button class="tab" role="tab" id="tab-mold" aria-controls="panel-mold" aria-selected="false">Mold &amp; IEQ</button>
-        <button class="tab" role="tab" id="tab-lead" aria-controls="panel-lead" aria-selected="false">Lead</button>
-        <button class="tab" role="tab" id="tab-radon" aria-controls="panel-radon" aria-selected="false">Radon</button>
+        <button class="tab" role="tab" id="tab-asbestos" aria-controls="panel-asbestos" aria-selected="true">Asbestos Testing &amp; Surveys</button>
+        <button class="tab" role="tab" id="tab-mold" aria-controls="panel-mold" aria-selected="false">IAQ &amp; Mold Inspections</button>
+        <button class="tab" role="tab" id="tab-lead" aria-controls="panel-lead" aria-selected="false">Lead-Based Paint</button>
+        <button class="tab" role="tab" id="tab-radon" aria-controls="panel-radon" aria-selected="false">Radon Gas Testing</button>
       </div>
 
       <article class="panel on" role="tabpanel" id="panel-asbestos" aria-labelledby="tab-asbestos">
         <div>
-          <h3>Asbestos Consulting</h3>
+          <h3>Asbestos Testing &amp; Surveys</h3>
           <p>Survey, sampling, design, and oversight for renovation, demolition, and operations programs where asbestos-containing materials must be identified before work begins.</p>
           <ul class="svc-list">
             <li>Pre-renovation and pre-demolition surveys aligned with AHERA and NESHAP expectations</li>
@@ -350,7 +386,7 @@ footer.site li{overflow-wrap:anywhere}
 
       <article class="panel" role="tabpanel" id="panel-mold" aria-labelledby="tab-mold" hidden>
         <div>
-          <h3>Mold &amp; Indoor Air Quality (IEQ)</h3>
+          <h3>Indoor Air Quality (IAQ) &amp; Mold Inspections</h3>
           <p>Investigations that connect moisture pathways, building conditions, and laboratory findings so remediation scopes are specific and clearance is defensible.</p>
           <ul class="svc-list">
             <li>Microbial and moisture intrusion investigations</li>
@@ -369,7 +405,7 @@ footer.site li{overflow-wrap:anywhere}
 
       <article class="panel" role="tabpanel" id="panel-lead" aria-labelledby="tab-lead" hidden>
         <div>
-          <h3>Lead-Based Paint Consulting</h3>
+          <h3>Lead-Based Paint (LBP) Consulting &amp; Testing</h3>
           <p>Inspection, risk assessment, and project support for housing, child-occupied facilities, and renovation work subject to EPA and HUD lead rules.</p>
           <ul class="svc-list">
             <li>EPA/HUD inspections and risk assessments</li>
@@ -387,7 +423,7 @@ footer.site li{overflow-wrap:anywhere}
 
       <article class="panel" role="tabpanel" id="panel-radon" aria-labelledby="tab-radon" hidden>
         <div>
-          <h3>Radon Testing &amp; Consulting</h3>
+          <h3>Radon Gas Testing</h3>
           <p>Measurement and mitigation consultation for commercial, multifamily, school, and residential buildings, including follow-up verification after system work.</p>
           <ul class="svc-list">
             <li>Commercial, multifamily, school, and residential radon testing</li>
@@ -471,7 +507,7 @@ footer.site li{overflow-wrap:anywhere}
           <button class="more" type="button" data-open="case-3">Continue Reading</button>
         </article>
       </div>
-      <p class="note">Example / placeholder copy. Replace with Pass Associates project records, photography, and client permissions before publication.</p>
+      <p class="note">Example / placeholder copy. Replace with PASS Associates project records, photography, and client permissions before publication.</p>
     </div>
   </section>
 
@@ -536,20 +572,29 @@ footer.site li{overflow-wrap:anywhere}
   <section class="form-sec" id="request" aria-labelledby="request-title">
     <div class="wrap form-grid">
       <div>
-        <p class="kicker">Request assessment</p>
-        <h2 id="request-title">Tell us what the building needs next.</h2>
-        <p class="lead" style="margin-top:14px">Select one or more services, property type, and timeline. This preview stores nothing on a server; submission shows a confirmation state only.</p>
-        <p class="hint">Placeholder contact: (555) 014-2800 · info@passassociates-example.com · Regional office, address pending.</p>
+        <p class="kicker">Contact</p>
+        <h2 id="request-title">Contact PASS Associates, Inc.</h2>
+        <p class="lead" style="margin-top:14px">Call the Flower Mound office or submit the inquiry form. Select one or more services, property type, and timeline. This preview stores nothing on a server; submission shows a confirmation state only.</p>
+        <div class="contact-facts">
+          <div><b>Phone</b><a href="tel:+12144618743">(214) 461-8743</a></div>
+          <div><b>Office</b>2221 Justin Road, #119-431, Flower Mound, TX 75028</div>
+          <div><b>Service area</b>Dallas–Fort Worth Metroplex &amp; North Texas</div>
+          <div><b>Email</b>No public email is published. <span class="ph-inline">Placeholder</span></div>
+        </div>
+        <div class="ctas" style="margin-top:18px">
+          <a class="btn btn-primary" href="tel:+12144618743">Call (214) 461-8743</a>
+          <a class="btn btn-ghost" href="#assessForm">Submit an inquiry</a>
+        </div>
       </div>
       <div class="form-card" id="formCard">
         <form id="assessForm" novalidate>
           <fieldset>
             <legend>Services needed</legend>
             <div class="checks">
-              <label class="choice"><input type="checkbox" name="service" value="Asbestos"> Asbestos</label>
-              <label class="choice"><input type="checkbox" name="service" value="Mold"> Mold</label>
-              <label class="choice"><input type="checkbox" name="service" value="Lead"> Lead</label>
-              <label class="choice"><input type="checkbox" name="service" value="Radon"> Radon</label>
+              <label class="choice"><input type="checkbox" name="service" value="Asbestos Testing &amp; Surveys"> Asbestos Testing &amp; Surveys</label>
+              <label class="choice"><input type="checkbox" name="service" value="IAQ &amp; Mold Inspections"> IAQ &amp; Mold Inspections</label>
+              <label class="choice"><input type="checkbox" name="service" value="Lead-Based Paint Consulting &amp; Testing"> Lead-Based Paint Consulting &amp; Testing</label>
+              <label class="choice"><input type="checkbox" name="service" value="Radon Gas Testing"> Radon Gas Testing</label>
             </div>
             <div class="err" id="err-service"></div>
           </fieldset>
@@ -591,7 +636,7 @@ footer.site li{overflow-wrap:anywhere}
         </form>
         <div class="success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
           <h3>Request recorded for this preview.</h3>
-          <p id="successCopy">Thank you. In the live site, this submission would route to Pass Associates for scheduling.</p>
+          <p id="successCopy">Thank you. In the live site, this submission would route to PASS Associates for scheduling. You can also call (214) 461-8743.</p>
           <button class="btn btn-ghost" type="button" id="resetForm">Submit another request</button>
         </div>
       </div>
@@ -603,34 +648,35 @@ footer.site li{overflow-wrap:anywhere}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <p class="kicker" style="color:#E8C99A">Pass Associates, Inc.</p>
-        <p style="margin-top:10px">Environmental and technical consulting for asbestos, mold, lead, and radon. Design preview only.</p>
+        <p class="kicker" style="color:#E8C99A">PASS Associates, Inc.</p>
+        <p style="margin-top:10px">Environmental and technical consulting for asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing. Serving Dallas–Fort Worth and North Texas. Design preview only.</p>
       </div>
       <div>
         <h2>Services</h2>
         <ul>
-          <li><a href="#services">Asbestos Consulting</a></li>
-          <li><a href="#services">Mold &amp; Indoor Air Quality</a></li>
-          <li><a href="#services">Lead-Based Paint Consulting</a></li>
-          <li><a href="#services">Radon Testing &amp; Consulting</a></li>
+          <li><a href="#services">Asbestos Testing &amp; Surveys</a></li>
+          <li><a href="#services">IAQ &amp; Mold Inspections</a></li>
+          <li><a href="#services">Lead-Based Paint Consulting &amp; Testing</a></li>
+          <li><a href="#services">Radon Gas Testing</a></li>
         </ul>
       </div>
       <div>
         <h2>Contact</h2>
         <ul>
-          <li>(555) 014-2800 <span class="ph">Placeholder</span></li>
-          <li>info@passassociates-example.com <span class="ph">Placeholder</span></li>
-          <li>Regional office, address pending <span class="ph">Placeholder</span></li>
+          <li><a href="tel:+12144618743">(214) 461-8743</a></li>
+          <li>2221 Justin Road, #119-431, Flower Mound, TX 75028</li>
+          <li>Dallas–Fort Worth Metroplex &amp; North Texas</li>
+          <li>No public email published <span class="ph">Placeholder</span></li>
         </ul>
       </div>
       <div>
         <h2>Compliance note</h2>
-        <p>Work described in this preview is framed around EPA, AHERA, NESHAP, HUD, OSHA, and RRP practice. Final credentials, licenses, and accreditations will replace the placeholder language.</p>
+        <p>PASS Associates is a Texas DSHS Licensed Asbestos Consultant (IAC #105041) with 30+ years of experience serving Dallas–Fort Worth and North Texas. Work described here is also framed around EPA, AHERA, NESHAP, HUD, OSHA, and RRP practice.</p>
       </div>
     </div>
     <div class="copy">
-      <span>© 2026 Pass Associates, Inc. Unlisted design preview.</span>
-      <span>Certifications shown as placeholders pending firm confirmation.</span>
+      <span>© 2026 PASS Associates, Inc. Unlisted design preview.</span>
+      <span>Texas DSHS Licensed Asbestos Consultant · IAC #105041</span>
     </div>
   </div>
 </footer>
@@ -649,7 +695,7 @@ footer.site li{overflow-wrap:anywhere}
 </div>
 
 <template id="case-1">
-  <p class="ph-banner">Example / placeholder case study. Not a published Pass Associates project.</p>
+  <p class="ph-banner">Example / placeholder case study. Not a published PASS Associates project.</p>
   <p>A regional hospital planned a phased renovation of a 1970s diagnostic wing. The owner needed asbestos findings before selective demolition, plus independent oversight while clinical operations continued on adjacent floors.</p>
   <ul>
     <li>AHERA-style inspection of accessible and concealed materials scheduled around infection-control windows</li>
@@ -660,7 +706,7 @@ footer.site li{overflow-wrap:anywhere}
   <p>The example closeout file included marked drawings, laboratory reports, waste manifests, and a clearance letter written for facilities and the general contractor.</p>
 </template>
 <template id="case-2">
-  <p class="ph-banner">Example / placeholder case study. Not a published Pass Associates project.</p>
+  <p class="ph-banner">Example / placeholder case study. Not a published PASS Associates project.</p>
   <p>A 96-unit multifamily property experienced a weekend supply-line failure affecting stacked apartments. Ownership needed a moisture map, microbial sampling plan, and a protocol the restoration contractor could execute without expanding the loss.</p>
   <ul>
     <li>Thermal and moisture mapping to separate wet assemblies from adjacent dry units</li>
@@ -671,7 +717,7 @@ footer.site li{overflow-wrap:anywhere}
   <p>The example report distinguished emergency drying from mold remediation so insurance, ownership, and residents received one consistent technical narrative.</p>
 </template>
 <template id="case-3">
-  <p class="ph-banner">Example / placeholder case study. Not a published Pass Associates project.</p>
+  <p class="ph-banner">Example / placeholder case study. Not a published PASS Associates project.</p>
   <p>A public school district prepared summer capital packages and found incomplete lead and radon records across four classroom buildings. Facilities needed comparable data before architects issued renovation documents.</p>
   <ul>
     <li>Lead inspections with XRF screening and confirmatory paint-chip sampling where needed</li>
@@ -805,7 +851,7 @@ footer.site li{overflow-wrap:anywhere}
       ok=false;
     }
     if(!ok) return;
-    successCopy.textContent="Thank you, "+name+". This preview captured a "+timeline.toLowerCase()+" request for "+services.join(", ")+" at a "+property.toLowerCase()+" property. No data was sent to a server.";
+    successCopy.textContent="Thank you, "+name+". This preview captured a "+timeline.toLowerCase()+" request for "+services.join(", ")+" at a "+property.toLowerCase()+" property. No data was sent to a server. You can also call (214) 461-8743.";
     formCard.classList.add("done");
     success.classList.add("on");
     success.focus();
