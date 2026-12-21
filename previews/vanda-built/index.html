@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vanda Built · Environmental &amp; Technical Consulting (Design Preview)</title>
+<meta name="description" content="Unlisted design preview for Vanda Built, an environmental and technical consulting firm specializing in asbestos, mold, lead, and radon. Placeholder contact details and example project stories.">
+<meta property="og:title" content="Vanda Built · Environmental &amp; Technical Consulting">
+<meta property="og:description" content="Unlisted design preview. Asbestos, mold, lead, and radon consulting for commercial, institutional, and residential buildings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qwajd-data.github.io/previews/vanda-built/">
+<meta name="theme-color" content="#111827">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(assets/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --amber:#7E520C;--amber-d:#643F08;--amber-l:#F3E6D0;
+  --ink:#111827;--slate:#1F2937;--mute:#4B5563;--line:#E5E1D8;
+  --paper:#F8F7F4;--card:#fff;--white:#fff;
+  --ok:#14532D;--err:#9F1239;
+  --shadow:0 18px 40px -28px rgba(17,24,39,.35);
+  --r:16px;--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-40px;background:var(--ink);color:#fff;padding:8px 12px;z-index:80}
+.skip:focus{top:12px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-weight:650}
+h1{font-size:clamp(34px,5vw,58px);max-width:16ch}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:20px;letter-spacing:-.02em}
+.lead{font-size:18px;color:var(--mute);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;border:1.5px solid transparent;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--amber);color:#fff;border-color:var(--amber)}
+.btn-primary:hover{background:var(--amber-d);border-color:var(--amber-d)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:#C9C3B6}
+.btn-ghost:hover{border-color:var(--ink);background:#fff}
+.btn-light{background:#fff;color:var(--ink);border-color:#fff}
+.btn-sm{min-height:40px;padding:8px 14px;font-size:13.5px}
+
+/* ribbon */
+.ribbon{background:var(--slate);color:#F3F4F6;font-size:13.5px}
+.ribbon .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 0}
+.ribbon p{max-width:92ch}
+.ribbon strong{color:#fff}
+.ribbon-x{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font-size:18px;line-height:1}
+.ribbon-x:hover{background:rgba(255,255,255,.16)}
+.ribbon[hidden]{display:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(248,247,244,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:38px;height:38px}
+.brand b{display:block;font-size:16px;letter-spacing:-.02em}
+.brand small{display:block;font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.04em}
+.links{display:flex;align-items:center;gap:22px}
+.links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--slate)}
+.links a:hover{color:var(--amber)}
+.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.menu span,.menu span:before,.menu span:after{display:block;width:18px;height:2px;background:var(--ink);margin:0 auto;position:relative}
+.menu span:before,.menu span:after{content:"";position:absolute;left:0}
+.menu span:before{top:-6px}.menu span:after{top:6px}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero .kicker{margin-bottom:14px}
+.hero p.lead{margin:18px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+.hero-meta div b{display:block;font-size:13px}
+.hero-meta div span{font-size:12.5px;color:var(--mute)}
+.visual{background:var(--ink);border-radius:24px;padding:22px;color:#E5E7EB;box-shadow:var(--shadow);min-height:420px;position:relative;overflow:hidden}
+.visual:before{content:"";position:absolute;inset:auto -40px -60px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(126,82,12,.45),transparent 70%)}
+.visual header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:relative}
+.visual header span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#D1D5DB;font-weight:700}
+.badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;background:rgba(126,82,12,.28);color:#F3E6D0}
+.visual svg{width:100%;height:auto;position:relative}
+.callouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;position:relative}
+.callouts div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+.callouts b{display:block;font-size:12.5px;color:#fff}
+.callouts span{font-size:12px;color:#D1D5DB}
+
+.trust{padding:8px 0 28px}
+.trust-row{display:flex;flex-wrap:wrap;gap:10px}
+.trust-row span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--slate)}
+
+section{padding:78px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sec-head p{max-width:46ch;color:var(--mute)}
+
+/* services */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px;color:var(--slate)}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.panel.on{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+.panel p{color:var(--mute);margin:10px 0 16px}
+.svc-list{list-style:none;display:grid;gap:10px}
+.svc-list li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.svc-list li:first-child{border-top:0;padding-top:0}
+.svc-side{background:var(--paper);border-radius:14px;padding:20px}
+.svc-side h3{font-size:16px;margin-bottom:8px}
+.svc-side p{margin:0 0 14px;font-size:14px}
+.std{display:flex;flex-wrap:wrap;gap:6px}
+.std i{font-style:normal;font-size:11.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 8px}
+
+/* sectors */
+.sectors{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.scard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;min-height:210px}
+.scard .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--amber)}
+.scard h3{margin:12px 0 8px;font-size:17px}
+.scard p{font-size:13.5px;color:var(--mute)}
+
+/* process */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;position:relative}
+.step .n{width:36px;height:36px;border-radius:10px;background:var(--amber);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.step h3{font-size:18px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--mute)}
+
+/* cards */
+.cgrid,.igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.tag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--amber-l);color:var(--amber-d);border-radius:999px;padding:5px 9px}
+.card p{color:var(--mute);font-size:14.5px;flex:1}
+.more{align-self:flex-start;background:none;border:0;color:var(--amber);font-weight:750;padding:0;text-decoration:underline;text-underline-offset:3px}
+.more:hover{color:var(--amber-d)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+.reviews{background:var(--ink);color:#F3F4F6}
+.reviews h2,.reviews .kicker{color:#fff}
+.reviews .kicker{color:#E8C99A}
+.reviews .sec-head p{color:#D1D5DB}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.quote{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px}
+.quote p{font-size:15px;color:#E5E7EB}
+.quote footer{margin-top:16px;font-size:13px;color:#D1D5DB}
+.quote footer b{display:block;color:#fff}
+
+/* form */
+.form-sec{background:#fff;border-top:1px solid var(--line)}
+.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+.form-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+fieldset{border:0;margin:0 0 18px}
+legend{font-weight:750;margin-bottom:10px}
+.checks,.radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.choice:has(input:checked){border-color:var(--amber);background:#FBF6EE}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:700}
+label.f.full, .full{grid-column:1/-1}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;border:1px solid #D6D1C7;border-radius:10px;padding:11px 12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--err);font-size:12.5px;font-weight:650;min-height:1.1em}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.success{display:none;background:#ECFDF3;border:1px solid #A7F3D0;border-radius:16px;padding:22px}
+.success.on{display:block}
+.success h3{color:var(--ok);margin-bottom:8px}
+.form-card.done form{display:none}
+
+/* footer */
+footer.site{background:var(--slate);color:#E5E7EB;padding:48px 0 24px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:24px}
+footer.site a{color:#F3F4F6;text-decoration:none}
+footer.site a:hover{color:#E8C99A}
+footer.site h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#E8C99A;margin-bottom:12px}
+footer.site ul{list-style:none;display:grid;gap:8px;font-size:14px}
+footer.site p,footer.site li{font-size:14px;color:#D1D5DB}
+.ph{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F3E6D0;border:1px solid rgba(243,230,208,.35);border-radius:999px;padding:2px 6px}
+.copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#D1D5DB}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:flex-end;justify-content:center;z-index:70;padding:20px}
+.overlay.on{display:flex}
+.drawer{background:#fff;width:min(720px,100%);max-height:min(86vh,820px);overflow:auto;border-radius:20px 20px 12px 12px;padding:24px;box-shadow:var(--shadow)}
+.drawer header{display:flex;justify-content:space-between;gap:12px;align-items:start;margin-bottom:12px}
+.drawer h2{font-size:26px}
+.drawer .close{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:20px}
+.drawer p{color:var(--mute);margin:0 0 12px}
+.drawer ul{margin:0 0 12px 18px;color:var(--slate)}
+.ph-banner{background:var(--amber-l);color:var(--amber-d);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:14px}
+
+@media (min-width:821px){
+  .overlay{align-items:center}
+  .drawer{border-radius:20px}
+}
+@media (max-width:1100px){
+  .sgrid{grid-template-columns:repeat(3,1fr)}
+  .pgrid,.cgrid,.igrid,.rgrid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .menu{display:grid;place-items:center}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 14px 18px;flex-direction:column;align-items:stretch;gap:4px}
+  .links.open{display:flex}
+  .links a{padding:10px 8px}
+  .links .btn{width:100%}
+  .hero{padding-top:32px}
+  .hero-grid,.panel.on,.form-grid{grid-template-columns:1fr}
+  .visual{min-height:0}
+  h1{max-width:none}
+  .sgrid,.pgrid,.cgrid,.igrid,.rgrid,.fgrid,.checks,.radios,.fields{grid-template-columns:1fr}
+  section{padding:58px 0}
+  .nav .wrap{position:relative}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="ribbon" id="ribbon" role="region" aria-label="Design preview notice">
+  <div class="wrap">
+    <p><strong>Unlisted design preview for Vanda Built.</strong> Placeholder phone, email, location, certifications, and example project stories are ready to swap with the firm’s final details.</p>
+    <button class="ribbon-x" type="button" id="ribbonClose" aria-label="Dismiss preview notice">×</button>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top">
+      <img src="assets/logo.svg" width="38" height="38" alt="">
+      <span><b>Vanda Built</b><small>Environmental &amp; Technical Consulting</small></span>
+    </a>
+    <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
+    <nav class="links" id="navLinks" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#industries">Industries</a>
+      <a href="#process">Process</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#insights">Insights</a>
+      <a class="btn btn-primary btn-sm" href="#request">Request Assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Asbestos · Mold · Lead · Radon</p>
+        <h1 id="hero-title">Building environmental science with regulatory-ready clarity.</h1>
+        <p class="lead">Vanda Built advises commercial, institutional, and residential owners with inspection, laboratory coordination, and compliance consulting grounded in EPA, AHERA, NESHAP, HUD, and OSHA practice.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#request">Request a Site Assessment</a>
+          <a class="btn btn-ghost" href="#services">Explore Core Services</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>Science-led fieldwork</b><span>Accredited sampling and documented chain of custody</span></div>
+          <div><b>Compliance documentation</b><span>Reports written for owners, lenders, and agencies</span></div>
+          <div><b>Project oversight</b><span>From survey through clearance and closeout</span></div>
+        </div>
+      </div>
+      <aside class="visual" aria-label="Single building sciences visual">
+        <header>
+          <span>Site intelligence</span>
+          <span class="badge">Example visual</span>
+        </header>
+        <svg viewBox="0 0 520 280" role="img" aria-labelledby="heroVisTitle heroVisDesc">
+          <title id="heroVisTitle">Building cross-section used for environmental assessment</title>
+          <desc id="heroVisDesc">A simplified institutional building diagram marking asbestos, mold, lead, and radon investigation zones.</desc>
+          <rect x="18" y="28" width="484" height="224" rx="16" fill="#1F2937"/>
+          <path d="M70 210V92l90-42 90 42v118" fill="none" stroke="#F8F7F4" stroke-width="3"/>
+          <path d="M250 210V108l78-34 78 34v102" fill="none" stroke="#C4A574" stroke-width="3"/>
+          <path d="M70 210h336" stroke="#7E520C" stroke-width="4" stroke-linecap="round"/>
+          <rect x="118" y="128" width="28" height="36" fill="#111827" stroke="#F8F7F4"/>
+          <rect x="168" y="128" width="28" height="36" fill="#111827" stroke="#F8F7F4"/>
+          <rect x="292" y="138" width="24" height="30" fill="#111827" stroke="#C4A574"/>
+          <rect x="338" y="138" width="24" height="30" fill="#111827" stroke="#C4A574"/>
+          <circle cx="160" cy="78" r="7" fill="#7E520C"/>
+          <circle cx="328" cy="92" r="7" fill="#7E520C"/>
+          <circle cx="118" cy="188" r="7" fill="#7E520C"/>
+          <circle cx="372" cy="188" r="7" fill="#7E520C"/>
+          <text x="174" y="74" fill="#F8F7F4" font-size="12" font-family="Inter,sans-serif">Asbestos survey</text>
+          <text x="342" y="88" fill="#F8F7F4" font-size="12" font-family="Inter,sans-serif">Lead / XRF</text>
+          <text x="132" y="192" fill="#F8F7F4" font-size="12" font-family="Inter,sans-serif">Mold / moisture</text>
+          <text x="386" y="192" fill="#F8F7F4" font-size="12" font-family="Inter,sans-serif">Radon zone</text>
+        </svg>
+        <div class="callouts">
+          <div><b>Pre-renovation surveys</b><span>AHERA and NESHAP documentation before disturbance</span></div>
+          <div><b>Clearance &amp; verification</b><span>Post-abatement and post-mitigation confirmation</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-row" aria-label="Regulatory frameworks referenced in this preview">
+      <span>EPA</span><span>AHERA</span><span>NESHAP</span><span>HUD</span><span>OSHA</span><span>RRP</span><span>IEQ practice</span>
+    </div>
+  </div>
+
+  <section id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Core services</p>
+          <h2 id="services-title">Four disciplines. One documented standard of care.</h2>
+        </div>
+        <p>Select a practice area to review typical scope, methods, and the compliance frameworks this preview is written around.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Core services">
+        <button class="tab" role="tab" id="tab-asbestos" aria-controls="panel-asbestos" aria-selected="true">Asbestos</button>
+        <button class="tab" role="tab" id="tab-mold" aria-controls="panel-mold" aria-selected="false">Mold &amp; IEQ</button>
+        <button class="tab" role="tab" id="tab-lead" aria-controls="panel-lead" aria-selected="false">Lead</button>
+        <button class="tab" role="tab" id="tab-radon" aria-controls="panel-radon" aria-selected="false">Radon</button>
+      </div>
+
+      <article class="panel on" role="tabpanel" id="panel-asbestos" aria-labelledby="tab-asbestos">
+        <div>
+          <h3>Asbestos Consulting</h3>
+          <p>Survey, sampling, design, and oversight for renovation, demolition, and operations programs where asbestos-containing materials must be identified before work begins.</p>
+          <ul class="svc-list">
+            <li>Pre-renovation and pre-demolition surveys aligned with AHERA and NESHAP expectations</li>
+            <li>Bulk sampling and air sampling with chain-of-custody documentation</li>
+            <li>Abatement project design and independent oversight</li>
+            <li>Air monitoring during and after abatement activities</li>
+            <li>Operations and maintenance (O&amp;M) management plans</li>
+          </ul>
+        </div>
+        <aside class="svc-side">
+          <h3>Typical deliverable</h3>
+          <p>A survey report that maps homogeneous areas, laboratory results, quantities, and recommended controls for owners, designers, and contractors.</p>
+          <div class="std"><i>AHERA</i><i>NESHAP</i><i>OSHA</i><i>EPA</i></div>
+        </aside>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-mold" aria-labelledby="tab-mold" hidden>
+        <div>
+          <h3>Mold &amp; Indoor Air Quality (IEQ)</h3>
+          <p>Investigations that connect moisture pathways, building conditions, and laboratory findings so remediation scopes are specific and clearance is defensible.</p>
+          <ul class="svc-list">
+            <li>Microbial and moisture intrusion investigations</li>
+            <li>Thermal and moisture mapping</li>
+            <li>Air and surface sampling</li>
+            <li>Remediation protocol development</li>
+            <li>Post-remediation clearance</li>
+          </ul>
+        </div>
+        <aside class="svc-side">
+          <h3>Typical deliverable</h3>
+          <p>An IEQ findings package with moisture maps, sample interpretation, a written remediation protocol, and clearance criteria.</p>
+          <div class="std"><i>IEQ</i><i>Moisture</i><i>Clearance</i></div>
+        </aside>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-lead" aria-labelledby="tab-lead" hidden>
+        <div>
+          <h3>Lead-Based Paint Consulting</h3>
+          <p>Inspection, risk assessment, and project support for housing, child-occupied facilities, and renovation work subject to EPA and HUD lead rules.</p>
+          <ul class="svc-list">
+            <li>EPA/HUD inspections and risk assessments</li>
+            <li>XRF and paint-chip sampling</li>
+            <li>RRP compliance support</li>
+            <li>Abatement oversight and clearance testing</li>
+          </ul>
+        </div>
+        <aside class="svc-side">
+          <h3>Typical deliverable</h3>
+          <p>Inspection or risk-assessment reporting with component inventories, laboratory or XRF results, and recommended controls.</p>
+          <div class="std"><i>EPA</i><i>HUD</i><i>RRP</i><i>OSHA</i></div>
+        </aside>
+      </article>
+
+      <article class="panel" role="tabpanel" id="panel-radon" aria-labelledby="tab-radon" hidden>
+        <div>
+          <h3>Radon Testing &amp; Consulting</h3>
+          <p>Measurement and mitigation consultation for commercial, multifamily, school, and residential buildings, including follow-up verification after system work.</p>
+          <ul class="svc-list">
+            <li>Commercial, multifamily, school, and residential radon testing</li>
+            <li>Continuous monitoring</li>
+            <li>Mitigation system design consultation</li>
+            <li>Post-mitigation verification</li>
+          </ul>
+        </div>
+        <aside class="svc-side">
+          <h3>Typical deliverable</h3>
+          <p>A measurement report with device placement, conditions, results, and recommended next steps for owners and facility teams.</p>
+          <div class="std"><i>EPA</i><i>Schools</i><i>Multifamily</i></div>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <section class="sectors" id="industries" aria-labelledby="industries-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Sectors served</p>
+          <h2 id="industries-title">Built for owners, lenders, and project teams.</h2>
+        </div>
+        <p>Scope and reporting are framed for the decisions each sector has to make before capital work, occupancy, or transaction close.</p>
+      </div>
+      <div class="sgrid">
+        <article class="scard"><div class="n">01</div><h3>Commercial Real Estate &amp; Due Diligence</h3><p>Transaction surveys, indoor environmental screening, and lender-ready documentation for acquisition and refinance.</p></article>
+        <article class="scard"><div class="n">02</div><h3>General Contractors &amp; Renovation/Demolition</h3><p>Pre-disturbance surveys, abatement coordination, and field oversight that keep schedules tied to compliant sequencing.</p></article>
+        <article class="scard"><div class="n">03</div><h3>Healthcare &amp; Education</h3><p>Occupied-building investigations, AHERA support, and clearance strategies that respect operations and occupant protection.</p></article>
+        <article class="scard"><div class="n">04</div><h3>Municipal &amp; Public Infrastructure</h3><p>Public-facility assessments, procurement-ready scopes, and documentation suitable for agency review.</p></article>
+        <article class="scard"><div class="n">05</div><h3>Multifamily &amp; Residential Owners</h3><p>Lead, radon, mold, and asbestos consulting for portfolios, unit turns, and owner-occupied properties.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Technical process</p>
+          <h2 id="process-title">A four-step path from first visit to clearance.</h2>
+        </div>
+        <p>Each engagement is sequenced so field findings, laboratory results, and regulatory documentation stay aligned.</p>
+      </div>
+      <div class="pgrid">
+        <article class="step"><div class="n">1</div><h3>Rapid Site Assessment</h3><p>Confirm building use, disturbance plans, access, and the sampling strategy before crews mobilize.</p></article>
+        <article class="step"><div class="n">2</div><h3>Accredited Lab Analysis</h3><p>Submit bulk, air, wipe, paint, or radon media through documented chain of custody to accredited laboratories.</p></article>
+        <article class="step"><div class="n">3</div><h3>Regulatory-Ready Documentation</h3><p>Issue reports that owners, contractors, lenders, and agencies can use without reconstructing the field record.</p></article>
+        <article class="step"><div class="n">4</div><h3>Oversight &amp; Clearance</h3><p>Monitor abatement or remediation, verify controls, and document clearance or post-mitigation results.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="cases-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Example case studies</p>
+          <h2 id="cases-title">Placeholder project stories for review.</h2>
+        </div>
+        <p>These narratives are example copy only. They illustrate tone, structure, and technical depth for the live site.</p>
+      </div>
+      <div class="cgrid">
+        <article class="card">
+          <span class="tag">Example · Asbestos</span>
+          <h3>Hospital wing renovation survey and abatement oversight</h3>
+          <p>An occupied healthcare renovation required a pre-disturbance asbestos survey, phased air monitoring, and daily coordination with infection-control staff.</p>
+          <button class="more" type="button" data-open="case-1">Continue Reading</button>
+        </article>
+        <article class="card">
+          <span class="tag">Example · Mold</span>
+          <h3>Multifamily water-loss investigation and clearance</h3>
+          <p>After a supply-line failure, moisture mapping and microbial sampling defined a unit-by-unit protocol and a documented return-to-occupancy path.</p>
+          <button class="more" type="button" data-open="case-2">Continue Reading</button>
+        </article>
+        <article class="card">
+          <span class="tag">Example · Lead &amp; Radon</span>
+          <h3>School portfolio due diligence before capital work</h3>
+          <p>A district needed lead inspection data and radon measurement across classroom buildings before summer renovation packages were issued.</p>
+          <button class="more" type="button" data-open="case-3">Continue Reading</button>
+        </article>
+      </div>
+      <p class="note">Example / placeholder copy. Replace with Vanda Built project records, photography, and client permissions before publication.</p>
+    </div>
+  </section>
+
+  <section id="insights" aria-labelledby="insights-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Technical insights</p>
+          <h2 id="insights-title">Briefings owners can act on.</h2>
+        </div>
+        <p>Educational notes written for facilities, capital, and compliance readers. Placeholder articles for this preview.</p>
+      </div>
+      <div class="igrid">
+        <article class="card">
+          <span class="tag">Insight</span>
+          <h3>Pre-Renovation Asbestos Compliance</h3>
+          <p>Why survey timing, homogeneous areas, and NESHAP notification belong on the critical path before demolition or renovation.</p>
+          <button class="more" type="button" data-open="insight-1">Continue Reading</button>
+        </article>
+        <article class="card">
+          <span class="tag">Insight</span>
+          <h3>Post-Water-Loss Mold Clearance</h3>
+          <p>How moisture verification, containment, and clearance criteria keep a water event from becoming a recurring indoor air complaint.</p>
+          <button class="more" type="button" data-open="insight-2">Continue Reading</button>
+        </article>
+        <article class="card">
+          <span class="tag">Insight</span>
+          <h3>Commercial Radon &amp; Lead Due Diligence</h3>
+          <p>What acquisition teams should request when a building file is silent on radon history or lead-based paint.</p>
+          <button class="more" type="button" data-open="insight-3">Continue Reading</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Client perspectives</p>
+          <h2 id="reviews-title">Placeholder reviews for layout and tone.</h2>
+        </div>
+        <p>These quotations are fictional examples. Swap in approved client statements before the site is published.</p>
+      </div>
+      <div class="rgrid">
+        <blockquote class="quote">
+          <p>“The survey package was clear enough for our lender, our architect, and the abatement contractor to work from the same quantities.”</p>
+          <footer><b>Placeholder · Capital projects director</b>Commercial office repositioning</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Clearance criteria were written before demolition started, so unit turnover did not stall while we waited for a protocol.”</p>
+          <footer><b>Placeholder · Multifamily asset manager</b>Water-loss response</footer>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“Radon and lead findings arrived in one briefing, which let facilities and procurement plan summer work without a second mobilization.”</p>
+          <footer><b>Placeholder · School facilities lead</b>District capital program</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-sec" id="request" aria-labelledby="request-title">
+    <div class="wrap form-grid">
+      <div>
+        <p class="kicker">Request assessment</p>
+        <h2 id="request-title">Tell us what the building needs next.</h2>
+        <p class="lead" style="margin-top:14px">Select one or more services, property type, and timeline. This preview stores nothing on a server; submission shows a confirmation state only.</p>
+        <p class="hint">Placeholder contact: (555) 014-2800 · assessments@vandabuilt.example · Regional office, address pending.</p>
+      </div>
+      <div class="form-card" id="formCard">
+        <form id="assessForm" novalidate>
+          <fieldset>
+            <legend>Services needed</legend>
+            <div class="checks">
+              <label class="choice"><input type="checkbox" name="service" value="Asbestos"> Asbestos</label>
+              <label class="choice"><input type="checkbox" name="service" value="Mold"> Mold</label>
+              <label class="choice"><input type="checkbox" name="service" value="Lead"> Lead</label>
+              <label class="choice"><input type="checkbox" name="service" value="Radon"> Radon</label>
+            </div>
+            <div class="err" id="err-service"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Property type</legend>
+            <label class="f">Building or portfolio type
+              <select name="property" id="property" required>
+                <option value="">Select property type</option>
+                <option>Commercial</option>
+                <option>Institutional / healthcare / education</option>
+                <option>Multifamily</option>
+                <option>Residential</option>
+                <option>Municipal / public infrastructure</option>
+                <option>Industrial / other</option>
+              </select>
+            </label>
+            <div class="err" id="err-property"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Project timeline</legend>
+            <div class="radios">
+              <label class="choice"><input type="radio" name="timeline" value="Urgent"> Urgent</label>
+              <label class="choice"><input type="radio" name="timeline" value="Standard"> Standard</label>
+              <label class="choice"><input type="radio" name="timeline" value="Planning"> Planning</label>
+            </div>
+            <div class="err" id="err-timeline"></div>
+          </fieldset>
+          <div class="fields">
+            <label class="f">Full name<input type="text" name="name" id="name" autocomplete="name" required></label>
+            <label class="f">Organization<input type="text" name="org" id="org" autocomplete="organization"></label>
+            <label class="f">Email<input type="email" name="email" id="email" autocomplete="email" required></label>
+            <label class="f">Phone<input type="tel" name="phone" id="phone" autocomplete="tel" required></label>
+            <label class="f full">Project location<input type="text" name="location" id="location" required></label>
+            <label class="f full">Project notes<textarea name="notes" id="notes" placeholder="Renovation dates, occupant constraints, known hazards, or lender requirements"></textarea></label>
+          </div>
+          <div class="err" id="err-contact"></div>
+          <button class="btn btn-primary" type="submit">Submit Assessment Request</button>
+          <p class="hint">Client-side preview only. No backend is connected.</p>
+        </form>
+        <div class="success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
+          <h3>Request recorded for this preview.</h3>
+          <p id="successCopy">Thank you. In the live site, this submission would route to Vanda Built for scheduling.</p>
+          <button class="btn btn-ghost" type="button" id="resetForm">Submit another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <p class="kicker" style="color:#E8C99A">Vanda Built</p>
+        <p style="margin-top:10px">Environmental and technical consulting for asbestos, mold, lead, and radon. Design preview only.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="#services">Asbestos Consulting</a></li>
+          <li><a href="#services">Mold &amp; Indoor Air Quality</a></li>
+          <li><a href="#services">Lead-Based Paint Consulting</a></li>
+          <li><a href="#services">Radon Testing &amp; Consulting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>(555) 014-2800 <span class="ph">Placeholder</span></li>
+          <li>assessments@vandabuilt.example <span class="ph">Placeholder</span></li>
+          <li>Regional office, address pending <span class="ph">Placeholder</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Compliance note</h2>
+        <p>Work described in this preview is framed around EPA, AHERA, NESHAP, HUD, OSHA, and RRP practice. Final credentials, licenses, and accreditations will replace the placeholder language.</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 Vanda Built. Unlisted design preview.</span>
+      <span>Certifications shown as placeholders pending firm confirmation.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" id="drawer">
+    <header>
+      <div>
+        <p class="kicker" id="drawerKicker">Detail</p>
+        <h2 id="drawerTitle">Title</h2>
+      </div>
+      <button class="close" type="button" id="drawerClose" aria-label="Close details">×</button>
+    </header>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<template id="case-1">
+  <p class="ph-banner">Example / placeholder case study. Not a published Vanda Built project.</p>
+  <p>A regional hospital planned a phased renovation of a 1970s diagnostic wing. The owner needed asbestos findings before selective demolition, plus independent oversight while clinical operations continued on adjacent floors.</p>
+  <ul>
+    <li>AHERA-style inspection of accessible and concealed materials scheduled around infection-control windows</li>
+    <li>Bulk sampling of thermal system insulation, floor tile, mastics, and fireproofing</li>
+    <li>Abatement design notes covering containment, negative pressure, and waste handling</li>
+    <li>Daily air monitoring and a final visual plus clearance sampling package</li>
+  </ul>
+  <p>The example closeout file included marked drawings, laboratory reports, waste manifests, and a clearance letter written for facilities and the general contractor.</p>
+</template>
+<template id="case-2">
+  <p class="ph-banner">Example / placeholder case study. Not a published Vanda Built project.</p>
+  <p>A 96-unit multifamily property experienced a weekend supply-line failure affecting stacked apartments. Ownership needed a moisture map, microbial sampling plan, and a protocol the restoration contractor could execute without expanding the loss.</p>
+  <ul>
+    <li>Thermal and moisture mapping to separate wet assemblies from adjacent dry units</li>
+    <li>Air and surface sampling targeted to complaint areas and control locations</li>
+    <li>Remediation protocol with containment, drying verification, and occupant communication notes</li>
+    <li>Post-remediation clearance before units returned to the leasing inventory</li>
+  </ul>
+  <p>The example report distinguished emergency drying from mold remediation so insurance, ownership, and residents received one consistent technical narrative.</p>
+</template>
+<template id="case-3">
+  <p class="ph-banner">Example / placeholder case study. Not a published Vanda Built project.</p>
+  <p>A public school district prepared summer capital packages and found incomplete lead and radon records across four classroom buildings. Facilities needed comparable data before architects issued renovation documents.</p>
+  <ul>
+    <li>Lead inspections with XRF screening and confirmatory paint-chip sampling where needed</li>
+    <li>Short-term radon testing in occupied rooms, with continuous monitoring in two lower-level suites</li>
+    <li>RRP notes for contractors disturbing painted surfaces</li>
+    <li>A combined briefing that sequenced testing, design, and summer construction windows</li>
+  </ul>
+  <p>The example deliverable was a portfolio matrix: building, finding, recommended control, and whether work could proceed under renovation rules or required abatement planning.</p>
+</template>
+<template id="insight-1">
+  <p>Renovation and demolition disturb materials that may contain asbestos even when a building looks recently updated. AHERA inspection methods, originally developed for schools, remain the professional reference for identifying suspect materials, and NESHAP requirements can apply once renovation or demolition quantities and notifications are triggered.</p>
+  <p>A useful survey is completed before design is frozen. Homogeneous areas, laboratory results, and quantities let the architect, contractor, and owner decide what must be abated, what can remain under an O&amp;M plan, and what notifications belong on the schedule. Waiting until mobilization often converts a planned survey into a stop-work event.</p>
+  <p>This insight is educational placeholder copy for the preview.</p>
+</template>
+<template id="insight-2">
+  <p>After a water loss, drying and mold remediation are related but distinct. Materials can be dry enough to stop further amplification and still require cleaning or removal if contamination is present. Clearance is strongest when moisture readings, visual inspection, and sampling criteria are defined before work starts.</p>
+  <p>Post-remediation verification typically confirms that containment performed, remaining materials are dry, and sampled areas meet the agreed criteria. Without that sequence, occupants can return to a space that looks finished while hidden moisture continues to drive complaints.</p>
+  <p>This insight is educational placeholder copy for the preview.</p>
+</template>
+<template id="insight-3">
+  <p>Commercial acquisitions often inherit incomplete environmental files. Radon history may be missing for ground-contact spaces, and lead-based paint records may stop at a renovation date rather than a current inspection. Due diligence is more useful when both issues are scoped together: they affect occupant communication, contractor rules, and capital reserves.</p>
+  <p>A practical request list includes prior test reports, device locations, laboratory credentials, painted-component inventories, and any HUD or EPA correspondence. Where records are silent, measurement and inspection close the gap before financing or renovation commitments harden.</p>
+  <p>This insight is educational placeholder copy for the preview.</p>
+</template>
+
+<script>
+(function(){
+  var ribbon=document.getElementById("ribbon");
+  var ribbonClose=document.getElementById("ribbonClose");
+  try{if(sessionStorage.getItem("vb-preview-ribbon")==="off") ribbon.hidden=true;}catch(e){}
+  ribbonClose.addEventListener("click",function(){
+    ribbon.hidden=true;
+    try{sessionStorage.setItem("vb-preview-ribbon","off");}catch(e){}
+  });
+
+  var menuBtn=document.getElementById("menuBtn");
+  var navLinks=document.getElementById("navLinks");
+  menuBtn.addEventListener("click",function(){
+    var open=navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",open?"true":"false");
+    menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
+  });
+  navLinks.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click",function(){
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded","false");
+    });
+  });
+
+  var tabs=[].slice.call(document.querySelectorAll(".tab"));
+  var panels=[].slice.call(document.querySelectorAll(".panel"));
+  function activate(id){
+    tabs.forEach(function(tab){
+      var on=tab.id===id;
+      tab.setAttribute("aria-selected",on?"true":"false");
+    });
+    panels.forEach(function(panel){
+      var on=panel.getAttribute("aria-labelledby")===id;
+      panel.classList.toggle("on",on);
+      panel.hidden=!on;
+    });
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener("click",function(){activate(tab.id);});
+    tab.addEventListener("keydown",function(e){
+      var i=tabs.indexOf(tab);
+      if(e.key==="ArrowRight"){e.preventDefault();tabs[(i+1)%tabs.length].focus();activate(tabs[(i+1)%tabs.length].id);}
+      if(e.key==="ArrowLeft"){e.preventDefault();tabs[(i-1+tabs.length)%tabs.length].focus();activate(tabs[(i-1+tabs.length)%tabs.length].id);}
+    });
+  });
+
+  var overlay=document.getElementById("overlay");
+  var drawerTitle=document.getElementById("drawerTitle");
+  var drawerKicker=document.getElementById("drawerKicker");
+  var drawerBody=document.getElementById("drawerBody");
+  var drawerClose=document.getElementById("drawerClose");
+  var lastFocus=null;
+  function openDrawer(key, title, kicker){
+    var tpl=document.getElementById(key);
+    if(!tpl) return;
+    lastFocus=document.activeElement;
+    drawerTitle.textContent=title;
+    drawerKicker.textContent=kicker;
+    drawerBody.innerHTML=tpl.innerHTML;
+    overlay.hidden=false;
+    overlay.classList.add("on");
+    document.body.style.overflow="hidden";
+    drawerClose.focus();
+  }
+  function closeDrawer(){
+    overlay.classList.remove("on");
+    overlay.hidden=true;
+    document.body.style.overflow="";
+    drawerBody.innerHTML="";
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-open]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".card");
+      var title=card.querySelector("h3").textContent;
+      var kicker=btn.getAttribute("data-open").indexOf("insight")===0?"Technical insight":"Example case study";
+      openDrawer(btn.getAttribute("data-open"), title, kicker);
+    });
+  });
+  drawerClose.addEventListener("click",closeDrawer);
+  overlay.addEventListener("click",function(e){if(e.target===overlay) closeDrawer();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape" && overlay.classList.contains("on")) closeDrawer();});
+
+  var form=document.getElementById("assessForm");
+  var formCard=document.getElementById("formCard");
+  var success=document.getElementById("formSuccess");
+  var successCopy=document.getElementById("successCopy");
+  function setErr(id,msg){document.getElementById(id).textContent=msg||"";}
+  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var services=[].slice.call(form.querySelectorAll("input[name=service]:checked")).map(function(i){return i.value;});
+    var property=form.property.value;
+    var timeline=(form.querySelector("input[name=timeline]:checked")||{}).value;
+    var name=form.name.value.trim();
+    var email=form.email.value.trim();
+    var phone=form.phone.value.trim();
+    var location=form.location.value.trim();
+    var ok=true;
+    setErr("err-service","");setErr("err-property","");setErr("err-timeline","");setErr("err-contact","");
+    if(!services.length){setErr("err-service","Select at least one service.");ok=false;}
+    if(!property){setErr("err-property","Select a property type.");ok=false;}
+    if(!timeline){setErr("err-timeline","Select a project timeline.");ok=false;}
+    if(!name||!validEmail(email)||phone.replace(/\D/g,"").length<10||!location){
+      setErr("err-contact","Enter your name, a valid email, a phone number with at least 10 digits, and the project location.");
+      ok=false;
+    }
+    if(!ok) return;
+    successCopy.textContent="Thank you, "+name+". This preview captured a "+timeline.toLowerCase()+" request for "+services.join(", ")+" at a "+property.toLowerCase()+" property. No data was sent to a server.";
+    formCard.classList.add("done");
+    success.classList.add("on");
+    success.focus();
+  });
+  document.getElementById("resetForm").addEventListener("click",function(){
+    form.reset();
+    formCard.classList.remove("done");
+    success.classList.remove("on");
+    setErr("err-service","");setErr("err-property","");setErr("err-timeline","");setErr("err-contact","");
+  });
+})();
+</script>
+</body>
+</html>
