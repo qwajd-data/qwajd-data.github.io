@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.remove("no-js");</script>
+
+  <title>RIA / RFA Workbench | Qaseem Wajd</title>
+  <meta name="description" content="Interactive regulatory impact analysis workbench by Qaseem Wajd: benefit-cost, break-even risk reduction, RFA small-entity screening, public-comment triage, and statutory compliance for an illustrative transportation security rule.">
+  <meta name="author" content="Qaseem Wajd">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://qwajd-data.github.io/regulatory-ria/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RIA / RFA Workbench | Qaseem Wajd">
+  <meta property="og:description" content="Client-side regulatory economics demonstration: E.O. 12866 benefit-cost, RFA screening, APA comment triage, and a print-ready executive brief.">
+  <meta property="og:url" content="https://qwajd-data.github.io/regulatory-ria/">
+  <meta property="og:image" content="https://qwajd-data.github.io/assets/img/og-image.png?v=2">
+
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/fraunces-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="css/workbench.css">
+  <script src="js/workbench.js" defer></script>
+</head>
+<body class="personal ria-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Qaseem Wajd, home">
+        <img class="brand-mark" src="../assets/img/monogram.svg" alt="" width="40" height="40" decoding="async">
+        <span class="brand-word">
+          <span class="brand-name">Qaseem Wajd</span>
+          <span class="brand-sub">Data Scientist</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#ria">RIA calculator</a></li>
+          <li><a href="#rfa">RFA screener</a></li>
+          <li><a href="#comments">Comments</a></li>
+          <li><a href="#matrix">Compliance</a></li>
+          <li><a href="../#projects">Portfolio</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-sm btn-primary header-cta no-print" href="#brief">Executive brief</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="ria-hero" aria-labelledby="ria-title">
+      <div class="container">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Portfolio demonstration · Regulatory economics</p>
+        <h1 id="ria-title">Regulatory &amp; Economic Impact Analysis Workbench</h1>
+        <p class="ria-lead">Illustrative Transportation Security Rulemaking — Surface Freight &amp; Rail Cyber-Physical Screening Modernization (10-Year Horizon, 2027–2036). Built to show hands-on RIA, RFA, and APA methods used in federal transportation-security rulemaking.</p>
+        <ul class="ria-meta" aria-label="Analyst credentials">
+          <li>Qaseem Wajd</li>
+          <li>M.A. Applied Economics</li>
+          <li>Federal Reserve · Booz Allen Hamilton · Context Labs</li>
+          <li>Secret clearance</li>
+        </ul>
+        <p class="disclaimer" role="note">Synthetic portfolio demonstration built on illustrative data for regulatory-economics methodology showcase only. Not an official TSA, DHS, or federal filing, and not legal advice.</p>
+      </div>
+    </section>
+
+    <nav class="ria-jump no-print" aria-label="Workbench sections">
+      <div class="container">
+        <a href="#ria">1. Benefit-cost</a>
+        <a href="#rfa">2. Small-entity RFA</a>
+        <a href="#comments">3. Comment triage</a>
+        <a href="#matrix">4. Statutory matrix</a>
+        <a href="#brief">Executive brief</a>
+      </div>
+    </nav>
+
+    <section class="ria-section" id="ria" aria-labelledby="ria-mod-title">
+      <div class="container">
+        <p class="ria-kicker">E.O. 12866 · OMB Circular A-4</p>
+        <h2 id="ria-mod-title">Benefit-cost and break-even risk calculator</h2>
+        <p class="section-lead">Compare three regulatory alternatives, discount costs and averted losses over 2027–2036, and compute the risk reduction at which the rule breaks even when threat probabilities are uncertain.</p>
+
+        <div class="preset-row no-print" role="group" aria-label="Regulatory alternatives">
+          <button class="chip-btn" type="button" data-preset="low" aria-pressed="false">Low-Cost Alternative</button>
+          <button class="chip-btn is-active" type="button" data-preset="proposed" aria-pressed="true">Proposed Rule (Preferred)</button>
+          <button class="chip-btn" type="button" data-preset="high" aria-pressed="false">High-Stringency Alternative</button>
+        </div>
+        <p class="note no-print">Active scenario: <strong id="alt-label">Proposed Rule (Preferred)</strong>. Editing a cost or effectiveness input creates a custom scenario; baseline risk and the discount rate stay shared across alternatives.</p>
+
+        <div class="ria-layout">
+          <form class="panel no-print" id="ria-form" onsubmit="return false;">
+            <h3>Analysis inputs</h3>
+            <div class="rate-row" role="group" aria-label="OMB discount rate">
+              <button class="chip-btn is-active" type="button" data-rate="0.02" aria-pressed="true">2%</button>
+              <button class="chip-btn" type="button" data-rate="0.03" aria-pressed="false">3%</button>
+              <button class="chip-btn" type="button" data-rate="0.07" aria-pressed="false">7%</button>
+            </div>
+            <p class="help" id="rate-note">2% is the default social discount rate in the 2023 revision of OMB Circular A-4.</p>
+
+            <div class="control">
+              <div class="control-top"><label for="entities">Regulated entity count</label><output id="entities-out" for="entities">1,850</output></div>
+              <input id="entities" type="range" min="200" max="6000" step="10" value="1850">
+              <input id="entities-num" type="number" min="200" max="6000" step="10" value="1850" aria-label="Regulated entity count value">
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="capital">Year-1 capital cost per entity</label><output id="capital-out" for="capital">$62,000</output></div>
+              <input id="capital" type="range" min="5000" max="250000" step="1000" value="62000">
+              <input id="capital-num" type="number" min="5000" max="250000" step="1000" value="62000" aria-label="Year-1 capital cost per entity value">
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="recurring">Annual recurring compliance cost per entity</label><output id="recurring-out" for="recurring">$14,500</output></div>
+              <input id="recurring" type="range" min="1000" max="80000" step="500" value="14500">
+              <input id="recurring-num" type="number" min="1000" max="80000" step="500" value="14500" aria-label="Annual recurring compliance cost per entity value">
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="probability">Baseline annual incident probability</label><output id="probability-out" for="probability">12.0%</output></div>
+              <input id="probability" type="range" min="1" max="50" step="0.5" value="12">
+              <input id="probability-num" type="number" min="1" max="50" step="0.5" value="12" aria-label="Baseline annual incident probability percent">
+              <p class="help">Industry-wide annual probability of a significant cyber-physical freight or rail incident.</p>
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="consequence">Incident consequence ($ millions)</label><output id="consequence-out" for="consequence">$1.80 billion</output></div>
+              <input id="consequence" type="range" min="100" max="8000" step="50" value="1800">
+              <input id="consequence-num" type="number" min="100" max="8000" step="50" value="1800" aria-label="Incident consequence in millions of dollars">
+            </div>
+            <div class="control">
+              <div class="control-top"><label for="risk">Expected risk reduction</label><output id="risk-out" for="risk">32.0%</output></div>
+              <input id="risk" type="range" min="1" max="80" step="0.5" value="32">
+              <input id="risk-num" type="number" min="1" max="80" step="0.5" value="32" aria-label="Expected risk reduction percent">
+            </div>
+          </form>
+
+          <div>
+            <div class="kpi-grid" aria-live="polite">
+              <article class="kpi"><p class="k">10-year PV costs</p><p class="v" id="kpi-pv-cost">—</p></article>
+              <article class="kpi"><p class="k">PV benefits</p><p class="v" id="kpi-pv-benefit">—</p></article>
+              <article class="kpi" id="kpi-npv-card"><p class="k">Net present value</p><p class="v" id="kpi-npv">—</p></article>
+              <article class="kpi" id="kpi-bcr-card"><p class="k">Benefit-cost ratio</p><p class="v" id="kpi-bcr">—</p></article>
+              <article class="kpi"><p class="k">Annualized cost</p><p class="v" id="kpi-ann-cost">—</p></article>
+              <article class="kpi" id="kpi-breakeven-card"><p class="k">Break-even risk reduction</p><p class="v" id="kpi-breakeven">—</p></article>
+            </div>
+            <p class="note" id="breakeven-note"></p>
+            <div class="method">
+              Year-1 cost equals capital plus recurring cost for every regulated entity. Years 2–10 carry recurring cost only. Annual benefits equal baseline expected loss (probability × consequence) times risk reduction. Cash flows in year <em>t</em> are discounted by (1+r)<sup>t</sup> from the 2026 base year. Break-even risk reduction equals PV costs divided by the PV of baseline expected losses.
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-panel panel">
+          <div class="chart-toggle no-print" role="group" aria-label="Chart view">
+            <button class="chip-btn is-active" type="button" data-chart="cashflow" aria-pressed="true">Discounted cash flows</button>
+            <button class="chip-btn" type="button" data-chart="alts" aria-pressed="false">NPV by alternative</button>
+          </div>
+          <div class="chart-host" id="ria-chart"></div>
+          <div class="legend">
+            <span><i class="swatch swatch-cost" aria-hidden="true"></i> PV costs</span>
+            <span><i class="swatch swatch-ben" aria-hidden="true"></i> PV benefits</span>
+            <span><i class="swatch swatch-npv" aria-hidden="true"></i> Cumulative NPV</span>
+          </div>
+        </div>
+
+        <h3 style="margin:1.4rem 0 .7rem;">Discounted cash-flow table, 2027–2036</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Cost</th>
+                <th>Benefit</th>
+                <th>Discount factor</th>
+                <th>PV cost</th>
+                <th>PV benefit</th>
+                <th>Cumulative NPV</th>
+              </tr>
+            </thead>
+            <tbody id="cf-body"></tbody>
+            <tfoot>
+              <tr>
+                <td>Present value</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td id="cf-total-cost"></td>
+                <td id="cf-total-benefit"></td>
+                <td id="cf-total-npv"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="ria-section ria-section-alt" id="rfa" aria-labelledby="rfa-title">
+      <div class="container">
+        <p class="ria-kicker">Regulatory Flexibility Act</p>
+        <h2 id="rfa-title">Small-entity impact screener</h2>
+        <p class="section-lead">Illustrative freight and rail universe allocated across SBA-style revenue tiers. Annualized per-entity cost is compared with average revenue. Badges flag the 1% and 3% screening thresholds used to judge significant impact.</p>
+        <div class="rfa-stats">
+          <article class="kpi"><p class="k">Small entities</p><p class="v" id="rfa-small-count">—</p></article>
+          <article class="kpi"><p class="k">Small entities ≥ 1% revenue</p><p class="v" id="rfa-over1">—</p></article>
+          <article class="kpi"><p class="k">Small entities ≥ 3% revenue</p><p class="v" id="rfa-over3">—</p></article>
+        </div>
+        <div class="rfa-banner" id="rfa-banner"></div>
+        <p class="note" id="rfa-cost-note"></p>
+        <div class="filter-row no-print" role="group" aria-label="Filter revenue tiers">
+          <button class="chip-btn is-active" type="button" data-rfa-filter="all" aria-pressed="true">All tiers</button>
+          <button class="chip-btn" type="button" data-rfa-filter="small" aria-pressed="false">Small entities only</button>
+          <button class="chip-btn" type="button" data-rfa-filter="over1" aria-pressed="false">≥ 1% impact</button>
+          <button class="chip-btn" type="button" data-rfa-filter="over3" aria-pressed="false">≥ 3% impact</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Revenue tier</th>
+                <th>Entities</th>
+                <th>Avg. revenue</th>
+                <th>Annualized cost</th>
+                <th>Cost / revenue</th>
+                <th>Screen</th>
+              </tr>
+            </thead>
+            <tbody id="rfa-body"></tbody>
+          </table>
+        </div>
+        <p class="method">SISNOSE is screened here with an illustrative convention: significant impact on a substantial number of small entities if at least 20% of small entities, or at least 100 small entities, face annualized cost of 1% of revenue or more. This is a teaching screen, not an agency determination.</p>
+      </div>
+    </section>
+
+    <section class="ria-section" id="comments" aria-labelledby="comments-title">
+      <div class="container">
+        <p class="ria-kicker">Administrative Procedure Act · Informal rulemaking</p>
+        <h2 id="comments-title">Public comment triage and cross-referenced index</h2>
+        <p class="section-lead">Ten synthetic Federal Register comments on docket TSA-2026-0142. Search the text, filter by topic and stance, and open a draft agency response written in preamble style.</p>
+        <div class="comment-toolbar no-print">
+          <input class="search-input" id="comment-search" type="search" placeholder="Search comments, organizations, or docket IDs" aria-label="Search public comments">
+          <select class="select-input" id="comment-topic" aria-label="Filter by topic">
+            <option value="all">All topics</option>
+            <option>Compliance Cost</option>
+            <option>Small Entity Burden</option>
+            <option>Implementation Timeline</option>
+            <option>Technical Feasibility</option>
+            <option>International Trade</option>
+          </select>
+          <select class="select-input" id="comment-stance" aria-label="Filter by stance">
+            <option value="all">All stances</option>
+            <option>Support</option>
+            <option>Support with Modifications</option>
+            <option>Oppose</option>
+          </select>
+        </div>
+        <p class="note" id="comment-count">10 of 10 comments</p>
+        <div class="comment-list" id="comment-list"></div>
+      </div>
+    </section>
+
+    <section class="ria-section ria-section-alt" id="matrix" aria-labelledby="matrix-title">
+      <div class="container">
+        <p class="ria-kicker">Statutory and executive-order screen</p>
+        <h2 id="matrix-title">Compliance matrix</h2>
+        <p class="section-lead">Live screen against E.O. 12866, OMB Circular A-4, the RFA, APA, PRA, UMRA, and international trade. PRA burden hours and the UMRA private-sector check update with the calculator.</p>
+        <div class="rfa-stats">
+          <article class="kpi"><p class="k">PRA respondents</p><p class="v" id="pra-respondents">—</p></article>
+          <article class="kpi"><p class="k">Average annual burden hours</p><p class="v" id="pra-hours">—</p></article>
+          <article class="kpi"><p class="k">UMRA threshold (2026)</p><p class="v">$193 million</p></article>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Authority</th>
+                <th>Finding on current inputs</th>
+                <th>Path</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+        <p class="method">PRA hours assume 48 Year-1 hours and 16 recurring hours per respondent. UMRA uses the HHS 2026 inflation-adjusted private-sector figure of $193 million. E.O. 12866 uses the $100 million economically significant screen. All figures are illustrative.</p>
+      </div>
+    </section>
+
+    <section class="ria-section" id="brief" aria-labelledby="brief-title">
+      <div class="container">
+        <p class="ria-kicker">Decision support</p>
+        <h2 id="brief-title">Print-ready executive brief</h2>
+        <p class="section-lead no-print">The brief restates the active scenario, headline RIA results, RFA screen, PRA burden, and statutory flags. Use print to save a PDF.</p>
+        <article class="brief-card">
+          <h3>Executive brief · Surface freight and rail screening modernization</h3>
+          <div id="brief-body"></div>
+          <div class="brief-actions no-print">
+            <button class="btn btn-primary" type="button" id="print-brief">Print / Save Executive Brief</button>
+            <a class="btn btn-ghost" href="../#projects">Back to portfolio</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-mark" src="../assets/img/monogram.svg" alt="" width="40" height="40" loading="lazy" decoding="async">
+        <div>
+          <p class="footer-name brand-word">
+            <span class="brand-name">Qaseem Wajd</span>
+            <span class="brand-sub">Data Scientist</span>
+          </p>
+          <p class="footer-role">Houston, TX</p>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../#projects">Projects</a>
+        <a href="../#experience">Experience</a>
+        <a href="../assets/Qaseem_Wajd_Resume.pdf" download>Resume (PDF)</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Qaseem Wajd.</p>
+      <p>Synthetic portfolio demonstration. Not an official federal filing.</p>
+    </div>
+  </footer>
+</body>
+</html>
