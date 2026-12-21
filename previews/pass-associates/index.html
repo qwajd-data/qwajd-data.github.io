@@ -13,280 +13,9 @@
 <meta name="theme-color" content="#0C2340">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Inter;src:url(assets/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{
-  --navy:#0C2340;--navy-2:#16365C;--ink:#122033;--slate:#3D4C5C;--mute:#5C6B7A;
-  --paper:#F6F4EF;--mist:#EEF2F5;--card:#fff;--line:#D9E0E6;--line-2:#C5D0D8;
-  --accent:#0B6E99;--accent-d:#085578;--accent-l:#E5F3F8;
-  --green:#1B7A4E;--green-d:#14603C;--green-l:#E7F5EE;
-  --ok:#14603C;--err:#9B1C3A;--warn:#8A5A00;
-  --shadow:0 16px 36px -24px rgba(12,35,64,.35);
-  --r:12px;--max:1180px;--nav-h:76px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-img,svg{display:block;max-width:100%}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.skip{position:absolute;left:12px;top:0;transform:translateY(-120%);background:var(--navy);color:#fff;padding:8px 12px;z-index:90}
-.skip:focus{transform:none;top:12px}
-.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
-.kicker{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-weight:680;color:var(--navy)}
-h1{font-size:clamp(34px,4.8vw,56px);max-width:16ch}
-h2{font-size:clamp(28px,3.2vw,40px)}
-h3{font-size:20px;letter-spacing:-.02em}
-.lead{font-size:18px;color:var(--slate);max-width:60ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:8px;border:1.5px solid transparent;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s,border-color .15s,color .15s,transform .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
-.btn-primary:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
-.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
-.btn-navy:hover{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
-.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line-2)}
-.btn-ghost:hover{border-color:var(--navy);background:#fff}
-.btn-light{background:#fff;color:var(--navy);border-color:#fff}
-.btn-sm{min-height:40px;padding:8px 14px;font-size:13.5px}
-.tel{font-weight:750;text-decoration:none;color:var(--accent)}
-.tel:hover{text-decoration:underline}
-
-.ribbon{background:var(--navy);color:#E8EEF4;font-size:13.5px}
-.ribbon .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:10px 0}
-.ribbon strong{color:#fff}
-.ribbon-x{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-size:18px;line-height:1}
-.ribbon-x:hover{background:rgba(255,255,255,.18)}
-.ribbon[hidden]{display:none}
-
-.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{min-height:var(--nav-h)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--nav-h)}
-.nav-end{display:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.brand img{width:38px;height:38px}
-.brand b{display:block;font-size:15.5px;letter-spacing:-.02em;color:var(--navy)}
-.brand small{display:block;font-size:11px;color:var(--mute);font-weight:650;letter-spacing:.03em}
-.nav-phone{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:8px;background:var(--accent-l);color:var(--accent-d);font-weight:780;text-decoration:none;white-space:nowrap}
-.nav-phone:hover{background:#d5ebf3}
-.nav-phone-mobile{display:none}
-.menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;flex:none}
-.menu span,.menu span:before,.menu span:after{display:block;width:18px;height:2px;background:var(--navy);margin:0 auto;position:relative;transition:transform .2s,opacity .2s}
-.menu span:before,.menu span:after{content:"";position:absolute;left:0}
-.menu span:before{top:-6px}.menu span:after{top:6px}
-.menu[aria-expanded="true"] span{background:transparent}
-.menu[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
-.menu[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
-.links{display:flex;align-items:center;gap:4px 16px}
-.links a{text-decoration:none;font-size:13.5px;font-weight:680;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent}
-.links a:hover,.links a.is-active{color:var(--accent);border-bottom-color:var(--accent)}
-.links .nav-phone,.links .nav-phone:hover{border-bottom:0;color:var(--accent-d)}
-.drawer-backdrop{display:none}
-
-.hero{padding:48px 0 28px;background:linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
-.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
-.hero .kicker{margin-bottom:12px}
-.hero p.lead{margin:16px 0 24px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.hero-meta div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.hero-meta b{display:block;font-size:13.5px;color:var(--navy)}
-.hero-meta span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
-.hero-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-.hero-card header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.hero-card header span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:750}
-.badge{font-size:11px;font-weight:750;padding:5px 9px;border-radius:999px;background:var(--green-l);color:var(--green-d)}
-.hero-card svg{width:100%;height:auto}
-.callouts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.callouts div{background:var(--mist);border-radius:10px;padding:10px 12px}
-.callouts b{display:block;font-size:12.5px;color:var(--navy)}
-.callouts span{font-size:12px;color:var(--slate)}
-.trivia-tease{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px;text-decoration:none}
-.trivia-tease b{display:block;font-size:14px}
-.trivia-tease span{display:block;font-size:12.5px;color:#D5DEE8;margin-top:2px}
-.trivia-tease i{font-style:normal;font-weight:750;color:#9ED0E4;white-space:nowrap}
-
-.stats{background:var(--navy);color:#fff;padding:22px 0}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.stats-row div{padding:6px 10px;border-left:1px solid rgba(255,255,255,.16)}
-.stats-row div:first-child{border-left:0}
-.stats-row b{display:block;font-size:28px;letter-spacing:-.03em;color:#8FD0C0}
-.stats-row span{display:block;font-size:13px;color:#D5DEE8;margin-top:2px}
-
-section{padding:76px 0}
-section[id],.hero{scroll-margin-top:var(--nav-h)}
-.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
-.sec-head p{max-width:48ch;color:var(--slate)}
-
-.help{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.help-banner{background:linear-gradient(110deg,#14603C 0%,#1B7A4E 58%,#0B6E99 100%);color:#fff;border-radius:16px;padding:28px 28px 24px;margin-bottom:22px;position:relative;overflow:hidden}
-.help-banner:after{content:"";position:absolute;right:-40px;bottom:-50px;width:220px;height:140px;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 70%);transform:skewX(-18deg)}
-.help-banner h2,.help-banner p{color:#fff;position:relative}
-.help-banner p{max-width:62ch;margin-top:8px;color:#E8F6EE}
-.finder-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.finder-tab{border:0;border-radius:8px;padding:11px 16px;font-weight:750;font-size:14px;color:#fff;background:#5C6B7A}
-.finder-tab[data-mode="service"]{background:#0B6E99}
-.finder-tab[data-mode="phase"]{background:#1B7A4E}
-.finder-tab[data-mode="sector"]{background:#8A3B2A}
-.finder-tab[aria-selected="false"]{opacity:.55}
-.finder-tab[aria-selected="true"]{opacity:1;box-shadow:0 0 0 3px rgba(12,35,64,.12)}
-.finder-panel{display:none}
-.finder-panel.on{display:block}
-.finder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.finder-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:168px}
-.finder-card h3{font-size:17px}
-.finder-card p{font-size:14px;color:var(--slate);flex:1}
-.finder-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.finder-actions a{font-size:13.5px;font-weight:750;text-decoration:none;color:var(--accent)}
-.finder-actions a:hover{text-decoration:underline}
-
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tab{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px;font-weight:700;font-size:14px;color:var(--navy)}
-.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.panel{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow)}
-.panel.on{display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
-.panel p{color:var(--slate);margin:10px 0 16px}
-.svc-list{list-style:none;display:grid;gap:10px}
-.svc-list li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
-.svc-list li:first-child{border-top:0;padding-top:0}
-.svc-side{background:var(--mist);border-radius:12px;padding:18px}
-.svc-side h3{font-size:16px;margin-bottom:8px}
-.svc-side p{margin:0 0 14px;font-size:14px}
-.std{display:flex;flex-wrap:wrap;gap:6px}
-.std i{font-style:normal;font-size:11.5px;font-weight:750;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 8px}
-
-.phases{background:var(--mist)}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
-.step .n{width:36px;height:36px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
-.step h3{font-size:17px;margin-bottom:8px}
-.step p{font-size:14px;color:var(--slate)}
-
-.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.scard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;min-height:200px}
-.scard .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
-.scard h3{margin:10px 0 8px;font-size:16.5px}
-.scard p{font-size:13.5px;color:var(--slate)}
-
-.team{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.person{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start}
-.avatar{width:72px;height:72px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:.04em}
-.person h3{font-size:22px;margin-bottom:6px}
-.role{font-size:14px;color:var(--slate);margin-bottom:10px}
-.license{display:inline-flex;align-items:center;gap:6px;background:var(--green-l);color:var(--green-d);border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:750}
-.cred-note{margin-top:16px;font-size:13.5px;color:var(--mute)}
-
-.trivia-sec{background:linear-gradient(180deg,var(--paper),#fff)}
-.quiz{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.quiz-top{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--mist);flex-wrap:wrap}
-.quiz-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--navy)}
-.progress{height:8px;background:#D9E3EA;border-radius:999px;overflow:hidden;flex:1;min-width:140px;max-width:280px}
-.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--green));transition:width .25s}
-.quiz-body{padding:24px 22px 22px}
-.q-kicker{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-.quiz h3{font-size:clamp(20px,2.4vw,26px);margin-bottom:16px}
-.choices{display:grid;gap:10px}
-.choice-btn{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:13px 14px;font-weight:650;color:var(--navy)}
-.choice-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-l)}
-.choice-btn:disabled{cursor:default}
-.choice-btn.correct{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
-.choice-btn.wrong{border-color:#E3A0B0;background:#FDECEF;color:var(--err)}
-.explain{display:none;margin-top:16px;border-radius:12px;padding:14px 16px;font-size:14.5px}
-.explain.on{display:block}
-.explain.ok{background:var(--green-l);color:var(--green-d)}
-.explain.bad{background:#FDECEF;color:var(--err)}
-.quiz-nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
-.results{display:none}
-.results.on{display:block}
-.score-ring{display:flex;align-items:baseline;gap:10px;margin:8px 0 12px}
-.score-ring b{font-size:48px;letter-spacing:-.04em;color:var(--navy)}
-.rating{font-size:18px;font-weight:750;color:var(--accent);margin-bottom:8px}
-.quiz-start{padding:8px 0}
-
-.form-sec{background:#fff;border-top:1px solid var(--line)}
-.form-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
-.form-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
-fieldset{border:0;margin:0 0 16px}
-legend{font-weight:750;margin-bottom:10px;color:var(--navy)}
-.checks,.radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choice{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:650}
-.choice:has(input:checked){border-color:var(--accent);background:var(--accent-l)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label.f{display:grid;gap:6px;font-size:13px;font-weight:700}
-label.f.full,.full{grid-column:1/-1}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;background:#fff}
-textarea{min-height:110px;resize:vertical}
-.err{color:var(--err);font-size:12.5px;font-weight:650;min-height:1.1em}
-.hint{font-size:13px;color:var(--mute);margin-top:8px}
-.success{display:none;background:var(--green-l);border:1px solid #B7E0C8;border-radius:14px;padding:20px}
-.success.on{display:block}
-.success h3{color:var(--ok);margin-bottom:8px}
-.success .btn{margin-top:14px}
-.form-card.done form{display:none}
-.contact-facts{display:grid;gap:10px;margin-top:18px}
-.contact-facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.contact-facts b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
-.contact-facts a{font-weight:750;text-decoration:none;color:var(--navy)}
-.contact-facts a:hover{color:var(--accent)}
-
-footer.site{background:var(--navy);color:#E8EEF4;padding:48px 0 24px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:24px}
-footer.site a{color:#F4F7FA;text-decoration:none}
-footer.site a:hover{color:#8FD0C0}
-footer.site h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8FD0C0;margin-bottom:12px}
-footer.site ul{list-style:none;display:grid;gap:8px;font-size:14px}
-footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
-.copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#D5DEE8}
-
-.to-top{position:fixed;right:18px;bottom:18px;z-index:55;width:46px;height:46px;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:var(--shadow);display:none;place-items:center;font-size:18px}
-.to-top.show{display:grid}
-.to-top:hover{background:var(--accent)}
-
-@media (max-width:1180px){
-  .menu{display:grid;place-items:center}
-  .nav-end{display:flex;align-items:center;gap:8px}
-  .nav-phone-mobile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:750;text-decoration:none}
-  .nav .wrap{position:relative}
-  .links{display:none;position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 22px 40px -24px rgba(12,35,64,.45);padding:12px;flex-direction:column;align-items:stretch;gap:2px;z-index:70}
-  .links.open{display:flex}
-  .links a{padding:12px 10px;border-bottom:0;border-radius:8px}
-  .links a:hover,.links a.is-active{background:var(--accent-l);border-bottom-color:transparent}
-  .links .nav-phone{justify-content:center;margin-top:6px}
-  .drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(12,35,64,.35);z-index:50}
-  .drawer-backdrop.on{display:block}
-  .sgrid{grid-template-columns:repeat(3,1fr)}
-  .pgrid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:900px){
-  .hero-grid,.panel.on,.form-grid,.team-grid,.finder-grid{grid-template-columns:1fr}
-  .hero-meta,.stats-row{grid-template-columns:1fr 1fr}
-  .sgrid{grid-template-columns:1fr 1fr}
-  h1{max-width:none}
-}
-@media (max-width:640px){
-  .wrap{width:min(var(--max),calc(100% - 28px))}
-  .hero{padding-top:28px}
-  .hero-meta,.stats-row,.sgrid,.pgrid,.checks,.radios,.fields,.callouts{grid-template-columns:1fr}
-  .stats-row div{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
-  .stats-row div:first-child{border-top:0;padding-top:6px}
-  section{padding:58px 0}
-  .person{grid-template-columns:1fr}
-  .help-banner{padding:22px 18px}
-  .quiz-body,.quiz-top{padding-left:16px;padding-right:16px}
-  .trivia-tease{flex-direction:column;align-items:flex-start}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn:hover{transform:none}
-  .progress>span{transition:none}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body id="top">
+<body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="ribbon" id="ribbon" role="region" aria-label="Design preview notice">
@@ -299,8 +28,8 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
 <header class="site-header">
   <div class="nav">
     <div class="wrap">
-      <a class="brand" href="#top">
-        <img src="assets/logo.svg" width="38" height="38" alt="">
+      <a class="brand" href="index.html" aria-current="page">
+        <img src="assets/logo.svg" width="44" height="44" alt="">
         <span><b>PASS Associates, Inc.</b><small>Environmental &amp; Technical Consulting</small></span>
       </a>
       <div class="nav-end">
@@ -308,12 +37,12 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
         <button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span></button>
       </div>
       <nav class="links" id="navLinks" aria-label="Primary">
-        <a href="#services" data-nav="services">Services</a>
-        <a href="#help" data-nav="help">How We Help</a>
-        <a href="#industries" data-nav="industries">Industries</a>
-        <a href="#team" data-nav="team">Team &amp; Credentials</a>
-        <a href="#trivia" data-nav="trivia">Trivia Quiz</a>
-        <a href="#contact" data-nav="contact">Contact</a>
+        <a href="services.html">Services</a>
+        <a href="how-we-help.html">How We Help</a>
+        <a href="industries.html">Industries</a>
+        <a href="team.html">Team &amp; Credentials</a>
+        <a href="trivia.html">Trivia Quiz</a>
+        <a href="contact.html">Contact</a>
         <a class="nav-phone" href="tel:2144618743">(214) 461-8743</a>
       </nav>
     </div>
@@ -322,56 +51,24 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
 <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="kicker">PASS Associates, Inc. · Headquarters in Flower Mound, TX</p>
-        <h1 id="hero-title">Clear environmental answers for buildings nationwide.</h1>
-        <p class="lead">PASS Associates helps owners, contractors, and property managers across the United States with asbestos testing and surveys, indoor air quality and mold inspections, lead-based paint consulting, and radon gas testing.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="tel:2144618743">Call (214) 461-8743</a>
-          <a class="btn btn-ghost" href="#help">How can we help?</a>
-          <a class="btn btn-ghost" href="#trivia">Take the trivia quiz</a>
-        </div>
-        <div class="hero-meta">
-          <div><b>30+ Years of Experience</b><span>Serving commercial, public, and residential clients across the United States</span></div>
-          <div><b>Texas DSHS Licensed Consultants</b><span>Darryl R. Carter and Louis C. Jensen</span></div>
-          <div><b>Headquarters / Office</b><span>2221 Justin Road, #119-431, Flower Mound, TX 75028</span></div>
-        </div>
+  <section class="hero hero-photo" aria-labelledby="hero-title">
+    <div class="hero-media">
+      <img src="assets/photos/hero-towers.jpg" width="2000" height="1250" alt="Glass office towers photographed from street level against a bright sky." fetchpriority="high" decoding="async">
+    </div>
+    <div class="wrap hero-copy">
+      <p class="kicker">PASS Associates, Inc. · Headquarters in Flower Mound, TX</p>
+      <h1 id="hero-title">Clear environmental answers for buildings nationwide.</h1>
+      <p class="lead">PASS Associates helps owners, contractors, and property managers across the United States with asbestos testing and surveys, indoor air quality and mold inspections, lead-based paint consulting, and radon gas testing.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="tel:2144618743">Call (214) 461-8743</a>
+        <a class="btn btn-ghost" href="how-we-help.html">How can we help?</a>
+        <a class="btn btn-ghost" href="contact.html">Request a consultation</a>
       </div>
-      <aside class="hero-card" aria-label="Building assessment overview">
-        <header>
-          <span>Site intelligence</span>
-          <span class="badge">Nationwide Coverage</span>
-        </header>
-        <svg viewBox="0 0 520 250" role="img" aria-labelledby="heroVisTitle heroVisDesc">
-          <title id="heroVisTitle">Building cross-section used for environmental assessment</title>
-          <desc id="heroVisDesc">A simplified building diagram marking asbestos, mold, lead, and radon investigation zones.</desc>
-          <rect x="12" y="18" width="496" height="214" rx="14" fill="#EEF2F5"/>
-          <path d="M70 196V86l90-40 90 40v110" fill="none" stroke="#0C2340" stroke-width="3"/>
-          <path d="M250 196V102l78-32 78 32v94" fill="none" stroke="#0B6E99" stroke-width="3"/>
-          <path d="M70 196h336" stroke="#1B7A4E" stroke-width="4" stroke-linecap="round"/>
-          <rect x="118" y="122" width="28" height="34" fill="#fff" stroke="#0C2340"/>
-          <rect x="168" y="122" width="28" height="34" fill="#fff" stroke="#0C2340"/>
-          <rect x="292" y="130" width="24" height="28" fill="#fff" stroke="#0B6E99"/>
-          <rect x="338" y="130" width="24" height="28" fill="#fff" stroke="#0B6E99"/>
-          <circle cx="160" cy="72" r="7" fill="#0B6E99"/>
-          <circle cx="328" cy="86" r="7" fill="#0B6E99"/>
-          <circle cx="118" cy="176" r="7" fill="#1B7A4E"/>
-          <circle cx="372" cy="176" r="7" fill="#1B7A4E"/>
-        </svg>
-        <div class="callouts">
-          <div><b>Asbestos &amp; lead</b><span>Surveys before renovation, demolition, or disturbance</span></div>
-          <div><b>Mold &amp; radon</b><span>Moisture, indoor air, and clearance or verification checks</span></div>
-        </div>
-        <a class="trivia-tease" href="#trivia">
-          <div>
-            <b>Test Your Environmental &amp; Asbestos IQ</b>
-            <span>Eight practical questions for U.S. owners, contractors, and property managers.</span>
-          </div>
-          <i>Start quiz →</i>
-        </a>
-      </aside>
+      <ul class="hero-facts">
+        <li>30+ years of experience</li>
+        <li>Darryl R. Carter and Louis C. Jensen, Texas DSHS licensed consultants</li>
+        <li>2221 Justin Road, #119-431, Flower Mound, TX 75028</li>
+      </ul>
     </div>
   </section>
 
@@ -384,380 +81,78 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
     </div>
   </div>
 
-  <section class="help" id="help" aria-labelledby="help-title">
-    <div class="wrap">
-      <div class="help-banner">
-        <p class="kicker" style="color:#D7F3E4">Capability finder</p>
-        <h2 id="help-title">How can we help?</h2>
-        <p>Explore PASS Associates by service line, project phase, or building sector, then jump to the matching details or request a consultation.</p>
-      </div>
-      <div class="finder-tabs" role="tablist" aria-label="How can we help">
-        <button class="finder-tab" type="button" role="tab" id="mode-service" data-mode="service" aria-controls="finder-service" aria-selected="true">By Service Line</button>
-        <button class="finder-tab" type="button" role="tab" id="mode-phase" data-mode="phase" aria-controls="finder-phase" aria-selected="false">By Project Phase</button>
-        <button class="finder-tab" type="button" role="tab" id="mode-sector" data-mode="sector" aria-controls="finder-sector" aria-selected="false">By Building Sector</button>
-      </div>
-
-      <div class="finder-panel on" role="tabpanel" id="finder-service" aria-labelledby="mode-service">
-        <div class="finder-grid">
-          <article class="finder-card">
-            <h3>Asbestos Testing &amp; Surveys</h3>
-            <p>Identify suspect materials before renovation, demolition, or operations work, then document findings for owners and contractors.</p>
-            <div class="finder-actions"><a href="#services" data-service="asbestos">View service details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>IAQ &amp; Mold Inspections</h3>
-            <p>Trace moisture pathways, sample where needed, and define a remediation or clearance path occupants can trust.</p>
-            <div class="finder-actions"><a href="#services" data-service="mold">View service details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Lead-Based Paint Consulting</h3>
-            <p>Inspection, risk assessment, and project support for housing, child-occupied facilities, and renovation work.</p>
-            <div class="finder-actions"><a href="#services" data-service="lead">View service details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Radon Gas Testing</h3>
-            <p>Measurement and follow-up consultation for commercial, multifamily, school, and residential buildings.</p>
-            <div class="finder-actions"><a href="#services" data-service="radon">View service details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="finder-panel" role="tabpanel" id="finder-phase" aria-labelledby="mode-phase" hidden>
-        <div class="finder-grid">
-          <article class="finder-card">
-            <h3>Pre-Purchase / Due Diligence</h3>
-            <p>Close gaps in asbestos, lead, radon, or indoor-air records before acquisition, refinance, or capital planning.</p>
-            <div class="finder-actions"><a href="#phase-diligence">View phase details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Pre-Renovation &amp; Demolition</h3>
-            <p>Survey the work area and nearby materials that could be disturbed, then plan notifications and abatement if required.</p>
-            <div class="finder-actions"><a href="#phase-prerenovation">View phase details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Active Abatement Monitoring</h3>
-            <p>Independent oversight and air monitoring while abatement or remediation is underway.</p>
-            <div class="finder-actions"><a href="#phase-monitoring">View phase details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Post-Abatement Clearance</h3>
-            <p>Visual inspection and clearance sampling so the work area can be released with a documented record.</p>
-            <div class="finder-actions"><a href="#phase-clearance">View phase details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-        </div>
-      </div>
-
-      <div class="finder-panel" role="tabpanel" id="finder-sector" aria-labelledby="mode-sector" hidden>
-        <div class="finder-grid">
-          <article class="finder-card">
-            <h3>Commercial</h3>
-            <p>Transaction surveys, tenant-improvement support, and lender-ready documentation for offices, retail, and mixed-use assets.</p>
-            <div class="finder-actions"><a href="#industries">View sector details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Municipal &amp; Schools</h3>
-            <p>Public-building surveys, AHERA-informed school work, and documentation suitable for agency or district review.</p>
-            <div class="finder-actions"><a href="#industries">View sector details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Healthcare</h3>
-            <p>Occupied-building investigations and clearance strategies that respect operations and occupant protection.</p>
-            <div class="finder-actions"><a href="#industries">View sector details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Industrial</h3>
-            <p>Facility surveys and consulting support where process areas, older insulation, and demolition sequencing matter.</p>
-            <div class="finder-actions"><a href="#industries">View sector details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-          <article class="finder-card">
-            <h3>Multi-Family</h3>
-            <p>Asbestos, lead, radon, mold, and indoor-air consulting for portfolios, unit turns, and renovation programs.</p>
-            <div class="finder-actions"><a href="#industries">View sector details</a><a href="#contact">Request a consultation</a></div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="services" aria-labelledby="services-title">
+  <section class="explore" aria-labelledby="explore-title">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker">Services</p>
-          <h2 id="services-title">Four disciplines. One documented standard of care.</h2>
+          <p class="kicker">Explore</p>
+          <h2 id="explore-title">Explore PASS Associates</h2>
         </div>
-        <p>Select a practice area to review typical scope for asbestos, indoor air quality and mold, lead-based paint, and radon.</p>
+        <p>Each topic has its own page. Open the one you need instead of scrolling a single long preview.</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Core services">
-        <button class="tab" role="tab" id="tab-asbestos" aria-controls="panel-asbestos" aria-selected="true">Asbestos Testing &amp; Surveys</button>
-        <button class="tab" role="tab" id="tab-mold" aria-controls="panel-mold" aria-selected="false">IAQ &amp; Mold Inspections</button>
-        <button class="tab" role="tab" id="tab-lead" aria-controls="panel-lead" aria-selected="false">Lead-Based Paint</button>
-        <button class="tab" role="tab" id="tab-radon" aria-controls="panel-radon" aria-selected="false">Radon Gas Testing</button>
+      <div class="explore-grid">
+        <a class="explore-card" href="services.html">
+          <span class="media media-16x10"><img src="assets/photos/service-asbestos.jpg" width="1100" height="1400" alt="" loading="lazy" decoding="async"></span>
+          <span class="explore-copy">
+            <p class="kicker">Services</p>
+            <h3>Four consulting disciplines</h3>
+            <p>Asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing.</p>
+            <span>View services</span>
+          </span>
+        </a>
+        <a class="explore-card" href="how-we-help.html">
+          <span class="media media-16x10"><img src="assets/photos/card-drawings.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></span>
+          <span class="explore-copy">
+            <p class="kicker">How We Help</p>
+            <h3>Capability finder</h3>
+            <p>Start by service line, project phase, or building sector, then open the matching page.</p>
+            <span>Find a starting point</span>
+          </span>
+        </a>
+        <a class="explore-card" href="industries.html">
+          <span class="media media-16x10"><img src="assets/photos/sector-commercial.jpg" width="1400" height="1000" alt="" loading="lazy" decoding="async"></span>
+          <span class="explore-copy">
+            <p class="kicker">Industries</p>
+            <h3>Sectors served nationwide</h3>
+            <p>Commercial, municipal and school, healthcare, industrial, multi-family, and residential buildings.</p>
+            <span>View industries</span>
+          </span>
+        </a>
+        <a class="explore-card" href="team.html">
+          <span class="media media-16x10"><img src="assets/photos/banner-team.jpg" width="1800" height="1000" alt="" loading="lazy" decoding="async"></span>
+          <span class="explore-copy">
+            <p class="kicker">Team &amp; Credentials</p>
+            <h3>Licensed consultants</h3>
+            <p>Darryl R. Carter, License #105924, and Louis C. Jensen, License #105041.</p>
+            <span>View credentials</span>
+          </span>
+        </a>
+        <a class="explore-card" href="trivia.html">
+          <span class="media media-16x10"><img src="assets/photos/card-library.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></span>
+          <span class="explore-copy">
+            <p class="kicker">Trivia Quiz</p>
+            <h3>Environmental &amp; asbestos IQ</h3>
+            <p>Eight questions on EPA, OSHA, HUD, and NESHAP basics for owners, contractors, and property managers.</p>
+            <span>Take the quiz</span>
+          </span>
+        </a>
+        <a class="explore-card" href="contact.html">
+          <span class="media media-16x10"><img class="focus-upper" src="assets/photos/card-office.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></span>
+          <span class="explore-copy">
+            <p class="kicker">Contact</p>
+            <h3>Call or request a consult</h3>
+            <p>Phone (214) 461-8743. Headquarters at 2221 Justin Road, #119-431, Flower Mound, TX 75028.</p>
+            <span>Contact headquarters</span>
+          </span>
+        </a>
       </div>
-
-      <article class="panel on" role="tabpanel" id="panel-asbestos" aria-labelledby="tab-asbestos">
+      <a class="trivia-banner" href="trivia.html">
         <div>
-          <h3>Asbestos Testing &amp; Surveys</h3>
-          <p>Survey, sampling, design support, and oversight for renovation, demolition, and operations programs where asbestos-containing materials must be identified before work begins.</p>
-          <ul class="svc-list">
-            <li>Pre-renovation and pre-demolition surveys for public buildings, commercial buildings, and facilities</li>
-            <li>Bulk sampling and air sampling with chain-of-custody documentation</li>
-            <li>Abatement project design support and independent oversight</li>
-            <li>Air monitoring during abatement and clearance sampling afterward</li>
-            <li>Operations and maintenance planning for materials that remain in place</li>
-          </ul>
+          <b>Test Your Environmental &amp; Asbestos IQ</b>
+          <span>A compact eight-question quiz on federal EPA, OSHA, HUD, and NESHAP basics. Educational only — a quiz is not a site survey.</span>
         </div>
-        <aside class="svc-side">
-          <h3>Typical deliverable</h3>
-          <p>A survey report that maps homogeneous areas, laboratory results, quantities, and recommended controls for owners, designers, and contractors.</p>
-          <div class="std"><i>EPA</i><i>AHERA</i><i>NESHAP</i><i>OSHA</i></div>
-          <p style="margin-top:16px"><a class="btn btn-primary btn-sm" href="#contact">Request a consultation</a></p>
-        </aside>
-      </article>
-
-      <article class="panel" role="tabpanel" id="panel-mold" aria-labelledby="tab-mold" hidden>
-        <div>
-          <h3>Indoor Air Quality (IAQ) &amp; Mold Inspections</h3>
-          <p>Investigations that connect moisture pathways, building conditions, and laboratory findings so remediation scopes stay specific and clearance is defensible.</p>
-          <ul class="svc-list">
-            <li>Microbial and moisture-intrusion investigations</li>
-            <li>Thermal and moisture mapping</li>
-            <li>Air and surface sampling</li>
-            <li>Remediation protocol development</li>
-            <li>Post-remediation clearance</li>
-          </ul>
-        </div>
-        <aside class="svc-side">
-          <h3>Typical deliverable</h3>
-          <p>An indoor-environment findings package with moisture maps, sample interpretation, a written protocol, and clearance criteria.</p>
-          <div class="std"><i>IEQ</i><i>Moisture</i><i>Clearance</i></div>
-          <p style="margin-top:16px"><a class="btn btn-primary btn-sm" href="#contact">Request a consultation</a></p>
-        </aside>
-      </article>
-
-      <article class="panel" role="tabpanel" id="panel-lead" aria-labelledby="tab-lead" hidden>
-        <div>
-          <h3>Lead-Based Paint Consulting &amp; Testing</h3>
-          <p>Inspection, risk assessment, and project support for housing, child-occupied facilities, and renovation work subject to EPA and HUD lead rules.</p>
-          <ul class="svc-list">
-            <li>EPA/HUD inspections and risk assessments</li>
-            <li>XRF and paint-chip sampling</li>
-            <li>RRP compliance support</li>
-            <li>Abatement oversight and clearance testing</li>
-          </ul>
-        </div>
-        <aside class="svc-side">
-          <h3>Typical deliverable</h3>
-          <p>Inspection or risk-assessment reporting with component inventories, laboratory or XRF results, and recommended controls.</p>
-          <div class="std"><i>EPA</i><i>HUD</i><i>RRP</i><i>OSHA</i></div>
-          <p style="margin-top:16px"><a class="btn btn-primary btn-sm" href="#contact">Request a consultation</a></p>
-        </aside>
-      </article>
-
-      <article class="panel" role="tabpanel" id="panel-radon" aria-labelledby="tab-radon" hidden>
-        <div>
-          <h3>Radon Gas Testing</h3>
-          <p>Measurement and mitigation consultation for commercial, multifamily, school, and residential buildings, including follow-up verification after system work.</p>
-          <ul class="svc-list">
-            <li>Commercial, multifamily, school, and residential radon testing</li>
-            <li>Short-term and continuous measurement support</li>
-            <li>Mitigation system design consultation</li>
-            <li>Post-mitigation verification</li>
-          </ul>
-        </div>
-        <aside class="svc-side">
-          <h3>Typical deliverable</h3>
-          <p>A measurement report with device placement, conditions, results, and recommended next steps for owners and facility teams.</p>
-          <div class="std"><i>EPA</i><i>Schools</i><i>Multifamily</i></div>
-          <p style="margin-top:16px"><a class="btn btn-primary btn-sm" href="#contact">Request a consultation</a></p>
-        </aside>
-      </article>
-    </div>
-  </section>
-
-  <section class="phases" id="phases" aria-labelledby="phases-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">How we help</p>
-          <h2 id="phases-title">Support across the project lifecycle.</h2>
-        </div>
-        <p>Each engagement is sequenced so field findings, laboratory results, and regulatory documentation stay aligned from first visit through clearance.</p>
-      </div>
-      <div class="pgrid">
-        <article class="step" id="phase-diligence"><div class="n">1</div><h3>Pre-Purchase / Due Diligence</h3><p>Confirm building history, missing records, and the sampling needed before a transaction or capital decision hardens.</p></article>
-        <article class="step" id="phase-prerenovation"><div class="n">2</div><h3>Pre-Renovation &amp; Demolition</h3><p>Survey materials that will be disturbed, identify asbestos where present, and help owners plan required notifications.</p></article>
-        <article class="step" id="phase-monitoring"><div class="n">3</div><h3>Active Abatement Monitoring</h3><p>Provide independent oversight and air monitoring while abatement or remediation crews are on site.</p></article>
-        <article class="step" id="phase-clearance"><div class="n">4</div><h3>Post-Abatement Clearance</h3><p>Complete visual inspection and clearance sampling, then issue documentation owners and contractors can use.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="industries" aria-labelledby="industries-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Industries</p>
-          <h2 id="industries-title">Built for owners, lenders, and project teams.</h2>
-        </div>
-        <p>Scope and reporting are framed for the decisions each sector has to make before capital work, occupancy, or transaction close.</p>
-      </div>
-      <div class="sgrid">
-        <article class="scard"><div class="n">01</div><h3>Commercial</h3><p>Transaction surveys, indoor environmental screening, and documentation for acquisition, refinance, and tenant improvements.</p></article>
-        <article class="scard"><div class="n">02</div><h3>Municipal &amp; Schools</h3><p>Public-facility assessments, AHERA-informed school support, and procurement-ready scopes for agency review.</p></article>
-        <article class="scard"><div class="n">03</div><h3>Healthcare</h3><p>Occupied-building investigations and clearance strategies that respect clinical operations and occupant protection.</p></article>
-        <article class="scard"><div class="n">04</div><h3>Industrial</h3><p>Facility surveys and consulting support for older insulation, process areas, and demolition sequencing.</p></article>
-        <article class="scard"><div class="n">05</div><h3>Multi-Family</h3><p>Lead, radon, mold, and asbestos consulting for portfolios, unit turns, and owner-occupied properties.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="team" id="team" aria-labelledby="team-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Team &amp; Credentials</p>
-          <h2 id="team-title">Texas DSHS licensed asbestos consultants.</h2>
-        </div>
-        <p>PASS Associates is supported by licensed individual consultants serving clients across the United States from the Flower Mound, TX headquarters.</p>
-      </div>
-      <div class="team-grid">
-        <article class="person">
-          <div class="avatar" aria-hidden="true">DC</div>
-          <div>
-            <h3>Darryl R. Carter</h3>
-            <p class="role">Texas DSHS Licensed Asbestos Individual Consultant</p>
-            <span class="license">License #105924</span>
-          </div>
-        </article>
-        <article class="person">
-          <div class="avatar" aria-hidden="true">LJ</div>
-          <div>
-            <h3>Louis C. Jensen</h3>
-            <p class="role">Texas DSHS Licensed Asbestos Individual Consultant</p>
-            <span class="license">License #105041</span>
-          </div>
-        </article>
-      </div>
-      <p class="cred-note">Credentials shown here are limited to consultant name, license type, and license number. Call <a class="tel" href="tel:2144618743">(214) 461-8743</a> to discuss a project with headquarters.</p>
-    </div>
-  </section>
-
-  <section class="trivia-sec" id="trivia" aria-labelledby="trivia-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Trivia Quiz</p>
-          <h2 id="trivia-title">Test Your Environmental &amp; Asbestos IQ</h2>
-        </div>
-        <p>Eight practical questions for U.S. building owners, contractors, and property managers. Educational only — a quiz is not a substitute for a site survey.</p>
-      </div>
-      <div class="quiz" id="quiz">
-        <div class="quiz-top">
-          <div class="quiz-meta">
-            <span id="quizProgressLabel">Question 1 of 8</span>
-            <span id="quizScoreLabel">Score: 0</span>
-          </div>
-          <div class="progress" aria-hidden="true"><span id="quizBar"></span></div>
-        </div>
-        <div class="quiz-body">
-          <div id="quizPlay">
-            <p class="q-kicker" id="quizKicker">U.S. compliance</p>
-            <h3 id="quizQuestion">Loading question…</h3>
-            <div class="choices" id="quizChoices" role="group" aria-labelledby="quizQuestion"></div>
-            <div class="explain" id="quizExplain" role="status" aria-live="polite"></div>
-            <div class="quiz-nav">
-              <a class="btn btn-ghost btn-sm" href="tel:2144618743">Call (214) 461-8743</a>
-              <button class="btn btn-primary" type="button" id="quizNext" hidden>Next question</button>
-            </div>
-          </div>
-          <div class="results" id="quizResults">
-            <p class="q-kicker">Quiz complete</p>
-            <div class="score-ring"><b id="finalScore">0/8</b><span>correct</span></div>
-            <p class="rating" id="finalRating">Compliance rating</p>
-            <p class="lead" id="finalCopy"></p>
-            <div class="ctas" style="margin-top:18px">
-              <button class="btn btn-navy" type="button" id="quizAgain">Play Again</button>
-              <a class="btn btn-primary" href="tel:2144618743">Call (214) 461-8743</a>
-              <a class="btn btn-ghost" href="#contact">Request an inspection</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="form-sec" id="contact" aria-labelledby="contact-title">
-    <div class="wrap form-grid">
-      <div>
-        <p class="kicker">Contact</p>
-        <h2 id="contact-title">Request a consultation or inspection.</h2>
-        <p class="lead" style="margin-top:14px">Call headquarters or send a consultation request. This preview stores nothing on a server; submission shows a confirmation state only. No public email address is published.</p>
-        <div class="contact-facts">
-          <div><b>Phone</b><a href="tel:2144618743">(214) 461-8743</a></div>
-          <div><b>Headquarters / Office</b>2221 Justin Road, #119-431, Flower Mound, TX 75028</div>
-          <div><b>Service area</b>Nationwide · across the United States</div>
-          <div><b>Experience</b>30+ Years</div>
-        </div>
-        <div class="ctas" style="margin-top:18px">
-          <a class="btn btn-primary" href="tel:2144618743">Call (214) 461-8743</a>
-          <a class="btn btn-ghost" href="#assessForm">Submit an inquiry</a>
-        </div>
-      </div>
-      <div class="form-card" id="formCard">
-        <form id="assessForm" novalidate>
-          <fieldset>
-            <legend>Services needed</legend>
-            <div class="checks">
-              <label class="choice"><input type="checkbox" name="service" value="Asbestos Testing &amp; Surveys"> Asbestos Testing &amp; Surveys</label>
-              <label class="choice"><input type="checkbox" name="service" value="IAQ &amp; Mold Inspections"> IAQ &amp; Mold Inspections</label>
-              <label class="choice"><input type="checkbox" name="service" value="Lead-Based Paint Consulting &amp; Testing"> Lead-Based Paint Consulting &amp; Testing</label>
-              <label class="choice"><input type="checkbox" name="service" value="Radon Gas Testing"> Radon Gas Testing</label>
-            </div>
-            <div class="err" id="err-service"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Property type</legend>
-            <label class="f">Building or portfolio type
-              <select name="property" id="property" required>
-                <option value="">Select property type</option>
-                <option>Commercial</option>
-                <option>Municipal &amp; Schools</option>
-                <option>Healthcare</option>
-                <option>Industrial</option>
-                <option>Multi-Family</option>
-                <option>Residential</option>
-              </select>
-            </label>
-            <div class="err" id="err-property"></div>
-          </fieldset>
-          <fieldset>
-            <legend>Project timeline</legend>
-            <div class="radios">
-              <label class="choice"><input type="radio" name="timeline" value="Urgent"> Urgent</label>
-              <label class="choice"><input type="radio" name="timeline" value="Standard"> Standard</label>
-              <label class="choice"><input type="radio" name="timeline" value="Planning"> Planning</label>
-            </div>
-            <div class="err" id="err-timeline"></div>
-          </fieldset>
-          <div class="fields">
-            <label class="f">Full name<input type="text" name="name" id="name" autocomplete="name" required></label>
-            <label class="f">Organization<input type="text" name="org" id="org" autocomplete="organization"></label>
-            <label class="f">Phone<input type="tel" name="phone" id="phone" autocomplete="tel" required></label>
-            <label class="f">Email (optional)<input type="email" name="email" id="email" autocomplete="email"></label>
-            <label class="f full">Project location<input type="text" name="location" id="location" required></label>
-            <label class="f full">Project notes<textarea name="notes" id="notes" placeholder="Renovation dates, occupant constraints, known hazards, or lender requirements"></textarea></label>
-          </div>
-          <div class="err" id="err-contact"></div>
-          <button class="btn btn-primary" type="submit">Submit Consultation Request</button>
-          <p class="hint">Client-side preview only. No backend is connected. Prefer to talk now? Call (214) 461-8743.</p>
-        </form>
-        <div class="success" id="formSuccess" role="status" aria-live="polite" tabindex="-1">
-          <h3>Request recorded for this preview.</h3>
-          <p id="successCopy">Thank you. In a live site, this submission would route to PASS Associates for scheduling. You can also call (214) 461-8743.</p>
-          <button class="btn btn-ghost" type="button" id="resetForm">Submit another request</button>
-        </div>
-      </div>
+        <i>Start quiz →</i>
+      </a>
     </div>
   </section>
 </main>
@@ -766,28 +161,31 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <p class="kicker" style="color:#8FD0C0">PASS Associates, Inc.</p>
-        <p style="margin-top:10px">Environmental and technical consulting for asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing. Serving clients across the United States. Unlisted design preview.</p>
+        <a class="footer-brand" href="index.html">
+          <img src="assets/logo.svg" width="48" height="48" alt="">
+          <span><b>PASS Associates, Inc.</b><small>Environmental &amp; Technical Consulting</small></span>
+        </a>
+        <p>Environmental and technical consulting for asbestos testing and surveys, IAQ and mold inspections, lead-based paint consulting, and radon gas testing. Serving clients across the United States. Unlisted design preview.</p>
       </div>
       <div>
         <h2>Explore</h2>
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#help">How We Help</a></li>
-          <li><a href="#phases">Project phases</a></li>
-          <li><a href="#industries">Industries</a></li>
-          <li><a href="#team">Team &amp; Credentials</a></li>
-          <li><a href="#trivia">Trivia Quiz</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="how-we-help.html">How We Help</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="team.html">Team &amp; Credentials</a></li>
+          <li><a href="trivia.html">Trivia Quiz</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
         <h2>Services</h2>
         <ul>
-          <li><a href="#services" data-service="asbestos">Asbestos Testing &amp; Surveys</a></li>
-          <li><a href="#services" data-service="mold">IAQ &amp; Mold Inspections</a></li>
-          <li><a href="#services" data-service="lead">Lead-Based Paint Consulting</a></li>
-          <li><a href="#services" data-service="radon">Radon Gas Testing</a></li>
+          <li><a href="services.html#asbestos">Asbestos Testing &amp; Surveys</a></li>
+          <li><a href="services.html#iaq-mold">IAQ &amp; Mold Inspections</a></li>
+          <li><a href="services.html#lead">Lead-Based Paint Consulting</a></li>
+          <li><a href="services.html#radon">Radon Gas Testing</a></li>
         </ul>
       </div>
       <div>
@@ -802,340 +200,13 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
       </div>
     </div>
     <div class="copy">
-      <span>© 2026 PASS Associates, Inc. Unlisted design preview.</span>
+      <span>© 2026 PASS Associates, Inc. Unlisted design preview. Editorial photography from <a href="https://unsplash.com/license">Unsplash</a>.</span>
       <span>Texas DSHS Licensed Asbestos Individual Consultants</span>
     </div>
   </div>
 </footer>
 
 <button class="to-top" type="button" id="toTop" aria-label="Back to top">↑</button>
-
-<script>
-(function(){
-  var ribbon=document.getElementById("ribbon");
-  var ribbonClose=document.getElementById("ribbonClose");
-  try{if(sessionStorage.getItem("pa-preview-ribbon")==="off") ribbon.hidden=true;}catch(e){}
-  ribbonClose.addEventListener("click",function(){
-    ribbon.hidden=true;
-    try{sessionStorage.setItem("pa-preview-ribbon","off");}catch(e){}
-  });
-
-  var menuBtn=document.getElementById("menuBtn");
-  var navLinks=document.getElementById("navLinks");
-  var backdrop=document.getElementById("drawerBackdrop");
-  function setMenu(open){
-    navLinks.classList.toggle("open",open);
-    menuBtn.setAttribute("aria-expanded",open?"true":"false");
-    menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
-    backdrop.classList.toggle("on",open);
-    backdrop.hidden=!open;
-    document.body.style.overflow=open?"hidden":"";
-  }
-  menuBtn.addEventListener("click",function(){
-    setMenu(!navLinks.classList.contains("open"));
-  });
-  backdrop.addEventListener("click",function(){setMenu(false);});
-  navLinks.querySelectorAll("a").forEach(function(a){
-    a.addEventListener("click",function(){setMenu(false);});
-  });
-  document.addEventListener("keydown",function(e){
-    if(e.key==="Escape" && navLinks.classList.contains("open")) setMenu(false);
-  });
-
-  var navItems=[].slice.call(document.querySelectorAll("[data-nav]"));
-  var sections=navItems.map(function(a){return document.getElementById(a.getAttribute("data-nav"));}).filter(Boolean);
-  function setActive(id){
-    navItems.forEach(function(a){
-      a.classList.toggle("is-active",a.getAttribute("data-nav")===id);
-    });
-  }
-  function syncActiveFromScroll(){
-    if(window.scrollY < 160){setActive("");return;}
-    var current="";
-    sections.forEach(function(sec){
-      var top=sec.getBoundingClientRect().top;
-      if(top <= 140) current=sec.id;
-    });
-    if(current) setActive(current);
-  }
-  window.addEventListener("scroll",syncActiveFromScroll,{passive:true});
-  syncActiveFromScroll();
-
-  var finderTabs=[].slice.call(document.querySelectorAll(".finder-tab"));
-  var finderPanels=[].slice.call(document.querySelectorAll(".finder-panel"));
-  function activateFinder(id){
-    finderTabs.forEach(function(tab){
-      tab.setAttribute("aria-selected",tab.id===id?"true":"false");
-    });
-    finderPanels.forEach(function(panel){
-      var on=panel.getAttribute("aria-labelledby")===id;
-      panel.classList.toggle("on",on);
-      panel.hidden=!on;
-    });
-  }
-  finderTabs.forEach(function(tab){
-    tab.addEventListener("click",function(){activateFinder(tab.id);});
-    tab.addEventListener("keydown",function(e){
-      var i=finderTabs.indexOf(tab);
-      if(e.key==="ArrowRight"){e.preventDefault();finderTabs[(i+1)%finderTabs.length].focus();activateFinder(finderTabs[(i+1)%finderTabs.length].id);}
-      if(e.key==="ArrowLeft"){e.preventDefault();finderTabs[(i-1+finderTabs.length)%finderTabs.length].focus();activateFinder(finderTabs[(i-1+finderTabs.length)%finderTabs.length].id);}
-    });
-  });
-
-  var tabs=[].slice.call(document.querySelectorAll(".tab"));
-  var panels=[].slice.call(document.querySelectorAll(".panel"));
-  function activateService(id){
-    tabs.forEach(function(tab){
-      tab.setAttribute("aria-selected",tab.id===id?"true":"false");
-    });
-    panels.forEach(function(panel){
-      var on=panel.getAttribute("aria-labelledby")===id;
-      panel.classList.toggle("on",on);
-      panel.hidden=!on;
-    });
-  }
-  tabs.forEach(function(tab){
-    tab.addEventListener("click",function(){activateService(tab.id);});
-    tab.addEventListener("keydown",function(e){
-      var i=tabs.indexOf(tab);
-      if(e.key==="ArrowRight"){e.preventDefault();tabs[(i+1)%tabs.length].focus();activateService(tabs[(i+1)%tabs.length].id);}
-      if(e.key==="ArrowLeft"){e.preventDefault();tabs[(i-1+tabs.length)%tabs.length].focus();activateService(tabs[(i-1+tabs.length)%tabs.length].id);}
-    });
-  });
-  document.querySelectorAll("[data-service]").forEach(function(link){
-    link.addEventListener("click",function(){
-      activateService("tab-"+link.getAttribute("data-service"));
-    });
-  });
-
-  var questions=[
-    {
-      kicker:"NESHAP inspections",
-      q:"Before renovation or demolition of a facility, what does EPA’s asbestos NESHAP generally require?",
-      choices:[
-        "A visual walkthrough by the general contractor only",
-        "A thorough inspection of the affected area for asbestos-containing materials",
-        "A radon test in the lowest occupied level",
-        "A lead-based paint inspection of every painted surface in the state"
-      ],
-      answer:1,
-      explain:"EPA’s asbestos NESHAP requires the owner or operator to thoroughly inspect the affected facility, or part of the facility, where demolition or renovation will occur. The inspection should identify asbestos-containing materials before they are disturbed."
-    },
-    {
-      kicker:"NESHAP notification",
-      q:"Under EPA NESHAP, how far in advance must written notice generally be submitted before demolition or a covered renovation begins?",
-      choices:[
-        "24 hours, if the laboratory results are already in hand",
-        "10 calendar days, including weekends and holidays",
-        "At least 10 working days, not calendar days",
-        "Only after the work is complete, with the waste manifests"
-      ],
-      answer:2,
-      explain:"NESHAP generally requires written notice at least 10 working days before demolition, and before renovation when the amount of regulated asbestos-containing material meets the rule’s threshold. Some states add their own notice rules on top of the federal requirement."
-    },
-    {
-      kicker:"Hidden materials",
-      q:"Which group is most often overlooked because the asbestos is not obvious on the surface?",
-      choices:[
-        "New copper water lines and untreated glass",
-        "Floor tile mastic, joint compound, and pipe insulation",
-        "Modern PVC drain piping installed after 2010",
-        "Stainless steel handrails and aluminum window frames"
-      ],
-      answer:1,
-      explain:"Asbestos was widely used in less obvious building materials. Floor tile mastic, drywall joint compound, and thermal pipe insulation are common examples that can be disturbed during renovation even when the room looks updated."
-    },
-    {
-      kicker:"Friable vs. non-friable",
-      q:"What does “friable” asbestos-containing material mean?",
-      choices:[
-        "Any material that contains even a trace of asbestos, regardless of condition",
-        "Material that can be crumbled, pulverized, or reduced to powder by hand pressure when dry",
-        "Only roofing felt that has been painted",
-        "A laboratory method used to count airborne fibers"
-      ],
-      answer:1,
-      explain:"Friable material can be reduced to powder by hand pressure when dry, which makes fiber release more likely. Intact non-friable materials, such as many floor tiles, can still become hazardous if sanded, cut, or crumbled."
-    },
-    {
-      kicker:"AHERA clearance",
-      q:"After asbestos abatement, what is typically needed before a regulated work area is cleared for reoccupancy?",
-      choices:[
-        "A photograph of the empty room and a contractor invoice",
-        "A visual inspection plus clearance air sampling that meets the project criteria",
-        "A homeowner’s statement that no dust is visible",
-        "A radon canister placed in the mechanical room overnight"
-      ],
-      answer:1,
-      explain:"Clearance is more than a tidy appearance. AHERA and common abatement practice use a visual inspection to confirm remaining debris is gone, plus clearance air sampling to document whether airborne fiber levels meet the applicable criteria before the area is released."
-    },
-    {
-      kicker:"NESHAP demolition",
-      q:"Is asbestos demolition notification required only when asbestos has already been found?",
-      choices:[
-        "Yes. If the inspection finds no asbestos, no demolition notice is needed",
-        "No. NESHAP generally requires notification before demolition of a facility even when no asbestos is present",
-        "Only schools must notify EPA of demolition",
-        "Only if the building is taller than three stories"
-      ],
-      answer:1,
-      explain:"EPA NESHAP generally requires owners or operators to notify the delegated agency before demolition of a facility, whether or not asbestos is present. Renovation notice depends on the amount of regulated asbestos-containing material to be disturbed."
-    },
-    {
-      kicker:"HUD lead rules",
-      q:"Under federal HUD and EPA lead rules, lead-based paint is generally paint or another surface coating with lead at or above:",
-      choices:[
-        "0.1 mg/cm² or 0.06% by weight",
-        "1.0 mg/cm² or 0.5% by weight",
-        "5.0 mg/cm² or 5% by weight",
-        "Any detectable amount of lead, even a trace"
-      ],
-      answer:1,
-      explain:"The federal definition of lead-based paint is paint or another surface coating that contains lead equal to or greater than 1.0 mg/cm² or 0.5 percent by weight. HUD and EPA use that threshold for inspections, risk assessments, and many renovation rules."
-    },
-    {
-      kicker:"Radon basics",
-      q:"EPA’s recommended action level for indoor radon is:",
-      choices:[
-        "0.4 pCi/L",
-        "4 pCi/L",
-        "40 pCi/L",
-        "400 pCi/L"
-      ],
-      answer:1,
-      explain:"EPA recommends taking action to reduce radon when the measured level is 4 pCi/L or higher. Testing is the only way to know a building’s radon level, because the gas is colorless and odorless."
-    }
-  ];
-
-  var qi=0, score=0, locked=false;
-  var quizPlay=document.getElementById("quizPlay");
-  var quizResults=document.getElementById("quizResults");
-  var quizQuestion=document.getElementById("quizQuestion");
-  var quizKicker=document.getElementById("quizKicker");
-  var quizChoices=document.getElementById("quizChoices");
-  var quizExplain=document.getElementById("quizExplain");
-  var quizNext=document.getElementById("quizNext");
-  var quizBar=document.getElementById("quizBar");
-  var quizProgressLabel=document.getElementById("quizProgressLabel");
-  var quizScoreLabel=document.getElementById("quizScoreLabel");
-
-  function ratingFor(n){
-    if(n===8) return ["Master of the Mechanical Room","Perfect score. You know the inspection, notification, and clearance basics that keep U.S. projects moving."];
-    if(n>=6) return ["Site-Ready Professional","Strong showing. A few details still deserve a second look before the next renovation package."];
-    if(n>=4) return ["Informed Owner","Solid foundation. A licensed survey and a short call can close the remaining gaps."];
-    return ["Needs a Site Walk","Good start. These rules are easier with a consultant who can match them to a specific building."];
-  }
-  function renderQuestion(){
-    locked=false;
-    var item=questions[qi];
-    quizPlay.style.display="block";
-    quizResults.classList.remove("on");
-    quizKicker.textContent=item.kicker;
-    quizQuestion.textContent=item.q;
-    quizChoices.innerHTML="";
-    item.choices.forEach(function(choice,idx){
-      var btn=document.createElement("button");
-      btn.type="button";
-      btn.className="choice-btn";
-      btn.textContent=choice;
-      btn.addEventListener("click",function(){answer(idx);});
-      quizChoices.appendChild(btn);
-    });
-    quizExplain.className="explain";
-    quizExplain.textContent="";
-    quizNext.hidden=true;
-    quizNext.textContent=qi===questions.length-1?"See results":"Next question";
-    quizProgressLabel.textContent="Question "+(qi+1)+" of "+questions.length;
-    quizScoreLabel.textContent="Score: "+score;
-    quizBar.style.width=((qi)/questions.length*100)+"%";
-  }
-  function answer(idx){
-    if(locked) return;
-    locked=true;
-    var item=questions[qi];
-    var buttons=[].slice.call(quizChoices.querySelectorAll("button"));
-    buttons.forEach(function(btn,i){
-      btn.disabled=true;
-      if(i===item.answer) btn.classList.add("correct");
-      if(i===idx && idx!==item.answer) btn.classList.add("wrong");
-    });
-    var ok=idx===item.answer;
-    if(ok) score+=1;
-    quizScoreLabel.textContent="Score: "+score;
-    quizExplain.className="explain on "+(ok?"ok":"bad");
-    quizExplain.textContent=(ok?"Correct. ":"Not quite. ")+item.explain;
-    quizBar.style.width=(((qi+1)/questions.length)*100)+"%";
-    quizNext.hidden=false;
-    quizNext.focus();
-  }
-  function showResults(){
-    quizPlay.style.display="none";
-    quizResults.classList.add("on");
-    var rating=ratingFor(score);
-    document.getElementById("finalScore").textContent=score+"/"+questions.length;
-    document.getElementById("finalRating").textContent=rating[0];
-    document.getElementById("finalCopy").textContent=rating[1]+" For a building-specific inspection, call (214) 461-8743 or request a consultation.";
-    quizProgressLabel.textContent="Quiz complete";
-    quizScoreLabel.textContent="Score: "+score;
-    quizBar.style.width="100%";
-  }
-  quizNext.addEventListener("click",function(){
-    if(qi<questions.length-1){qi+=1;renderQuestion();}
-    else showResults();
-  });
-  document.getElementById("quizAgain").addEventListener("click",function(){
-    qi=0;score=0;renderQuestion();
-    document.getElementById("trivia").scrollIntoView({behavior:"smooth",block:"start"});
-  });
-  renderQuestion();
-
-  var form=document.getElementById("assessForm");
-  var formCard=document.getElementById("formCard");
-  var success=document.getElementById("formSuccess");
-  var successCopy=document.getElementById("successCopy");
-  function setErr(id,msg){document.getElementById(id).textContent=msg||"";}
-  function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var services=[].slice.call(form.querySelectorAll("input[name=service]:checked")).map(function(i){return i.value;});
-    var property=form.property.value;
-    var timeline=(form.querySelector("input[name=timeline]:checked")||{}).value;
-    var name=form.name.value.trim();
-    var email=form.email.value.trim();
-    var phone=form.phone.value.trim();
-    var location=form.location.value.trim();
-    var ok=true;
-    setErr("err-service","");setErr("err-property","");setErr("err-timeline","");setErr("err-contact","");
-    if(!services.length){setErr("err-service","Select at least one service.");ok=false;}
-    if(!property){setErr("err-property","Select a property type.");ok=false;}
-    if(!timeline){setErr("err-timeline","Select a project timeline.");ok=false;}
-    if(!name||phone.replace(/\D/g,"").length<10||!location||(email && !validEmail(email))){
-      setErr("err-contact","Enter your name, a phone number with at least 10 digits, and the project location. If you include an email, use a valid address.");
-      ok=false;
-    }
-    if(!ok) return;
-    successCopy.textContent="Thank you, "+name+". This preview captured a "+timeline.toLowerCase()+" request for "+services.join(", ")+" at a "+property.toLowerCase()+" property. No data was sent to a server. You can also call (214) 461-8743.";
-    formCard.classList.add("done");
-    success.classList.add("on");
-    success.focus();
-  });
-  document.getElementById("resetForm").addEventListener("click",function(){
-    form.reset();
-    formCard.classList.remove("done");
-    success.classList.remove("on");
-    setErr("err-service","");setErr("err-property","");setErr("err-timeline","");setErr("err-contact","");
-  });
-
-  var toTop=document.getElementById("toTop");
-  function onScroll(){
-    toTop.classList.toggle("show",window.scrollY>480);
-  }
-  window.addEventListener("scroll",onScroll,{passive:true});
-  toTop.addEventListener("click",function(){
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
-  onScroll();
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
