@@ -68,6 +68,7 @@ h3{font-size:20px;letter-spacing:-.02em}
 .links{display:flex;align-items:center;gap:22px}
 .links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--slate)}
 .links a:hover{color:var(--amber)}
+.links a.btn-primary,.links a.btn-primary:hover{color:#fff}
 .menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .menu span,.menu span:before,.menu span:after{display:block;width:18px;height:2px;background:var(--ink);margin:0 auto;position:relative}
 .menu span:before,.menu span:after{content:"";position:absolute;left:0}
@@ -98,6 +99,7 @@ h3{font-size:20px;letter-spacing:-.02em}
 .trust-row span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--slate)}
 
 section{padding:78px 0}
+section[id],.form-sec,.sectors,.hero{scroll-margin-top:96px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
 .sec-head p{max-width:46ch;color:var(--mute)}
 
@@ -108,7 +110,7 @@ section{padding:78px 0}
 .panel{display:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
 .panel.on{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
 .panel p{color:var(--mute);margin:10px 0 16px}
-.svc-list{list-style:none;display:grid;gap:10px}
+.svc-list{list-style:none;display:grid;gap:10px;margin-top:8px}
 .svc-list li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
 .svc-list li:first-child{border-top:0;padding-top:0}
 .svc-side{background:var(--paper);border-radius:14px;padding:20px}
@@ -170,6 +172,7 @@ textarea{min-height:110px;resize:vertical}
 .success{display:none;background:#ECFDF3;border:1px solid #A7F3D0;border-radius:16px;padding:22px}
 .success.on{display:block}
 .success h3{color:var(--ok);margin-bottom:8px}
+.success .btn{margin-top:14px}
 .form-card.done form{display:none}
 
 /* footer */
@@ -180,6 +183,7 @@ footer.site a:hover{color:#E8C99A}
 footer.site h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#E8C99A;margin-bottom:12px}
 footer.site ul{list-style:none;display:grid;gap:8px;font-size:14px}
 footer.site p,footer.site li{font-size:14px;color:#D1D5DB}
+footer.site li{overflow-wrap:anywhere}
 .ph{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#F3E6D0;border:1px solid rgba(243,230,208,.35);border-radius:999px;padding:2px 6px}
 .copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#D1D5DB}
 
@@ -206,7 +210,8 @@ footer.site p,footer.site li{font-size:14px;color:#D1D5DB}
 @media (max-width:820px){
   .wrap{width:min(var(--max),calc(100% - 28px))}
   .menu{display:grid;place-items:center}
-  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 14px 18px;flex-direction:column;align-items:stretch;gap:4px}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 18px 30px -22px rgba(17,24,39,.45);padding:12px 14px 18px;flex-direction:column;align-items:stretch;gap:4px}
+  section[id],.form-sec,.sectors,.hero{scroll-margin-top:88px}
   .links.open{display:flex}
   .links a{padding:10px 8px}
   .links .btn{width:100%}
