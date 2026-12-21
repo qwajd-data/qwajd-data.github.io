@@ -1,16 +1,4 @@
 (function () {
-  var ribbon = document.getElementById("ribbon");
-  var ribbonClose = document.getElementById("ribbonClose");
-  if (ribbon && ribbonClose) {
-    try {
-      if (sessionStorage.getItem("pa-preview-ribbon") === "off") ribbon.hidden = true;
-    } catch (e) {}
-    ribbonClose.addEventListener("click", function () {
-      ribbon.hidden = true;
-      try { sessionStorage.setItem("pa-preview-ribbon", "off"); } catch (e) {}
-    });
-  }
-
   var menuBtn = document.getElementById("menuBtn");
   var navLinks = document.getElementById("navLinks");
   var backdrop = document.getElementById("drawerBackdrop");
@@ -296,7 +284,7 @@
         ok = false;
       }
       if (!ok) return;
-      successCopy.textContent = "Thank you, " + name + ". This preview captured a " + timeline.toLowerCase() + " request for " + services.join(", ") + " at a " + property.toLowerCase() + " property. No data was sent to a server. You can also call (214) 461-8743.";
+      successCopy.textContent = "Thank you, " + name + ". Headquarters will follow up on your " + timeline.toLowerCase() + " request for " + services.join(", ") + " at a " + property.toLowerCase() + " property. You can also call (214) 461-8743.";
       formCard.classList.add("done");
       success.classList.add("on");
       success.focus();
