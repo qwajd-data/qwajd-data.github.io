@@ -116,8 +116,8 @@
           <span class="media media-16x10"><img src="assets/photos/card-library.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async"></span>
           <span class="explore-copy">
             <p class="kicker">Trivia Quiz</p>
-            <h3>Environmental &amp; asbestos IQ</h3>
-            <p>Eight questions on EPA, OSHA, HUD, and NESHAP basics for owners, contractors, and property managers.</p>
+            <h3>Environmental &amp; Texas trivia</h3>
+            <p>Daily questions on environmental science, building hazards, Texas geography, history, and North Texas.</p>
             <span>Take the quiz</span>
           </span>
         </a>
@@ -133,8 +133,8 @@
       </div>
       <a class="trivia-banner" href="trivia.html">
         <div>
-          <b>Test Your Environmental &amp; Asbestos IQ</b>
-          <span>A compact eight-question quiz on federal EPA, OSHA, HUD, and NESHAP basics. Educational only — a quiz is not a site survey.</span>
+          <b>Daily Environmental &amp; Texas Trivia</b>
+          <span>A fresh question each day, plus a full quiz you can filter by Environmental or Texas topics. Educational only — a quiz is not a site survey.</span>
         </div>
         <i>Start quiz →</i>
       </a>
@@ -190,7 +190,37 @@
   </div>
 </footer>
 
+<button class="trivia-launch" type="button" id="triviaLaunch" aria-haspopup="dialog" aria-controls="triviaModal">Daily Trivia</button>
+<div class="trivia-modal" id="triviaModal" hidden>
+  <div class="trivia-backdrop" id="triviaBackdrop"></div>
+  <div class="trivia-dialog" role="dialog" aria-modal="true" aria-labelledby="triviaPopupTitle" tabindex="-1">
+    <div class="trivia-dialog-top">
+      <div>
+        <p class="kicker">Daily trivia</p>
+        <p class="q-kicker" id="triviaPopupDate">Today</p>
+      </div>
+      <button class="trivia-close" type="button" id="triviaClose" aria-label="Close daily trivia">×</button>
+    </div>
+    <div class="trivia-switch" role="group" aria-label="Trivia topic">
+      <span class="topic-badge" id="triviaPopupTopic">Environmental</span>
+    </div>
+    <h2 id="triviaPopupTitle">Today’s question</h2>
+    <p id="triviaPopupQuestion">Loading today’s question…</p>
+    <div class="choices" id="triviaPopupChoices" role="group" aria-labelledby="triviaPopupQuestion"></div>
+    <div class="explain" id="triviaPopupExplain" role="status" aria-live="polite"></div>
+    <div class="trivia-dialog-actions">
+      <button class="btn btn-ghost btn-sm" type="button" id="triviaAnother">Another question</button>
+      <button class="btn btn-ghost btn-sm" type="button" id="triviaSwitchTopic">Switch topic</button>
+    </div>
+    <div class="trivia-dialog-foot">
+      <a href="trivia.html">Open the full trivia quiz</a>
+      <button class="btn btn-primary btn-sm" type="button" id="triviaDone">Close</button>
+    </div>
+  </div>
+</div>
+
 <button class="to-top" type="button" id="toTop" aria-label="Back to top">↑</button>
+<script src="assets/trivia-data.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

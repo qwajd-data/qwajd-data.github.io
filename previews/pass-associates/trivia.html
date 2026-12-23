@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Trivia Quiz · PASS Associates, Inc.</title>
-<meta name="description" content="Test your environmental and asbestos IQ with eight practical questions on EPA, OSHA, HUD, and NESHAP basics from PASS Associates, Inc.">
+<meta name="description" content="Daily Environmental and Texas trivia from PASS Associates, Inc., with questions on environmental science, building hazards, Texas geography, history, and North Texas.">
 <meta property="og:title" content="Trivia Quiz · PASS Associates, Inc.">
-<meta property="og:description" content="Eight practical questions for U.S. building owners, contractors, and property managers.">
+<meta property="og:description" content="Daily Environmental and Texas trivia, plus a quiz you can filter by topic.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qwajd-data.github.io/previews/pass-associates/trivia.html">
 <meta name="theme-color" content="#0C2340">
@@ -49,9 +49,32 @@
       <div class="sec-head">
         <div>
           <p class="kicker">Trivia Quiz</p>
-          <h1 id="trivia-title">Test Your Environmental &amp; Asbestos IQ</h1>
+          <h1 id="trivia-title">Environmental &amp; Texas Trivia</h1>
         </div>
-        <p>Eight practical questions for U.S. building owners, contractors, and property managers. Educational only — a quiz is not a substitute for a site survey.</p>
+        <p>A daily question plus a short quiz on environmental science, building hazards, Texas geography, history, and North Texas. Educational only — a quiz is not a substitute for a site survey.</p>
+      </div>
+      <article class="daily-trivia" id="dailyTrivia" aria-labelledby="dailyTriviaTitle">
+        <div class="daily-trivia-head">
+          <div>
+            <p class="kicker">Today’s Daily Trivia</p>
+            <h2 id="dailyTriviaTitle">Today’s question</h2>
+            <p class="lead" id="dailyTriviaDate">Loading today’s date…</p>
+          </div>
+          <span class="topic-badge" id="dailyTriviaTopic">Environmental</span>
+        </div>
+        <p class="q-kicker" id="dailyTriviaKicker">Daily set</p>
+        <h3 id="dailyTriviaQuestion">Loading question…</h3>
+        <div class="choices" id="dailyTriviaChoices" role="group" aria-labelledby="dailyTriviaQuestion"></div>
+        <div class="explain" id="dailyTriviaExplain" role="status" aria-live="polite"></div>
+        <div class="trivia-dialog-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="dailyTriviaAnother">Another question from today</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="dailyTriviaSwitch">Switch topic</button>
+        </div>
+      </article>
+      <div class="trivia-filters" role="group" aria-label="Filter trivia topics">
+        <button class="trivia-filter" type="button" data-topic="all" aria-pressed="true">All</button>
+        <button class="trivia-filter" type="button" data-topic="environmental" aria-pressed="false">Environmental</button>
+        <button class="trivia-filter" type="button" data-topic="texas" aria-pressed="false">Texas</button>
       </div>
       <div class="quiz" id="quiz">
         <div class="quiz-top">
@@ -63,7 +86,7 @@
         </div>
         <div class="quiz-body">
           <div id="quizPlay">
-            <p class="q-kicker" id="quizKicker">U.S. compliance</p>
+            <p class="q-kicker" id="quizKicker">Daily quiz</p>
             <h2 id="quizQuestion">Loading question…</h2>
             <div class="choices" id="quizChoices" role="group" aria-labelledby="quizQuestion"></div>
             <div class="explain" id="quizExplain" role="status" aria-live="polite"></div>
@@ -138,6 +161,7 @@
 </footer>
 
 <button class="to-top" type="button" id="toTop" aria-label="Back to top">↑</button>
+<script src="assets/trivia-data.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

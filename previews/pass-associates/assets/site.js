@@ -63,108 +63,99 @@
     });
   }
 
-  var questions = [
-    {
-      kicker: "NESHAP inspections",
-      q: "Before renovation or demolition of a facility, what does EPA’s asbestos NESHAP generally require?",
-      choices: [
-        "A visual walkthrough by the general contractor only",
-        "A thorough inspection of the affected area for asbestos-containing materials",
-        "A radon test in the lowest occupied level",
-        "A lead-based paint inspection of every painted surface in the state"
-      ],
-      answer: 1,
-      explain: "EPA’s asbestos NESHAP requires the owner or operator to thoroughly inspect the affected facility, or part of the facility, where demolition or renovation will occur. The inspection should identify asbestos-containing materials before they are disturbed."
-    },
-    {
-      kicker: "NESHAP notification",
-      q: "Under EPA NESHAP, how far in advance must written notice generally be submitted before demolition or a covered renovation begins?",
-      choices: [
-        "24 hours, if the laboratory results are already in hand",
-        "10 calendar days, including weekends and holidays",
-        "At least 10 working days, not calendar days",
-        "Only after the work is complete, with the waste manifests"
-      ],
-      answer: 2,
-      explain: "NESHAP generally requires written notice at least 10 working days before demolition, and before renovation when the amount of regulated asbestos-containing material meets the rule’s threshold. Some states add their own notice rules on top of the federal requirement."
-    },
-    {
-      kicker: "Hidden materials",
-      q: "Which group is most often overlooked because the asbestos is not obvious on the surface?",
-      choices: [
-        "New copper water lines and untreated glass",
-        "Floor tile mastic, joint compound, and pipe insulation",
-        "Modern PVC drain piping installed after 2010",
-        "Stainless steel handrails and aluminum window frames"
-      ],
-      answer: 1,
-      explain: "Asbestos was widely used in less obvious building materials. Floor tile mastic, drywall joint compound, and thermal pipe insulation are common examples that can be disturbed during renovation even when the room looks updated."
-    },
-    {
-      kicker: "Friable vs. non-friable",
-      q: "What does “friable” asbestos-containing material mean?",
-      choices: [
-        "Any material that contains even a trace of asbestos, regardless of condition",
-        "Material that can be crumbled, pulverized, or reduced to powder by hand pressure when dry",
-        "Only roofing felt that has been painted",
-        "A laboratory method used to count airborne fibers"
-      ],
-      answer: 1,
-      explain: "Friable material can be reduced to powder by hand pressure when dry, which makes fiber release more likely. Intact non-friable materials, such as many floor tiles, can still become hazardous if sanded, cut, or crumbled."
-    },
-    {
-      kicker: "AHERA clearance",
-      q: "After asbestos abatement, what is typically needed before a regulated work area is cleared for reoccupancy?",
-      choices: [
-        "A photograph of the empty room and a contractor invoice",
-        "A visual inspection plus clearance air sampling that meets the project criteria",
-        "A homeowner’s statement that no dust is visible",
-        "A radon canister placed in the mechanical room overnight"
-      ],
-      answer: 1,
-      explain: "Clearance is more than a tidy appearance. AHERA and common abatement practice use a visual inspection to confirm remaining debris is gone, plus clearance air sampling to document whether airborne fiber levels meet the applicable criteria before the area is released."
-    },
-    {
-      kicker: "NESHAP demolition",
-      q: "Is asbestos demolition notification required only when asbestos has already been found?",
-      choices: [
-        "Yes. If the inspection finds no asbestos, no demolition notice is needed",
-        "No. NESHAP generally requires notification before demolition of a facility even when no asbestos is present",
-        "Only schools must notify EPA of demolition",
-        "Only if the building is taller than three stories"
-      ],
-      answer: 1,
-      explain: "EPA NESHAP generally requires owners or operators to notify the delegated agency before demolition of a facility, whether or not asbestos is present. Renovation notice depends on the amount of regulated asbestos-containing material to be disturbed."
-    },
-    {
-      kicker: "HUD lead rules",
-      q: "Under federal HUD and EPA lead rules, lead-based paint is generally paint or another surface coating with lead at or above:",
-      choices: [
-        "0.1 mg/cm² or 0.06% by weight",
-        "1.0 mg/cm² or 0.5% by weight",
-        "5.0 mg/cm² or 5% by weight",
-        "Any detectable amount of lead, even a trace"
-      ],
-      answer: 1,
-      explain: "The federal definition of lead-based paint is paint or another surface coating that contains lead equal to or greater than 1.0 mg/cm² or 0.5 percent by weight. HUD and EPA use that threshold for inspections, risk assessments, and many renovation rules."
-    },
-    {
-      kicker: "Radon basics",
-      q: "EPA’s recommended action level for indoor radon is:",
-      choices: [
-        "0.4 pCi/L",
-        "4 pCi/L",
-        "40 pCi/L",
-        "400 pCi/L"
-      ],
-      answer: 1,
-      explain: "EPA recommends taking action to reduce radon when the measured level is 4 pCi/L or higher. Testing is the only way to know a building’s radon level, because the gas is colorless and odorless."
+  var triviaApi = window.PASS_TRIVIA;
+  var DISMISS_KEY = "pass-associates-trivia-dismissed";
+
+  function topicClass(topic) {
+    return topic === "texas" ? "topic-badge texas" : "topic-badge env";
+  }
+
+  function renderChoices(container, item, onAnswer) {
+    container.replaceChildren();
+    item.choices.forEach(function (choice, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = choice;
+      btn.addEventListener("click", function () { onAnswer(idx); });
+      container.appendChild(btn);
+    });
+  }
+
+  function markAnswer(container, item, idx) {
+    var buttons = [].slice.call(container.querySelectorAll("button"));
+    buttons.forEach(function (btn, i) {
+      btn.disabled = true;
+      if (i === item.answer) btn.classList.add("correct");
+      if (i === idx && idx !== item.answer) btn.classList.add("wrong");
+    });
+    return idx === item.answer;
+  }
+
+  function bindDailyPlayer(opts) {
+    if (!triviaApi || !opts.questionEl) return null;
+    var set = triviaApi.dailySet();
+    var index = 0;
+    var locked = false;
+
+    function current() { return set[index]; }
+    function otherIndex() {
+      var topic = current().topic;
+      for (var i = 1; i <= set.length; i += 1) {
+        var next = (index + i) % set.length;
+        if (set[next].topic !== topic) return next;
+      }
+      return (index + 1) % set.length;
     }
-  ];
+    function render() {
+      locked = false;
+      var item = current();
+      if (opts.dateEl) opts.dateEl.textContent = triviaApi.formatLongDate();
+      if (opts.topicEl) {
+        opts.topicEl.className = topicClass(item.topic);
+        opts.topicEl.textContent = triviaApi.topicLabel(item.topic);
+      }
+      if (opts.kickerEl) opts.kickerEl.textContent = item.kicker;
+      if (opts.titleEl) opts.titleEl.textContent = "Today’s " + triviaApi.topicLabel(item.topic) + " question";
+      opts.questionEl.textContent = item.q;
+      renderChoices(opts.choicesEl, item, answer);
+      opts.explainEl.className = "explain";
+      opts.explainEl.textContent = "";
+    }
+    function answer(idx) {
+      if (locked) return;
+      locked = true;
+      var item = current();
+      var ok = markAnswer(opts.choicesEl, item, idx);
+      opts.explainEl.className = "explain on " + (ok ? "ok" : "bad");
+      opts.explainEl.textContent = (ok ? "Correct. " : "Not quite. ") + item.explain;
+    }
+    if (opts.anotherBtn) {
+      opts.anotherBtn.addEventListener("click", function () {
+        index = (index + 1) % set.length;
+        render();
+        opts.questionEl.focus();
+      });
+    }
+    if (opts.switchBtn) {
+      opts.switchBtn.addEventListener("click", function () {
+        index = otherIndex();
+        render();
+        opts.questionEl.focus();
+      });
+    }
+    if (opts.questionEl && !opts.questionEl.hasAttribute("tabindex")) {
+      opts.questionEl.setAttribute("tabindex", "-1");
+    }
+    render();
+    return { render: render };
+  }
 
   var quiz = document.getElementById("quiz");
-  if (quiz) {
+  if (quiz && triviaApi) {
     var qi = 0, score = 0, locked = false;
+    var topicFilter = "all";
+    var questions = triviaApi.dailyQuiz(topicFilter, 8);
     var quizPlay = document.getElementById("quizPlay");
     var quizResults = document.getElementById("quizResults");
     var quizQuestion = document.getElementById("quizQuestion");
@@ -175,12 +166,19 @@
     var quizBar = document.getElementById("quizBar");
     var quizProgressLabel = document.getElementById("quizProgressLabel");
     var quizScoreLabel = document.getElementById("quizScoreLabel");
+    var filterButtons = [].slice.call(document.querySelectorAll(".trivia-filter"));
 
-    function ratingFor(n) {
-      if (n === 8) return ["Master of the Mechanical Room", "Perfect score. You know the inspection, notification, and clearance basics that keep U.S. projects moving."];
-      if (n >= 6) return ["Site-Ready Professional", "Strong showing. A few details still deserve a second look before the next renovation package."];
-      if (n >= 4) return ["Informed Owner", "Solid foundation. A licensed survey and a short call can close the remaining gaps."];
-      return ["Needs a Site Walk", "Good start. These rules are easier with a consultant who can match them to a specific building."];
+    function ratingFor(n, total) {
+      if (n === total) return ["Perfect round", "You cleared today’s set. Come back tomorrow for a fresh mix of Environmental and Texas questions."];
+      if (n >= Math.ceil(total * 0.75)) return ["Strong showing", "A few details still deserve a second look. Tomorrow’s questions will rotate automatically."];
+      if (n >= Math.ceil(total * 0.5)) return ["Solid foundation", "You have a good start. Try the other topic filter or return tomorrow for a new daily set."];
+      return ["Good start", "These topics are easier with a second pass. Use the filters to focus on Environmental or Texas questions."];
+    }
+    function startQuiz() {
+      qi = 0;
+      score = 0;
+      questions = triviaApi.dailyQuiz(topicFilter, 8);
+      renderQuestion();
     }
     function renderQuestion() {
       locked = false;
@@ -188,17 +186,9 @@
       quizPlay.hidden = false;
       quizResults.classList.remove("on");
       quizResults.hidden = true;
-      quizKicker.textContent = item.kicker;
+      quizKicker.textContent = triviaApi.topicLabel(item.topic) + " · " + item.kicker;
       quizQuestion.textContent = item.q;
-      quizChoices.replaceChildren();
-      item.choices.forEach(function (choice, idx) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-btn";
-        btn.textContent = choice;
-        btn.addEventListener("click", function () { answer(idx); });
-        quizChoices.appendChild(btn);
-      });
+      renderChoices(quizChoices, item, answer);
       quizExplain.className = "explain";
       quizExplain.textContent = "";
       quizNext.hidden = true;
@@ -211,13 +201,7 @@
       if (locked) return;
       locked = true;
       var item = questions[qi];
-      var buttons = [].slice.call(quizChoices.querySelectorAll("button"));
-      buttons.forEach(function (btn, i) {
-        btn.disabled = true;
-        if (i === item.answer) btn.classList.add("correct");
-        if (i === idx && idx !== item.answer) btn.classList.add("wrong");
-      });
-      var ok = idx === item.answer;
+      var ok = markAnswer(quizChoices, item, idx);
       if (ok) score += 1;
       quizScoreLabel.textContent = "Score: " + score;
       quizExplain.className = "explain on " + (ok ? "ok" : "bad");
@@ -230,7 +214,7 @@
       quizPlay.hidden = true;
       quizResults.hidden = false;
       quizResults.classList.add("on");
-      var rating = ratingFor(score);
+      var rating = ratingFor(score, questions.length);
       document.getElementById("finalScore").textContent = score + "/" + questions.length;
       document.getElementById("finalRating").textContent = rating[0];
       document.getElementById("finalCopy").textContent = rating[1] + " For a building-specific inspection, call (214) 461-8743 or request a consultation.";
@@ -243,12 +227,106 @@
       else showResults();
     });
     document.getElementById("quizAgain").addEventListener("click", function () {
-      qi = 0;
-      score = 0;
-      renderQuestion();
+      startQuiz();
       quiz.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        topicFilter = btn.getAttribute("data-topic") || "all";
+        filterButtons.forEach(function (other) {
+          other.setAttribute("aria-pressed", other === btn ? "true" : "false");
+        });
+        startQuiz();
+      });
+    });
+    bindDailyPlayer({
+      dateEl: document.getElementById("dailyTriviaDate"),
+      topicEl: document.getElementById("dailyTriviaTopic"),
+      kickerEl: document.getElementById("dailyTriviaKicker"),
+      titleEl: document.getElementById("dailyTriviaTitle"),
+      questionEl: document.getElementById("dailyTriviaQuestion"),
+      choicesEl: document.getElementById("dailyTriviaChoices"),
+      explainEl: document.getElementById("dailyTriviaExplain"),
+      anotherBtn: document.getElementById("dailyTriviaAnother"),
+      switchBtn: document.getElementById("dailyTriviaSwitch")
+    });
     renderQuestion();
+  }
+
+  var triviaModal = document.getElementById("triviaModal");
+  var triviaLaunch = document.getElementById("triviaLaunch");
+  if (triviaModal && triviaLaunch && triviaApi) {
+    var triviaDialog = triviaModal.querySelector(".trivia-dialog");
+    var triviaClose = document.getElementById("triviaClose");
+    var triviaDone = document.getElementById("triviaDone");
+    var triviaBackdrop = document.getElementById("triviaBackdrop");
+    var lastFocus = null;
+    var popupPlayer = bindDailyPlayer({
+      dateEl: document.getElementById("triviaPopupDate"),
+      topicEl: document.getElementById("triviaPopupTopic"),
+      titleEl: document.getElementById("triviaPopupTitle"),
+      questionEl: document.getElementById("triviaPopupQuestion"),
+      choicesEl: document.getElementById("triviaPopupChoices"),
+      explainEl: document.getElementById("triviaPopupExplain"),
+      anotherBtn: document.getElementById("triviaAnother"),
+      switchBtn: document.getElementById("triviaSwitchTopic")
+    });
+
+    function todayKey() { return triviaApi.localDateKey(); }
+    function dismissedToday() {
+      try { return localStorage.getItem(DISMISS_KEY) === todayKey(); }
+      catch (err) { return false; }
+    }
+    function rememberDismiss() {
+      try { localStorage.setItem(DISMISS_KEY, todayKey()); }
+      catch (err) {}
+    }
+    function focusables() {
+      return [].slice.call(triviaDialog.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])")).filter(function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+    }
+    function openTrivia() {
+      lastFocus = document.activeElement;
+      triviaModal.hidden = false;
+      document.body.classList.add("trivia-open");
+      if (popupPlayer) popupPlayer.render();
+      triviaClose.focus();
+    }
+    function closeTrivia() {
+      triviaModal.hidden = true;
+      document.body.classList.remove("trivia-open");
+      rememberDismiss();
+      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      else triviaLaunch.focus();
+    }
+    triviaLaunch.addEventListener("click", openTrivia);
+    triviaClose.addEventListener("click", closeTrivia);
+    triviaDone.addEventListener("click", closeTrivia);
+    triviaBackdrop.addEventListener("click", closeTrivia);
+    document.addEventListener("keydown", function (e) {
+      if (triviaModal.hidden) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeTrivia();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var items = focusables();
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+    if (!dismissedToday()) {
+      window.setTimeout(openTrivia, 1800);
+    }
   }
 
   var form = document.getElementById("assessForm");
