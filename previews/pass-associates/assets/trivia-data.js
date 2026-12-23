@@ -375,7 +375,7 @@
       choices: [
         "Set indoor radon action levels",
         "Protect and recover species listed as threatened or endangered and the ecosystems they depend on",
-        "License asbestos consultants",
+        "License asbestos consulting",
         "Ban all construction nationwide"
       ],
       answer: 1,
@@ -838,10 +838,10 @@
       id: "tx-32",
       topic: "texas",
       kicker: "DFW / North Texas",
-      q: "Dallas/Fort Worth International Airport sits between which two cities?",
-      choices: ["Austin and San Antonio", "Dallas and Fort Worth", "Houston and Galveston", "El Paso and Las Cruces"],
-      answer: 1,
-      explain: "DFW International Airport is a major North Texas hub located between Dallas and Fort Worth, serving the broader metroplex."
+      q: "Dallas/Fort Worth International Airport covers more land area than which New York City borough?",
+      choices: ["Manhattan", "Brooklyn", "Queens", "The Bronx"],
+      answer: 0,
+      explain: "DFW Airport reports that it covers more than 26.9 square miles. U.S. Census figures put Manhattan’s land area at about 22.7 square miles, so DFW is larger than Manhattan. Brooklyn, Queens, and the Bronx each cover more land than the airport."
     },
     {
       id: "tx-33",
