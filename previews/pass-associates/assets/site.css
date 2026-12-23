@@ -36,7 +36,7 @@ h3{font-size:20px;letter-spacing:-.02em}
 .btn-ghost:hover{border-color:var(--navy);background:#fff}
 .btn-light{background:#fff;color:var(--navy);border-color:#fff}
 .btn-light:hover{background:var(--mist);color:var(--navy)}
-.btn-sm{min-height:40px;padding:8px 14px;font-size:13.5px}
+.btn-sm{min-height:44px;padding:8px 14px;font-size:13.5px}
 .tel{font-weight:750;text-decoration:none;color:var(--accent)}
 .tel:hover{text-decoration:underline}
 
@@ -49,7 +49,7 @@ h3{font-size:20px;letter-spacing:-.02em}
 .brand b{display:block;font-size:15.5px;letter-spacing:-.045em;color:var(--navy);font-weight:760}
 .brand small{display:block;font-size:9.5px;color:var(--mute);font-weight:750;letter-spacing:.14em;text-transform:uppercase}
 .brand[aria-current="page"] b{color:var(--accent)}
-.nav-phone{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:8px;background:var(--accent-l);color:var(--accent-d);font-weight:780;text-decoration:none;white-space:nowrap}
+.nav-phone{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border-radius:8px;background:var(--accent-l);color:var(--accent-d);font-weight:780;text-decoration:none;white-space:nowrap}
 .nav-phone:hover{background:#d5ebf3}
 .nav-phone-mobile{display:none}
 .menu{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;flex:none}
@@ -60,7 +60,7 @@ h3{font-size:20px;letter-spacing:-.02em}
 .menu[aria-expanded="true"] span:before{top:0;transform:rotate(45deg)}
 .menu[aria-expanded="true"] span:after{top:0;transform:rotate(-45deg)}
 .links{display:flex;align-items:center;gap:4px 16px}
-.links a{text-decoration:none;font-size:13.5px;font-weight:680;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent}
+.links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13.5px;font-weight:680;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent}
 .links a:hover,.links a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
 .links .nav-phone,.links .nav-phone:hover{border-bottom:0;color:var(--accent-d)}
 .drawer-backdrop{display:none}
@@ -107,7 +107,7 @@ section.tight{padding-top:22px;padding-bottom:64px}
 .trivia-banner i{font-style:normal;font-weight:750;color:#9ED0E4;white-space:nowrap}
 
 .anchor-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.anchor-nav a{text-decoration:none;font-size:13.5px;font-weight:750;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.anchor-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:13.5px;font-weight:750;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px}
 .anchor-nav a:hover{border-color:var(--accent);color:var(--accent)}
 
 .help{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -117,11 +117,11 @@ section.tight{padding-top:22px;padding-bottom:64px}
 .help-banner p{max-width:62ch;margin-top:8px;color:#E8F6EE}
 .help-banner .kicker{color:#D7F3E4}
 .finder-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.finder-tab{border:0;border-radius:8px;padding:11px 16px;font-weight:750;font-size:14px;color:#fff;background:#5C6B7A}
+.finder-tab{border:0;border-radius:8px;min-height:44px;padding:11px 16px;font-weight:750;font-size:14px;color:#fff;background:#5C6B7A}
 .finder-tab[data-mode="service"]{background:#0B6E99}
 .finder-tab[data-mode="phase"]{background:#1B7A4E}
 .finder-tab[data-mode="sector"]{background:#8A3B2A}
-.finder-tab[aria-selected="false"]{opacity:.55}
+.finder-tab[aria-selected="false"]{opacity:.82}
 .finder-tab[aria-selected="true"]{opacity:1;box-shadow:0 0 0 3px rgba(12,35,64,.12)}
 .finder-panel{display:none}
 .finder-panel.on{display:block}
@@ -130,7 +130,7 @@ section.tight{padding-top:22px;padding-bottom:64px}
 .finder-card h2{font-size:17px}
 .finder-card p{font-size:14px;color:var(--slate);flex:1}
 .finder-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.finder-actions a{font-size:13.5px;font-weight:750;text-decoration:none;color:var(--accent)}
+.finder-actions a{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:750;text-decoration:none;color:var(--accent)}
 .finder-actions a:hover{text-decoration:underline}
 
 .service-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-bottom:16px}
@@ -158,11 +158,11 @@ section.tight{padding-top:22px;padding-bottom:64px}
 .scard .n{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
 .scard h2,.scard h3{margin:10px 0 8px;font-size:20px}
 .scard p{font-size:14.5px;color:var(--slate)}
-.scard a{margin-top:auto;padding-top:14px;font-size:13.5px;font-weight:750;color:var(--accent);text-decoration:none}
+.scard a{margin-top:auto;padding-top:14px;min-height:44px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:750;color:var(--accent);text-decoration:none}
 .scard a:hover{text-decoration:underline}
 
 .team{background:transparent}
-.team-grid{display:grid;grid-template-columns:minmax(0,560px);gap:16px}
+.team-grid{display:grid;grid-template-columns:1fr;gap:16px}
 .person{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start}
 .avatar{width:72px;height:72px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:.04em}
 .person h2,.person h3{font-size:22px;margin-bottom:6px}
@@ -185,7 +185,7 @@ section.tight{padding-top:22px;padding-bottom:64px}
 .q-kicker{font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .quiz h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:16px}
 .choices{display:grid;gap:10px}
-.choice-btn{width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:13px 14px;font-weight:650;color:var(--navy)}
+.choice-btn{width:100%;min-height:44px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:13px 14px;font-weight:650;color:var(--navy)}
 .choice-btn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-l)}
 .choice-btn:disabled{cursor:default}
 .choice-btn.correct{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
@@ -207,12 +207,13 @@ section.tight{padding-top:22px;padding-bottom:64px}
 fieldset{border:0;margin:0 0 16px}
 legend{font-weight:750;margin-bottom:10px;color:var(--navy)}
 .checks,.radios{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.choice{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:650}
+.radios{grid-template-columns:repeat(3,1fr)}
+.choice{display:flex;align-items:center;gap:8px;min-height:48px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:650}
 .choice:has(input:checked){border-color:var(--accent);background:var(--accent-l)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label.f{display:grid;gap:6px;font-size:13px;font-weight:700}
 label.f.full,.full{grid-column:1/-1}
-input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;background:#fff}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:8px;padding:11px 12px;background:#fff}
 textarea{min-height:110px;resize:vertical}
 .err{color:var(--err);font-size:12.5px;font-weight:650;min-height:1.1em}
 .hint{font-size:13px;color:var(--mute);margin-top:8px}
@@ -232,15 +233,18 @@ textarea{min-height:110px;resize:vertical}
 .cta-band p{color:#D5DEE8;margin-top:6px;max-width:52ch}
 
 footer.site{background:var(--navy);color:#E8EEF4;padding:48px 0 24px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:24px}
+.fgrid{display:grid;grid-template-columns:1.25fr .9fr 1.05fr 1.3fr;gap:24px}
 footer.site a{color:#F4F7FA;text-decoration:none}
 footer.site a:hover{color:#8FD0C0}
 footer.site h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8FD0C0;margin-bottom:12px}
-footer.site ul{list-style:none;display:grid;gap:8px;font-size:14px}
+footer.site ul{list-style:none;display:grid;gap:4px;font-size:14px}
+footer.site ul a{display:inline-flex;align-items:center;min-height:44px}
 footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
 .copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#D5DEE8}
 
 .to-top{position:fixed;right:18px;bottom:18px;z-index:55;width:46px;height:46px;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:var(--shadow);display:none;place-items:center;font-size:18px}
+body.home .to-top{bottom:76px}
+body.home footer.site{padding-bottom:96px}
 .to-top.show{display:grid}
 .to-top:hover{background:var(--accent)}
 
@@ -278,8 +282,16 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
   .trivia-banner{flex-direction:column;align-items:flex-start}
   .service-block{padding:18px}
   .trivia-dialog{padding:18px 16px;max-height:min(92vh,760px)}
-  .trivia-launch{left:14px;bottom:14px;max-width:calc(100vw - 86px)}
+  .trivia-launch{right:14px;left:auto;bottom:14px;max-width:calc(100vw - 28px)}
+  body.home .to-top{right:14px;bottom:78px}
+  body.home footer.site{padding-bottom:108px}
   .daily-trivia{padding:18px 16px}
+  .fgrid{grid-template-columns:1fr}
+  .footer-brand b{white-space:nowrap}
+  footer.site ul a{min-height:44px}
+  .hero-facts li{max-width:calc(100% - 132px)}
+  .copy{flex-direction:column;align-items:flex-start;gap:6px;padding-right:64px}
+  .copy span:last-child{max-width:28ch}
 }
 .topic-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--accent-l);color:var(--accent-d)}
 .topic-badge.texas{background:#F8EDE4;color:#8A3B2A}
@@ -290,14 +302,19 @@ footer.site p,footer.site li{font-size:14px;color:#D5DEE8}
 .daily-trivia h3{font-size:clamp(20px,2.2vw,24px);margin-bottom:14px}
 .daily-trivia .lead{font-size:16px}
 .trivia-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.trivia-filter{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font-weight:750;font-size:13.5px}
+.trivia-filter{border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;min-height:44px;padding:8px 14px;font-weight:750;font-size:13.5px}
 .trivia-filter[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .trivia-filter:hover{border-color:var(--accent)}
 .trivia-switch{display:flex;flex-wrap:wrap;gap:8px}
 
-.trivia-launch{position:fixed;left:18px;bottom:18px;z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 14px;border:0;border-radius:999px;background:var(--navy);color:#fff;box-shadow:var(--shadow);font-weight:750;font-size:13.5px}
+.trivia-launch{position:fixed;right:18px;bottom:18px;z-index:55;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 14px;border:0;border-radius:999px;background:var(--navy);color:#fff;box-shadow:var(--shadow);font-weight:750;font-size:13.5px}
 .trivia-launch:hover{background:var(--accent)}
 .trivia-launch[hidden]{display:none!important}
+body.trivia-open .trivia-launch,
+body:has(.links.open) .trivia-launch{opacity:0;pointer-events:none}
+@media (max-width:640px){
+  .trivia-launch{right:14px;left:auto;bottom:14px;max-width:calc(100vw - 28px)}
+}
 
 .trivia-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
 .trivia-modal[hidden]{display:none!important}
@@ -327,7 +344,7 @@ body.trivia-open{overflow:hidden}
 .media-16x9{aspect-ratio:16/9}
 .media-21x9{aspect-ratio:21/9}
 
-.hero-photo{position:relative;min-height:640px;padding:78px 0 56px;display:flex;align-items:center;overflow:hidden;background:#0C2340}
+.hero-photo{position:relative;min-height:calc(100svh - var(--nav-h));padding:78px 0 88px;display:flex;align-items:center;overflow:hidden;background:#0C2340}
 .hero-photo .hero-media{position:absolute;inset:0}
 .hero-photo .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,20,36,.92) 0%,rgba(7,20,36,.8) 36%,rgba(7,20,36,.4) 64%,rgba(7,20,36,.18) 100%)}
 .hero-photo .hero-copy{position:relative;z-index:1;max-width:680px}
@@ -366,8 +383,13 @@ body.trivia-open{overflow:hidden}
 .footer-brand b{display:block;color:#fff;font-size:16px;letter-spacing:-.04em;font-weight:760}
 .footer-brand small{display:block;color:#8FD0C0;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;margin-top:3px}
 
+@media (min-width:901px){
+  .sector-grid{grid-template-columns:repeat(6,1fr)}
+  .sector-grid .scard{grid-column:span 2}
+  .sector-grid .scard:nth-child(n+4){grid-column:span 3}
+}
 @media (max-width:900px){
-  .hero-photo{min-height:0;align-items:flex-end;padding:120px 0 36px}
+  .hero-photo{min-height:0;align-items:flex-end;padding:120px 0 96px}
   .hero-photo .hero-media::after{background:linear-gradient(180deg,rgba(7,20,36,.35) 0%,rgba(7,20,36,.72) 42%,rgba(7,20,36,.92) 100%)}
   .hero-photo h1{max-width:none}
   .service-block{grid-template-columns:1fr;padding:0 18px 18px}
@@ -376,9 +398,14 @@ body.trivia-open{overflow:hidden}
   .help-banner-photo{min-height:280px}
 }
 @media (max-width:640px){
-  .hero-facts{flex-direction:column;align-items:flex-start}
+  .hero-photo{padding:108px 0 128px}
+  .hero-photo .kicker{letter-spacing:.08em;font-size:11px}
+  .hero-facts{flex-direction:column;align-items:flex-start;max-width:calc(100% - 8px)}
+  .hero-facts li{max-width:calc(100% - 132px)}
   .service-block{padding:0 18px 18px}
   .service-photo{margin:0 -18px 16px}
   .help-banner-copy{padding:22px 18px}
   .page-banner{aspect-ratio:16/10}
+  .finder-tabs{display:grid;grid-template-columns:1fr}
+  .finder-tab{width:100%}
 }
