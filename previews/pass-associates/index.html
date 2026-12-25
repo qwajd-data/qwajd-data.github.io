@@ -43,7 +43,7 @@
 </header>
 <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="hero hero-photo" aria-labelledby="hero-title">
     <div class="hero-media">
       <img src="assets/photos/hero-towers.jpg" width="2000" height="1250" alt="Glass office towers photographed from street level against a bright sky." fetchpriority="high" decoding="async">
@@ -190,7 +190,7 @@
   </div>
 </footer>
 
-<button class="trivia-launch" type="button" id="triviaLaunch" aria-haspopup="dialog" aria-controls="triviaModal">Daily Trivia</button>
+<button class="trivia-launch" type="button" id="triviaLaunch" aria-haspopup="dialog" aria-controls="triviaModal" aria-expanded="false">Daily Trivia</button>
 <div class="trivia-modal" id="triviaModal" hidden>
   <div class="trivia-backdrop" id="triviaBackdrop"></div>
   <div class="trivia-dialog" role="dialog" aria-modal="true" aria-labelledby="triviaPopupTitle" tabindex="-1">

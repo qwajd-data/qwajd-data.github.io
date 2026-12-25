@@ -57,6 +57,10 @@
   /* ---- Mobile nav ---- */
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
+  function navFocusables() {
+    if (!nav) return [];
+    return [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll("a[href]")));
+  }
   function closeNav() {
     if (!toggle || !nav) return;
     toggle.setAttribute("aria-expanded", "false");
@@ -74,15 +78,31 @@
         toggle.setAttribute("aria-label", "Close menu");
         nav.classList.add("is-open");
         document.body.classList.add("nav-open");
+        var first = nav.querySelector("a[href]");
+        if (first) first.focus();
       }
     });
     nav.addEventListener("click", function (e) {
       if (e.target.closest("a")) closeNav();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+      if (!nav.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
         closeNav();
         toggle.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var items = navFocusables().filter(Boolean);
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
     window.matchMedia("(min-width: 1080px)").addEventListener("change", closeNav);

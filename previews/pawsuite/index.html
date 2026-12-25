@@ -18,9 +18,14 @@
 
 @font-face{font-family:"Nunito";src:url(assets/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"Fredoka";src:url(assets/Fredoka.ttf) format("truetype");font-weight:300 700;font-display:swap}
-:root{--teal:#0F766E;--teal-d:#0A524D;--teal-l:#D9F0EA;--coral:#FF7A59;--coral-d:#E85F3C;--coral-l:#FFE7DF;--sun:#FFC857;--sun-l:#FFF2CF;--ink:#14282B;--mute:#6B7C7F;--line:#E8E1D3;--cream:#FBF6EE;--card:#fff;--navy:#1E3A5F;--navy-l:#DDE7F4;--green:#2BA66A;--blue:#3B82C4;
+:root{--teal:#0F766E;--teal-d:#0A524D;--teal-l:#D9F0EA;--coral:#FF7A59;--coral-d:#E85F3C;--coral-l:#FFE7DF;--sun:#FFC857;--sun-l:#FFF2CF;--ink:#14282B;--mute:#4b5c5e;--line:#E8E1D3;--cream:#FBF6EE;--card:#fff;--navy:#1E3A5F;--navy-l:#DDE7F4;--green:#2BA66A;--blue:#3B82C4;
 --acc:var(--teal);--acc-d:var(--teal-d);--acc-l:var(--teal-l);--r:20px;--disp:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-48px;z-index:200;background:#14282B;color:#fff;padding:10px 14px;border-radius:8px;font-weight:800;text-decoration:none}
+.skip:focus,.skip:focus-visible{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html,body{overflow-x:hidden}
 body{font-family:"Nunito",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 15% -10%,#CFEDE6 0%,transparent 60%),radial-gradient(900px 600px at 100% 110%,#FFE3D8 0%,transparent 60%),#F3EEE3;min-height:100vh;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
@@ -115,7 +120,7 @@ h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.005em
 .stickybar .tot{font-family:var(--disp);font-size:24px;font-weight:600;line-height:1}
 .stickybar .tot small{display:block;font-family:"Nunito";font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 8px 22px;background:#fff;border-top:1px solid var(--line);position:relative;z-index:20}
-.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#8a9a9c;padding:4px 0;position:relative}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;color:#5c6e70;padding:4px 0;position:relative;min-height:44px}
 .tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{color:var(--acc)}
 .tab.on::before{content:"";position:absolute;top:-9px;width:26px;height:3px;border-radius:3px;background:var(--acc)}
@@ -261,13 +266,15 @@ h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.005em
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sr-only"><h1>Pawsuite concept demo</h1></header>
 <div class="stage">
- <aside class="panel left">
+ <aside class="panel left" aria-label="Demo controls">
   <div class="brandrow"><img src="assets/logo.svg" alt="Pawsuite logo"><div><b>Pawsuite</b><small>Concept demo · sample data</small></div></div>
   <p>Dog walks inside your own apartment complex. Residents book walkers already approved by their building; walkers stack walks one building at a time.</p>
-  <h3>Switch side</h3>
+  <h2>Switch side</h2>
   <div class="seg full" style="background:#EFE8DA"><button data-act="jump" data-v="resident:home" data-sc="resident">Resident</button><button data-act="jump" data-v="walker:jobs" data-sc="walker">Walker</button></div>
-  <h3>Jump to screen</h3>
+  <h2>Jump to screen</h2>
   <div class="jump">
    <button data-act="jump" data-v="welcome">Choose side</button><button data-act="jump" data-v="resident:home">Resident home</button>
    <button data-act="jump" data-v="resident:book">Book a walk</button><button data-act="jump" data-v="resident:live">Live walk</button>
@@ -275,7 +282,7 @@ h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.005em
    <button data-act="jump" data-v="walker:schedule">Route</button><button data-act="jump" data-v="walker:earn">Earnings</button>
    <button data-act="jump" data-v="walker:profile">Walker profile</button>
   </div>
-  <h3>Trigger a push</h3>
+  <h2>Trigger a push</h2>
   <div class="pushbtns">
    <button data-act="push" data-v="walk">🐾 “Max is on his walk”</button>
    <button data-act="push" data-v="done">📸 Walk complete + photos</button>
@@ -284,7 +291,7 @@ h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.005em
   </div>
   <button class="sbtn danger" data-act="reset">↻ Reset demo</button>
  </aside>
- <main class="phone-wrap">
+ <main class="phone-wrap" id="main" tabindex="-1">
   <div class="phone" id="phone" data-role="">
    <div class="island"></div>
    <div class="screen">
@@ -296,7 +303,7 @@ h2{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.005em
    </div>
   </div>
  </main>
- <aside class="panel right">
+ <aside class="panel right" aria-label="Property manager notes">
   <span class="tagc">For property managers</span>
   <h2 style="margin-top:12px;font-size:22px">Make pet care a building amenity</h2>
   <ul class="pm-list">
@@ -416,7 +423,7 @@ const stars=r=>'★ '+r.toFixed(1);
 /* ---------- Welcome ---------- */
 function vWelcome(){return '<div class="welcome">'+
  '<div class="brandrow"><img src="assets/logo.svg" alt="Pawsuite logo"><div><b>Pawsuite</b><small>Dog walks for apartment living</small></div></div>'+
- '<div class="big">Walks that come <em>to your door.</em></div>'+
+ '<h2 class="big">Walks that come <em>to your door.</em></h2>'+
  '<div class="sub" style="font-size:15px">Verified walkers who already know your building, keys and elevator included.</div>'+
  '<div class="dogrow">'+['max','luna','biscuit','koda','waffles'].map(n=>'<img src="'+IMG(n)+'" alt="">').join('')+'</div>'+
  '<div class="kicker" style="margin-top:14px">Choose your side</div>'+
@@ -428,7 +435,7 @@ function vWelcome(){return '<div class="welcome">'+
 function dogCard(d){return '<div class="card"><div class="row"><img class="av lg" src="'+IMG(d.id)+'" alt="'+d.name+'"><div class="grow"><div class="t1" style="font-size:19px;font-family:var(--disp)">'+d.name+'</div><div class="t2">'+d.breed+' · '+d.size+'</div><div class="t2">'+d.age+' old</div></div></div><div class="chips">'+d.notes.map(n=>'<span class="chip">'+n+'</span>').join('')+'</div></div>'}
 function vHome(){const c=cx(),u=S.upcoming[0];
  return '<div class="pad"><div class="kicker">Good evening, Jordan 👋</div>'+
- '<button class="row" data-act="sheet" data-v="complex" style="margin-top:2px"><h1>'+c.name+'</h1><span style="font-size:22px;color:var(--teal);margin-left:2px">⌄</span></button>'+
+ '<button class="row" data-act="sheet" data-v="complex" style="margin-top:2px"><h2>'+c.name+'</h2><span style="font-size:22px;color:var(--teal);margin-left:2px">⌄</span></button>'+
  '<div class="chips" style="margin-top:6px"><span class="pill">📍 '+c.unit+'</span><span class="pill green">✓ Partner community</span></div>'+
  (!S.walkDone?'<div class="hero" style="margin-top:14px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase"><span class="pulse"></span>Walk in progress</div><div class="row" style="margin-top:8px"><img class="av" src="'+IMG('max')+'" alt="Max"><div class="grow"><div style="font-family:var(--disp);font-size:20px;font-weight:600">Max is on his walk 🐾</div><div class="t2">with Marcus T. · '+Math.round(S.p*30)+' min in</div></div></div><button class="btn block" style="margin-top:12px" data-act="tab" data-v="live">Track live</button></div>'
   :'<div class="card" style="margin-top:14px;background:var(--teal-l)"><div class="row"><div style="font-size:28px">🏠</div><div class="grow"><div class="t1">Max is home safe</div><div class="t2">Report card and photos are ready.</div></div><button class="btn sm" data-act="tab" data-v="activity">View</button></div></div>')+
@@ -439,7 +446,7 @@ function vHome(){const c=cx(),u=S.upcoming[0];
  foot()+'</div>'}
 
 function vBook(){const b=S.book,c=cx(),w=curWalker(),t=bookTotal(),off=SLOT_OFF[b.day]||[];
- return '<div class="pad" style="padding-bottom:0"><div class="kicker">Book a walk</div><h1>Who’s walking?</h1><div class="sub">Walkers shown are verified at <b>'+c.name+'</b>.</div>'+
+ return '<div class="pad" style="padding-bottom:0"><div class="kicker">Book a walk</div><h2>Who’s walking?</h2><div class="sub">Walkers shown are verified at <b>'+c.name+'</b>.</div>'+
  '<div class="sec"><h2>Dog</h2><div class="grid3" style="grid-template-columns:1fr 1fr;margin-top:8px">'+Object.values(DOGS).map(d=>'<button class="pick '+(b.dogs.includes(d.id)?'on':'')+'" data-act="dog" data-v="'+d.id+'" style="margin:0"><img class="av sm" src="'+IMG(d.id)+'" alt=""><div class="grow"><div class="t1">'+d.name+'</div><div class="t2">'+d.size.split(' · ')[0]+'</div></div><div class="chk"></div></button>').join('')+'</div>'+(b.dogs.length>1?'<div class="t2" style="margin-top:6px">Second dog on the same walk: +$6</div>':'')+'</div>'+
  '<div class="sec"><h2>Length</h2><div class="grid4" style="margin-top:8px">'+LENS.map(l=>'<button class="opt '+(b.len===l[0]?'on':'')+'" data-act="len" data-v="'+l[0]+'"><b style="font-size:19px;font-family:var(--disp)">'+l[1]+'</b><small>min · '+money(wPrice(w,l[0]))+'</small></button>').join('')+'</div></div>'+
  '<div class="sec"><h2>Date &amp; time</h2><div class="days" style="margin-top:8px">'+DAYS.map((d,i)=>'<button class="opt '+(b.day===i?'on':'')+'" data-act="day" data-v="'+i+'"><small>'+d.lab+'</small><b>'+d.num+'</b></button>').join('')+'</div><div class="grid3" style="margin-top:8px">'+SLOTS.map(s=>'<button class="opt '+(b.time===s?'on':'')+' '+(off.includes(s)?'dis':'')+'" data-act="time" data-v="'+s+'">'+s+'</button>').join('')+'</div></div>'+
@@ -466,7 +473,7 @@ function statusHTML(){const p=S.p,t=f=>fmtMin(WALK_START+Math.round(f*30));
  return '<ul class="tl">'+rows.map((r,i)=>{const dn=i===1?p>=1:p>=r[3];const ac=i===1&&p>=.02&&p<1;return '<li class="'+(dn?'done':ac?'act':'')+'"><div class="d">'+(dn?'✓':r[0])+'</div><div>'+r[1]+'<small>'+(dn||ac?r[2]:'Up next')+'</small></div></li>'}).join('')+'</ul>'}
 function chatHTML(){return '<div class="chat">'+S.chat.map(m=>'<div class="msg '+m.f+'">'+esc(m.t)+'</div>').join('')+'</div>'}
 function vLive(){const done=S.p>=1;
- return '<div class="pad"><div class="kicker">'+(done?'Walk complete':'Live walk')+'</div><h1>'+(done?'Max is home 🏠':'Max is out with Marcus')+'</h1><div class="sub">'+(done?'Dropped off and door locked. Report card is ready.':'Started 5:32 PM · 30 min · The Heights Lofts')+'</div>'+
+ return '<div class="pad"><div class="kicker">'+(done?'Walk complete':'Live walk')+'</div><h2>'+(done?'Max is home 🏠':'Max is out with Marcus')+'</h2><div class="sub">'+(done?'Dropped off and door locked. Report card is ready.':'Started 5:32 PM · 30 min · The Heights Lofts')+'</div>'+
  '<div class="sec" style="margin-top:14px" id="mapWrap">'+mapHTML()+'</div>'+
  '<div class="row" style="margin-top:10px;gap:8px"><button class="btn sm grow" data-act="play" id="playBtn">'+(S.playing?'⏸ Pause demo':done?'↺ Replay walk':'▶ Play demo walk')+'</button><button class="btn ghost sm" data-act="toast" data-v="Calling Marcus T. (concept)">📞 Call</button></div>'+
  '<div class="sec"><div class="card" id="statusWrap">'+statusHTML()+'</div></div>'+
@@ -477,20 +484,20 @@ function photoHTML(){return S.p>=.45?'<div class="sechead"><h2>Photo update</h2>
 function vActivity(){const seg='<div class="seg full" style="margin-top:12px"><button class="'+(S.actSeg==='walks'?'on':'')+'" data-act="aseg" data-v="walks">Walks</button><button class="'+(S.actSeg==='pay'?'on':'')+'" data-act="aseg" data-v="pay">Payments</button></div>';let body='';
  if(S.actSeg==='walks'){body='<div class="sec"><h2>Upcoming</h2><div style="margin-top:8px">'+S.upcoming.map(u=>'<div class="card"><div class="row"><img class="av sm" src="'+IMG(u.dogs[0])+'" alt=""><div class="grow"><div class="t1">'+u.when+'</div><div class="t2">'+u.dogs.map(d=>DOGS[d].name).join(' & ')+' · '+u.len+' min · '+u.walker+'</div></div><span class="pill green">Confirmed</span></div></div>').join('')+'</div></div><div class="sec"><h2>Past walks</h2><div style="margin-top:8px">'+S.past.map((w,i)=>'<button class="card row" style="width:100%" data-act="sheet" data-v="report" data-a="p'+i+'"><img class="av sm" src="'+IMG(w.dog)+'" alt=""><div class="grow"><div class="t1">'+w.dogName+' · '+w.len+' min</div><div class="t2">'+w.when+' · '+w.walker+'</div></div><div style="text-align:right"><div class="t1">'+money(w.price)+'</div><div class="t2" style="color:var(--teal);font-weight:800">'+(w.tip?'Tipped '+money(w.tip):'Report ›')+'</div></div></button>').join('')+'</div></div>'}
  else{body='<div class="card sec row"><div class="vic" style="background:var(--navy-l);color:var(--navy)">💳</div><div class="grow"><div class="t1">Visa •• 4821</div><div class="t2">Default payment · charged after each walk</div></div><a class="link" data-act="toast" data-v="Payment methods (concept)">Edit</a></div><div class="card perk"><div class="t1">🎁 Partner perk active</div><div class="t2" style="color:#7a5a10">Service fees waived at '+cx().name+'. You’ve saved $4.50 so far.</div></div><div class="sec"><h2>Receipts</h2><div class="card" style="margin-top:8px;padding:4px 14px">'+S.pay.map(r=>'<div class="vrow"><div class="grow"><div class="t1" style="font-size:14px">'+r.t+'</div><div class="t2">'+r.d+'</div></div><div class="t1">'+money(r.a)+'</div></div>').join('')+'</div></div>'}
- return '<div class="pad"><div class="kicker">Account</div><h1>Activity</h1>'+seg+body+foot()+'</div>'}
+ return '<div class="pad"><div class="kicker">Account</div><h2>Activity</h2>'+seg+body+foot()+'</div>'}
 
 /* ---------- Walker ---------- */
 function groupJobs(){const open=S.jobs.filter(j=>S.serve[j.cx]);return COMPLEXES.map(c=>({c,jobs:open.filter(j=>j.cx===c.id)})).filter(g=>g.jobs.length)}
 function selInfo(){const j=S.jobs.filter(x=>S.sel.includes(x.id));const pay=j.reduce((s,x)=>s+x.pay,0),bonus=Math.max(0,j.length-1)*3;return {j,pay,bonus,n:j.length}}
-function jobCard(j){const on=S.sel.includes(j.id);return '<div class="job '+(on?'on':'')+'" data-act="jsel" data-id="'+j.id+'" role="button"><div class="chk"></div><img class="av sm" src="'+IMG(j.av)+'" alt=""><div class="grow"><div class="t1">'+j.dog+' <span class="t2" style="display:inline">· '+j.size+'</span></div><div class="t2">'+j.unit+' · '+(j.day||'')+j.when+' · '+j.len+'m</div>'+(j.direct?'<span class="pill coral" style="margin-top:4px">⭐ Requested you</span>':'<div class="t2">'+j.note+'</div>')+'</div><div class="pay">'+money(j.pay)+'<small>'+j.dist+'</small><button class="btn sm" style="margin-top:4px;padding:6px 11px" data-act="accept" data-id="'+j.id+'">Accept</button></div></div>'}
+function jobCard(j){const on=S.sel.includes(j.id);return '<div class="job '+(on?'on':'')+'" data-act="jsel" data-id="'+j.id+'" role="button" tabindex="0" aria-pressed="'+(on?'true':'false')+'"><div class="chk"></div><img class="av sm" src="'+IMG(j.av)+'" alt=""><div class="grow"><div class="t1">'+j.dog+' <span class="t2" style="display:inline">· '+j.size+'</span></div><div class="t2">'+j.unit+' · '+(j.day||'')+j.when+' · '+j.len+'m</div>'+(j.direct?'<span class="pill coral" style="margin-top:4px">⭐ Requested you</span>':'<div class="t2">'+j.note+'</div>')+'</div><div class="pay">'+money(j.pay)+'<small>'+j.dist+'</small><button class="btn sm" style="margin-top:4px;padding:6px 11px" data-act="accept" data-id="'+j.id+'">Accept</button></div></div>'}
 function vJobs(){const g=groupJobs(),n=g.reduce((s,x)=>s+x.jobs.length,0);const si=selInfo();
- return '<div class="pad" style="padding-bottom:0"><div class="kicker">Hi Marcus · '+stars(4.9)+'</div><h1>Open walks</h1><div class="sub">'+n+' requests in '+g.length+' communities near you</div>'+
+ return '<div class="pad" style="padding-bottom:0"><div class="kicker">Hi Marcus · '+stars(4.9)+'</div><h2>Open walks</h2><div class="sub">'+n+' requests in '+g.length+' communities near you</div>'+
  '<div class="tip-banner"><b>🏢 Stack walks, skip the commute</b><span>Tap 2+ dogs in the same building to batch them. You earn a stack bonus and stay under one roof.</span></div>'+
  g.map(x=>{const bl=[...new Set(x.jobs.map(j=>j.bldg))];return '<div class="grp"><div class="grphead"><div><h2>'+x.c.name+'</h2><div class="t2">'+x.jobs[0].dist+' away · '+x.jobs.length+' open</div></div><span class="pill green">✓ Access approved</span></div>'+bl.map(b=>{const js=x.jobs.filter(j=>j.bldg===b);return '<div class="bhead"><span>'+b+'</span><span>'+js.length+' walk'+(js.length>1?'s':'')+(js.length>1?' · stackable':'')+'</span></div>'+js.map(jobCard).join('')}).join('')+'</div>'}).join('')+
  (n===0?'<div class="card" style="margin-top:16px;text-align:center"><div style="font-size:30px">🎉</div><div class="t1">You’re all caught up</div><div class="t2">New walks will appear here. Try “New job” push on the left.</div></div>':'')+foot()+'</div>'+
  (si.n?'<div class="batchbar"><div class="grow"><b>'+(si.n>1?'Batch · '+si.n+' walks':'1 walk selected')+'</b><small>'+si.j[0].bldg+' · '+money(si.pay)+(si.bonus?' + '+money(si.bonus)+' stack bonus':'')+(si.n>1?' · saves ~'+(si.n-1)*6+' min':'')+'</small></div><button class="btn" data-act="acceptSel">'+(si.n>1?'Accept all':'Accept')+'</button></div>':'')}
 function vSched(){const s=[...S.sched].sort((a,b)=>toMin(a.when)-toMin(b.when));const left=s.filter(x=>x.status!=='done');const earn=left.reduce((a,x)=>a+x.pay,0);
- let h='<div class="pad"><div class="kicker">Today · '+s.length+' stops</div><h1>Your route</h1><div class="sub">'+(left.length?left.length+' to go · '+money(earn)+' still to earn':'All done for now — nice work! 🎉')+'</div><div class="sec">';
+ let h='<div class="pad"><div class="kicker">Today · '+s.length+' stops</div><h2>Your route</h2><div class="sub">'+(left.length?left.length+' to go · '+money(earn)+' still to earn':'All done for now — nice work! 🎉')+'</div><div class="sec">';
  s.forEach((x,i)=>{const prev=s[i-1];if(prev){h+='<div class="travel">'+(prev.bldg===x.bldg&&prev.cx===x.cx?'Same building · 2 min':prev.cx===x.cx?'Across the courtyard · 4 min':'Drive · 8 min')+'</div>'}
   h+='<div class="stop"><div class="tm">'+x.when.replace(' ','<br>')+'</div><div class="card" style="margin:0"><div class="row"><img class="av sm" src="'+IMG(x.av)+'" alt=""><div class="grow"><div class="t1">'+x.dog+' · '+x.len+' min</div><div class="t2">'+cxById(x.cx).name+' · '+x.unit+'</div></div><div class="t1">'+money(x.pay)+'</div></div><div class="chips" style="margin-top:8px"><span class="chip">🔑 '+x.access+'</span>'+(x.status==='done'?'<span class="chip" style="background:#DDF3E6">✓ '+x.ci+' – '+x.co+'</span>':x.status==='active'?'<span class="chip" style="background:var(--coral-l)">● In progress since '+x.ci+'</span>':'')+'</div>'+
   (x.status==='pending'?'<button class="btn block" style="margin-top:10px" data-act="checkin" data-id="'+x.id+'">Check in at door</button>':x.status==='active'?'<div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" data-act="photo">📸 Photo</button><button class="btn grow" data-act="checkout" data-id="'+x.id+'">Check out</button></div>':'')+'</div></div>'});
@@ -500,7 +507,7 @@ function todayEarn(){return S.sched.filter(x=>x.status==='done').reduce((a,x)=>a
 function weekTotal(){return S.week.reduce((a,b)=>a+b,0)+todayEarn()+S.tips.filter(t=>t.when!=='Today').reduce((a,t)=>a+t.a,0)}
 function chartSVG(){const v=S.week.concat([todayEarn()]);const mx=Math.max(100,...v)*1.15;let s='<svg viewBox="0 0 330 160" role="img" aria-label="Weekly earnings chart">';
  [0,.5,1].forEach(f=>s+='<line x1="8" x2="322" y1="'+(128-f*100)+'" y2="'+(128-f*100)+'" stroke="#EFE9DB" stroke-width="1"/>');
- v.forEach((a,i)=>{const h=a/mx*100,x=14+i*44,t=i===6;s+='<rect x="'+x+'" y="'+(128-h)+'" width="30" height="'+Math.max(h,2)+'" rx="9" fill="'+(t?'#FF7A59':'#1E3A5F')+'" opacity="'+(t?1:.88)+'"/><text x="'+(x+15)+'" y="'+(122-h)+'" font-size="10.5" font-weight="800" text-anchor="middle" fill="#14282B">$'+Math.round(a)+'</text><text x="'+(x+15)+'" y="147" font-size="11" font-weight="800" text-anchor="middle" fill="'+(t?'#E85F3C':'#6B7C7F')+'">'+(t?'Today':DAYN[i])+'</text>'});
+ v.forEach((a,i)=>{const h=a/mx*100,x=14+i*44,t=i===6;s+='<rect x="'+x+'" y="'+(128-h)+'" width="30" height="'+Math.max(h,2)+'" rx="9" fill="'+(t?'#FF7A59':'#1E3A5F')+'" opacity="'+(t?1:.88)+'"/><text x="'+(x+15)+'" y="'+(122-h)+'" font-size="10.5" font-weight="800" text-anchor="middle" fill="#14282B">$'+Math.round(a)+'</text><text x="'+(x+15)+'" y="147" font-size="11" font-weight="800" text-anchor="middle" fill="'+(t?'#9A3412':'#4b5c5e')+'">'+(t?'Today':DAYN[i])+'</text>'});
  return s+'</svg>'}
 function vEarn(){const wk=weekTotal();const walks=24+S.sched.filter(x=>x.status==='done').length;
  return '<div class="pad"><div class="kicker">This week · Dec 7 – 13</div><div class="bigmoney" style="margin-top:4px">'+money(wk)+'</div><div class="sub">'+walks+' walks · avg '+money(wk/walks)+' per walk</div>'+
@@ -510,7 +517,7 @@ function vEarn(){const wk=weekTotal();const walks=24+S.sched.filter(x=>x.status=
  '<div class="sec"><h2>Recent tips 💛</h2><div class="card" style="margin-top:8px;padding:4px 14px">'+S.tips.map(t=>'<div class="vrow"><div class="vic" style="background:var(--sun-l)">💛</div><div class="grow"><div class="t1" style="font-size:14px">'+t.who+'</div><div class="t2">'+t.dog+' · '+t.when+'</div></div><div class="t1">+'+money(t.a)+'</div></div>').join('')+'</div></div>'+
  '<div class="sec"><h2>Payouts</h2><div class="card" style="margin-top:8px;padding:4px 14px">'+S.payouts.map(p=>'<div class="vrow"><div class="grow"><div class="t1" style="font-size:14px">'+p.d+'</div><div class="t2">'+p.k+' deposit</div></div><div class="t1">'+money(p.a)+'</div><span class="pill green">Paid</span></div>').join('')+'</div></div>'+foot()+'</div>'}
 function vProfile(){const ver=[['Background check','Cleared · Oct 2026'],['ID & selfie match','Verified · Pawsuite Trust'],['Liability insurance','$1M · partner-backed'],['Pet first-aid certified','Valid through Aug 2027']];
- return '<div class="pad"><div class="row" style="gap:14px"><div class="ini lg" style="background:'+ME.color+'">MT</div><div class="grow"><h1 style="font-size:25px">Marcus T.</h1><div class="t2">Lives at The Heights Lofts · Bldg A</div><div class="chips" style="margin-top:6px"><span class="pill sun">★ 4.9 · 312 walks</span><span class="pill green">Top walker</span></div></div></div>'+
+ return '<div class="pad"><div class="row" style="gap:14px"><div class="ini lg" style="background:'+ME.color+'">MT</div><div class="grow"><h2 style="font-size:25px">Marcus T.</h2><div class="t2">Lives at The Heights Lofts · Bldg A</div><div class="chips" style="margin-top:6px"><span class="pill sun">★ 4.9 · 312 walks</span><span class="pill green">Top walker</span></div></div></div>'+
  '<div class="sec"><div class="sechead"><h2>Verification</h2><span class="pill green">All clear</span></div><div class="card" style="padding:4px 14px">'+ver.map(v=>'<div class="vrow"><div class="vic">✓</div><div class="grow"><div class="t1" style="font-size:14px">'+v[0]+'</div><div class="t2">'+v[1]+'</div></div></div>').join('')+'</div></div>'+
  '<div class="sec"><div class="sechead"><h2>Communities you serve</h2></div><div class="card" style="padding:4px 14px">'+COMPLEXES.map(c=>'<div class="vrow"><div class="vic">🔐</div><div class="grow"><div class="t1" style="font-size:14px">'+c.name+'</div><div class="t2">Access approved by property manager</div></div><button class="sw '+(S.serve[c.id]?'on':'')+'" data-act="serve" data-v="'+c.id+'" aria-label="Serve '+c.name+'"></button></div>').join('')+
  '<div class="vrow"><div class="vic pend">⏳</div><div class="grow"><div class="t1" style="font-size:14px">Memorial Row Flats</div><div class="t2">'+(S.reqAccess?'Pending manager review':'Not yet approved')+'</div></div>'+(S.reqAccess?'<span class="pill sun">Pending</span>':'<button class="btn ghost sm" data-act="reqAccess">Request</button>')+'</div></div></div>'+
@@ -524,10 +531,11 @@ function sheetHTML(){const sh=S.sheet;if(!sh)return '';let b='';
   '<div class="sumrow"><span>Dog'+(bk.dogs.length>1?'s':'')+'</span><span>'+bk.dogs.map(x=>DOGS[x].name).join(' & ')+'</span></div><div class="sumrow"><span>Where</span><span>'+cx().name+'</span></div><div class="sumrow"><span>When</span><span>'+d.full+' · '+bk.time+'</span></div><div class="sumrow"><span>Walker</span><span>'+w.name+' ('+stars(w.rating)+')</span></div>'+
   '<div class="sumrow"><span>'+bk.len+'-min walk</span><span>'+money(t.walk)+'</span></div>'+(t.extra?'<div class="sumrow"><span>Second dog</span><span>'+money(t.extra)+'</span></div>':'')+bk.addons.map(id=>{const a=ADDONS.find(x=>x.id===id);return '<div class="sumrow"><span>'+a.name+'</span><span>'+money(a.price)+'</span></div>'}).join('')+
   '<div class="sumrow"><span>Service fee <span class="pill sun">Partner perk</span></span><span><s>$1.50</s>$0</span></div></div><div class="total"><span>Total</span><span>'+money(t.total)+'</span></div><div class="t2">Visa •• 4821 · charged after the walk · 🔑 '+ACCESS[S.access].name+'</div><button class="btn block" style="margin-top:14px" data-act="confirm">Confirm booking</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Back</button>'}
- if(sh.n==='done'){const bk=sh.a;b='<div style="text-align:center"><div class="okcircle">✓</div><h1 style="font-size:26px">You’re booked!</h1><div class="sub" style="margin:6px 8px 14px">'+bk.walker+' will pick up '+bk.dogs+' · '+bk.when+'. We’ll send a push when the walk starts.</div><div class="card" style="text-align:left"><div class="row"><img class="av sm" src="'+IMG(bk.av)+'" alt=""><div class="grow"><div class="t1">'+bk.when+'</div><div class="t2">'+bk.len+' min · '+bk.cx+'</div></div><span class="pill green">Confirmed</span></div></div><button class="btn block" style="margin-top:14px" data-act="gohome">View on Home</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Done</button></div>'}
- if(sh.n==='report'){const i=+sh.a.slice(1),w=S.past[i];if(!w){return ''}b='<div class="row"><img class="av lg" src="'+IMG(w.dog)+'" alt=""><div class="grow"><div class="kicker">Report card</div><h1 style="font-size:24px">'+w.dogName+'’s walk</h1><div class="t2">'+w.when+' · '+w.walker+'</div></div></div><div class="stats"><div class="card"><b>'+w.dist+'</b><small>Distance</small></div><div class="card"><b>'+w.len+'m</b><small>Duration</small></div><div class="card"><b style="font-size:17px;padding-top:3px">'+w.potty+'</b><small>Potty</small></div></div><div class="chips"><span class="chip">😄 '+w.mood+'</span><span class="chip">💧 Water offered</span><span class="chip">🔒 Door locked</span></div><div class="accessnote">“'+esc(w.note)+'”</div><div class="photo" style="margin-top:10px"><img src="assets/photo-walk.svg" alt="Walk photo"></div>'+
+ if(sh.n==='done'){const bk=sh.a;b='<div style="text-align:center"><div class="okcircle">✓</div><h2 id="sheetTitle" style="font-size:26px">You’re booked!</h2><div class="sub" style="margin:6px 8px 14px">'+bk.walker+' will pick up '+bk.dogs+' · '+bk.when+'. We’ll send a push when the walk starts.</div><div class="card" style="text-align:left"><div class="row"><img class="av sm" src="'+IMG(bk.av)+'" alt=""><div class="grow"><div class="t1">'+bk.when+'</div><div class="t2">'+bk.len+' min · '+bk.cx+'</div></div><span class="pill green">Confirmed</span></div></div><button class="btn block" style="margin-top:14px" data-act="gohome">View on Home</button><button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Done</button></div>'}
+ if(sh.n==='report'){const i=+sh.a.slice(1),w=S.past[i];if(!w){return ''}b='<div class="row"><img class="av lg" src="'+IMG(w.dog)+'" alt=""><div class="grow"><div class="kicker">Report card</div><h2 id="sheetTitle" style="font-size:24px">'+w.dogName+'’s walk</h2><div class="t2">'+w.when+' · '+w.walker+'</div></div></div><div class="stats"><div class="card"><b>'+w.dist+'</b><small>Distance</small></div><div class="card"><b>'+w.len+'m</b><small>Duration</small></div><div class="card"><b style="font-size:17px;padding-top:3px">'+w.potty+'</b><small>Potty</small></div></div><div class="chips"><span class="chip">😄 '+w.mood+'</span><span class="chip">💧 Water offered</span><span class="chip">🔒 Door locked</span></div><div class="accessnote">“'+esc(w.note)+'”</div><div class="photo" style="margin-top:10px"><img src="assets/photo-walk.svg" alt="Walk photo"></div>'+
   (w.tip?'<div class="card" style="margin-top:12px;text-align:center;background:var(--sun-l)"><div class="t1">💛 You tipped '+w.walker+' '+money(w.tip)+'</div></div>':'<div class="t1" style="margin-top:14px">Say thanks with a tip</div><div class="grid4" style="margin-top:8px">'+[3,5,8,12].map(a=>'<button class="opt '+(S.tipSel===a?'on':'')+'" data-act="tipsel" data-v="'+a+'">$'+a+'</button>').join('')+'</div><button class="btn coral block" style="margin-top:12px" data-act="tip" data-a="'+sh.a+'">Send $'+S.tipSel+' tip</button>')+'<button class="btn ghost block" style="margin-top:8px" data-act="closesheet">Close</button>'}
- return '<div class="backdrop" data-act="closesheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>'+b+'</div>'}
+ if(sh.n==='complex'||sh.n==='access'||sh.n==='review'){b=b.replace('<h2>','<h2 id="sheetTitle">')}
+ return '<div class="backdrop" data-act="closesheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"><div class="grab" aria-hidden="true"></div>'+b+'</div>'}
 
 /* ---------- Render ---------- */
 function render(){const sc=$('#content');if(sc&&S._key)scrollPos[S._key]=sc.scrollTop;
@@ -611,7 +619,7 @@ const A={
 function sendChat(t){S.chat.push({f:'r',t});const w=$('#chatWrap');if(w)w.innerHTML=chatHTML();const i=$('#chatIn');if(i)i.value='';
  clearTimeout(replyT);replyT=setTimeout(()=>{S.chat.push({f:'w',t:/pull/i.test(t)?'Just a little at the squirrels 😂':/treat/i.test(t)?'Got it, treat after the walk 🦴':'Got it 👍'});const w2=$('#chatWrap');if(w2){w2.innerHTML=chatHTML();const c=$('#content');c.scrollTop=c.scrollTop}},900)}
 document.addEventListener('click',ev=>{const el=ev.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){ev.preventDefault();f(el)}});
-document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='chatIn'){ev.preventDefault();A.send()}if(ev.key==='Escape'&&S.sheet){A.closesheet()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='chatIn'){ev.preventDefault();A.send()}if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.job[role="button"]')){ev.preventDefault();A.jsel(ev.target)}if(ev.key==='Escape'&&S.sheet){A.closesheet()}});
 render();
 
 </script>
