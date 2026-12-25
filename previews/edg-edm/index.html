@@ -15,11 +15,16 @@
 html,body{height:100%;overflow-x:hidden}
 body{background:radial-gradient(1200px 700px at 50% 0%,#232323 0%,#121212 60%,#0b0b0b 100%);color:#eee;font-family:'Libre Franklin',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #e0a43a;outline-offset:2px}
+.skip{position:absolute;left:12px;top:-48px;z-index:200;background:#e0a43a;color:#1b1206;padding:10px 14px;border-radius:8px;font-weight:800;text-decoration:none}
+.skip:focus,.skip:focus-visible{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .stage{min-height:100vh;display:grid;grid-template-columns:minmax(220px,300px) auto minmax(220px,300px);gap:40px;align-items:center;justify-content:center;padding:24px 28px}
 .panel{display:flex;flex-direction:column;gap:18px}
 .panel h1{font-family:Anton,sans-serif;font-weight:400;font-size:30px;letter-spacing:.02em;line-height:1.05;color:#f6ead6}
 .panel .sub{font-size:12.5px;line-height:1.5;color:#a7a39b}
-.panel h3{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8d897f;font-weight:700;margin-bottom:8px}
+.panel h2,.panel h3{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8d897f;font-weight:700;margin-bottom:8px}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px}
 .pbtn{padding:9px 13px;border-radius:999px;border:1px solid #3a3a3a;background:#1b1b1b;font-size:12.5px;font-weight:600;color:#ddd;transition:.15s}
 .pbtn:hover{border-color:#e0a43a;color:#fff}
@@ -28,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .legend b{color:#e8e2d6}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .dot.live{background:#58c27d}.dot.concept{background:#e0a43a}
-.note{font-size:11px;color:#77736b;line-height:1.5}
+.note{font-size:11px;color:#9a968c;line-height:1.5}
 
 /* phone */
 .phone-wrap{display:flex;justify-content:center;align-items:center}
@@ -101,14 +106,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hscroll{display:flex;gap:12px;overflow-x:auto;padding:0 16px 6px;margin:0;scroll-snap-type:x proximity;scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
 .card{position:relative;flex:0 0 150px;scroll-snap-align:start;text-align:left}
+.card .imwrap{position:relative}
 .card .im{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
 .card .im img,.card .im svg.tee{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .add{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.card .add{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .card .add svg{width:16px;height:16px;stroke:var(--onaccent);stroke-width:2.6;fill:none;stroke-linecap:round}
 .badge{position:absolute;left:8px;top:8px;font-size:8.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(10,10,10,.72);color:#fff;backdrop-filter:blur(4px);display:flex;align-items:center;gap:5px}
 .badge i{width:6px;height:6px;border-radius:50%;background:#58c27d}
 .badge.concept i{background:var(--accent)}
-.card h4{font-size:13px;font-weight:700;line-height:1.25;margin:8px 0 2px;min-height:32px}
+.card h3,.card h4{font-size:13px;font-weight:700;line-height:1.25;margin:8px 0 2px;min-height:32px}
+.sheet[hidden]{display:none}
 .card .pr{font-size:12.5px;font-weight:800;color:var(--accent)}
 .card .pr small{font-weight:500;color:var(--muted);font-size:11px}
 
@@ -300,16 +307,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:480px){.stage{padding:0;display:block}.phone-wrap{display:block}#phone{width:100vw;height:100vh;padding:0;border-radius:0;box-shadow:none;background:none}#phone::before,#phone::after,.island,.statusbar,.homebar{display:none}.screen{width:100%;height:100%;border-radius:0}.top{padding-top:14px}.phone-scale{transform:none!important;height:100vh!important}}
 </style></head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="stage">
-  <aside class="panel" id="left">
-    <div><h1>EVERYDOPE<br>GIRL × MAN</h1><p class="sub" style="margin-top:8px">Interactive app concept — one app, two sides. Tap around the phone, or use these controls.</p></div>
-    <div><h3>Opening</h3><div class="pbtns"><button class="pbtn" data-chooser>Start / Choose your side</button></div></div>
-    <div><h3>Side</h3><div class="pbtns"><button class="pbtn" data-side="edg">Every Dope Girl</button><button class="pbtn" data-side="edm">Every Dope Man</button></div></div>
-    <div><h3>Jump to screen</h3><div class="pbtns"><button class="pbtn" data-tab="home">Home</button><button class="pbtn" data-tab="shop">Shop</button><button class="pbtn" data-tab="drops">Drops</button><button class="pbtn" data-tab="bag">Bag / VIP</button><button class="pbtn" data-open="1">Product detail</button></div></div>
-    <div><h3>Live push previews</h3><div class="pbtns"><button class="pbtn" data-push="drop">VIP drop alert</button><button class="pbtn" data-push="restock">Restock ping</button><button class="pbtn" data-push="event">Event reminder</button></div></div>
-    <div><h3>Demo</h3><div class="pbtns"><button class="pbtn" id="reset">Reset demo</button></div></div>
+  <aside class="panel" id="left" aria-label="Demo controls">
+    <header><h1>EVERYDOPE<br>GIRL × MAN</h1><p class="sub" style="margin-top:8px">Interactive app concept — one app, two sides. Tap around the phone, or use these controls.</p></header>
+    <div><h2>Opening</h2><div class="pbtns"><button class="pbtn" data-chooser>Start / Choose your side</button></div></div>
+    <div><h2>Side</h2><div class="pbtns"><button class="pbtn" data-side="edg">Every Dope Girl</button><button class="pbtn" data-side="edm">Every Dope Man</button></div></div>
+    <div><h2>Jump to screen</h2><div class="pbtns"><button class="pbtn" data-tab="home">Home</button><button class="pbtn" data-tab="shop">Shop</button><button class="pbtn" data-tab="drops">Drops</button><button class="pbtn" data-tab="bag">Bag / VIP</button><button class="pbtn" data-open="1">Product detail</button></div></div>
+    <div><h2>Live push previews</h2><div class="pbtns"><button class="pbtn" data-push="drop">VIP drop alert</button><button class="pbtn" data-push="restock">Restock ping</button><button class="pbtn" data-push="event">Event reminder</button></div></div>
+    <div><h2>Demo</h2><div class="pbtns"><button class="pbtn" id="reset">Reset demo</button></div></div>
   </aside>
-  <main class="phone-wrap"><div class="phone-scale" id="scaler"><div id="phone">
+  <main class="phone-wrap" id="main" tabindex="-1"><div class="phone-scale" id="scaler"><div id="phone">
     <div class="screen">
       <div class="island"></div>
       <div class="statusbar"><span>9:41</span><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.2 0 4.2.9 5.7 2.4l1-1.1A9.6 9.6 0 0 0 8 .7 9.6 9.6 0 0 0 1.300 3.500l1 1.100A8 8 0 0 1 8 2.200zm0 3.300c1.300 0 2.500.5 3.400 1.400l1-1.100A6.400 6.400 0 0 0 8 4a6.400 6.400 0 0 0-4.400 1.800l1 1.100C5.500 6 6.700 5.500 8 5.500zM8 8.800c.6 0 1.100.2 1.500.6L8 11 6.500 9.400c.4-.4.900-.6 1.500-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3.500" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".5"/></svg></span></div>
@@ -330,7 +338,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <section class="view" id="v-bag"></section>
         </div>
         <nav class="tabbar" id="tabbar"></nav>
-        <div class="launch on" id="launch" role="dialog" aria-label="Choose your side">
+        <div class="launch on" id="launch" role="dialog" aria-modal="true" aria-label="Choose your side">
           <div class="lh">
             <div class="mark m-uni"><div class="u1">EVERYDOPE</div><div class="u2"><span>EDG</span><i>×</i><span>EDM</span></div></div>
             <h2>Welcome to the<br><em>Community</em></h2>
@@ -344,16 +352,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <div class="lf">Empowering, educating &amp; elevating · Houston, TX</div>
         </div>
         <div class="scrim" id="scrim"></div>
-        <div class="sheet" id="sheet"></div>
-        <div class="toast" id="toast"></div>
-        <button class="push" id="push"></button>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <button class="push" id="push" type="button" aria-label="Open notification"></button>
       </div>
       <div class="homebar"></div>
     </div>
   </div></div></main>
-  <aside class="panel" id="right">
-    <div><h3>Why an app beats a mobile site</h3><div class="legend"><div><b>Instant drop alerts.</b> Push the second a session or ticket window opens — the golf clinic has only 10 seats per session.</div><div><b>Restock pings.</b> Tee and swag back in stock, straight to the lock screen.</div><div><b>VIP early access.</b> Rewards status lives next to the bag.</div></div></div>
-    <div><h3>Data provenance</h3><div class="legend"><div><span class="dot live"></span><b>Live on site</b> — name, copy and price taken from everydopegirl.com (shop, events and golf pages).</div><div><span class="dot concept"></span><b>Concept</b> — placeholder price or art; not published by the brand.</div></div></div>
+  <aside class="panel" id="right" aria-label="Concept notes">
+    <div><h2>Why an app beats a mobile site</h2><div class="legend"><div><b>Instant drop alerts.</b> Push the second a session or ticket window opens — the golf clinic has only 10 seats per session.</div><div><b>Restock pings.</b> Tee and swag back in stock, straight to the lock screen.</div><div><b>VIP early access.</b> Rewards status lives next to the bag.</div></div></div>
+    <div><h2>Data provenance</h2><div class="legend"><div><span class="dot live"></span><b>Live on site</b> — name, copy and price taken from everydopegirl.com (shop, events and golf pages).</div><div><span class="dot concept"></span><b>Concept</b> — placeholder price or art; not published by the brand.</div></div></div>
     <p class="note">Unofficial design concept prepared for a pitch. Brand names, logos and photos belong to EveryDopeGirl / EveryDopeMan. Checkout is not connected.</p>
   </aside>
 </div>
@@ -427,7 +435,7 @@ function art(p,cls){
   return '<img src="assets/'+p.img+'" style="object-position:'+(p.pos||'50% 50%')+'" alt="'+p.name+'">';
 }
 function card(p){
-  return '<div class="card" data-pid="'+p.id+'"><button class="im" style="display:block;width:100%" data-open-p="'+p.id+'" aria-label="Open '+p.name+'">'+art(p)+'<span class="badge '+(p.live?'':'concept')+'"><i></i>'+(p.live?'Live on site':'Concept')+'</span><span class="add" data-quick="'+p.id+'" role="button" aria-label="Quick add">'+svg('plus')+'</span></button><h4>'+p.name+'</h4><div class="pr">'+priceTxt(p)+(p.per?' <small>'+p.per+'</small>':'')+'</div></div>';
+  return '<div class="card" data-pid="'+p.id+'"><div class="imwrap"><button class="im" style="display:block;width:100%" data-open-p="'+p.id+'" aria-label="Open '+p.name+'">'+art(p)+'<span class="badge '+(p.live?'':'concept')+'"><i></i>'+(p.live?'Live on site':'Concept')+'</span></button><button class="add" type="button" data-quick="'+p.id+'" aria-label="Quick add '+p.name+'">'+svg('plus')+'</button></div><h3>'+p.name+'</h3><div class="pr">'+priceTxt(p)+(p.per?' <small>'+p.per+'</small>':'')+'</div></div>';
 }
 // card needs relative wrapper for .add: .card is relative; .add is positioned over .im area
 function cdHtml(){return '<div class="cd" data-cd><div><b data-d>00</b><span>days</span></div><div><b data-h>00</b><span>hrs</span></div><div><b data-m>00</b><span>min</span></div><div><b data-s>00</b><span>sec</span></div></div>';}
@@ -438,8 +446,8 @@ function renderHome(){
   $('#v-home').innerHTML=
   '<div class="hero"><img class="g" src="assets/home-2.jpg" style="object-position:50% 40%" alt=""><img class="m" src="assets/home-2.jpg" style="object-position:50% 58%" alt=""><div class="tint"></div><div class="in"><span class="tag">'+svg('star','').replace('<svg','<svg style="width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2"')+s.hero.tag+'</span><h2>'+s.hero.h+'</h2><p>'+s.hero.p+'</p><div class="row"><button class="btn" data-open-p="'+s.hero.pid+'">'+s.hero.cta+'</button><button class="btn ghost" data-tab="drops">Get alerts</button></div></div></div>'+
   '<div class="pad"><div class="h2">Shop by category</div><div class="cats">'+CATS.map(c=>'<button class="cat" data-cat="'+c[0]+'"><span class="ic">'+svg(c[1])+'</span>'+c[2]+'</button>').join('')+'</div></div>'+
-  '<div class="pad"><div class="h2">Featured <small data-tab="shop" style="cursor:pointer">See all →</small></div></div><div class="hscroll">'+feat.map(card).join('')+'</div>'+
-  '<div class="pad"><div class="h2">Community</div></div><div class="ig"><div class="hd"><div class="avatar"><div>'+s.ini+'</div></div><div><b>'+s.handle+'</b><span>'+s.follow+'</span></div><span class="follow'+(S.side==='edm'?'':'')+'" role="button" data-follow>Follow</span></div><div class="hscroll">'+s.ig.map(i=>'<div class="tile"><img src="assets/'+i+'.jpg" alt=""></div>').join('')+'</div></div>'+
+  '<div class="pad"><div class="h2">Featured <small data-tab="shop" style="cursor:pointer">See all →</small></div></div><div class="hscroll" tabindex="0" role="region" aria-label="Featured items">'+feat.map(card).join('')+'</div>'+
+  '<div class="pad"><div class="h2">Community</div></div><div class="ig"><div class="hd"><div class="avatar"><div>'+s.ini+'</div></div><div><b>'+s.handle+'</b><span>'+s.follow+'</span></div><button class="follow" type="button" data-follow>Follow</button></div><div class="hscroll" tabindex="0" role="region" aria-label="Community photos">'+s.ig.map(i=>'<div class="tile"><img src="assets/'+i+'.jpg" alt="Community photo"></div>').join('')+'</div></div>'+
   '<button class="vip" data-tab="bag"><span class="ic">'+svg('crown')+'</span><span><b>VIP early access</b><span>Spend $100 in the app to unlock first-in-line drop alerts. Concept rewards.</span></span></button>';
 }
 function renderShop(){
@@ -477,10 +485,11 @@ function renderTabs(){
 }
 function openSheet(id,noScroll){
   const p=byId(id); if(!p)return; S.cur={id,opt:p.opt.v[0]};
-  $('#sheet').innerHTML='<div class="grab"></div><button class="x" data-close aria-label="Close">'+svg('x')+'</button><div class="sh-scroll"><div class="sh-img">'+art(p)+'</div><div class="sh-body"><div class="eyebrow">'+(p.side==='edg'?'Every Dope Girl':'Every Dope Man')+' · '+p.sub+'</div><h3>'+p.name+'</h3><div class="price">'+priceTxt(p)+(p.per?' <small>'+p.per+'</small>':'')+'</div><p class="d">'+p.d+'</p><div class="sel-l"><span>'+p.opt.l+'</span><span>'+p.opt.v.length+' available</span></div><div class="opts">'+p.opt.v.map((o,i)=>'<button class="opt'+(i===0?' on':'')+'" data-opt="'+o+'">'+o+'</button>').join('')+'</div><div class="src'+(p.live?'':' concept')+'"><i></i><span><b>'+(p.live?'Live on site: ':'Concept placeholder: ')+'</b>'+p.src+'</span></div></div></div><div class="sh-foot"><button class="btn block" data-add-sheet>'+(p.rsvp?'Add RSVP to Bag':p.free?'Add to Bag · Free':'Add to Bag · '+money(p.price))+'</button></div>';
-  $('#sheet').classList.add('on'); $('#scrim').classList.add('on');
+  $('#sheet').innerHTML='<div class="grab"></div><button class="x" data-close aria-label="Close">'+svg('x')+'</button><div class="sh-scroll"><div class="sh-img">'+art(p)+'</div><div class="sh-body"><div class="eyebrow">'+(p.side==='edg'?'Every Dope Girl':'Every Dope Man')+' · '+p.sub+'</div><h2 id="sheetTitle">'+p.name+'</h2><div class="price">'+priceTxt(p)+(p.per?' <small>'+p.per+'</small>':'')+'</div><p class="d">'+p.d+'</p><div class="sel-l"><span>'+p.opt.l+'</span><span>'+p.opt.v.length+' available</span></div><div class="opts">'+p.opt.v.map((o,i)=>'<button class="opt'+(i===0?' on':'')+'" data-opt="'+o+'">'+o+'</button>').join('')+'</div><div class="src'+(p.live?'':' concept')+'"><i></i><span><b>'+(p.live?'Live on site: ':'Concept placeholder: ')+'</b>'+p.src+'</span></div></div></div><div class="sh-foot"><button class="btn block" data-add-sheet>'+(p.rsvp?'Add RSVP to Bag':p.free?'Add to Bag · Free':'Add to Bag · '+money(p.price))+'</button></div>';
+  $('#sheet').hidden=false; $('#sheet').classList.add('on'); $('#scrim').classList.add('on');
+  var close=$('#sheet [data-close]'); if(close) close.focus();
 }
-function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#sheet').hidden=true;$('#scrim').classList.remove('on')}
 function addBag(id,opt){
   const p=byId(id); opt=opt||p.opt.v[0];
   const ex=S.bag.find(l=>l.id===id&&l.opt===opt);
@@ -536,6 +545,10 @@ document.addEventListener('click',e=>{
 
 function fit(){const sc=$('#scaler'),h=window.innerHeight-24,s=Math.min(1,h/868);if(window.innerWidth<=480){sc.style.transform='none';sc.style.height='';return}sc.style.transform='scale('+s+')';sc.style.height=(868*s)+'px';sc.style.width=(414*s)+'px'}
 addEventListener('resize',fit);
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if($('#sheet').classList.contains('on')) closeSheet();
+});
 renderTabs();setSide('edg');setTab('home');fit();
 S.choosing=true;$$('[data-side].pbtn').forEach(b=>b.classList.remove('on'));$$('[data-chooser].pbtn').forEach(b=>b.classList.add('on'));
 window.demo={showChooser,chooseSide,setSide,setTab,openSheet,closeSheet,push,addBag,S,renderBag};

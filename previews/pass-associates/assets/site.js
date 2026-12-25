@@ -10,6 +10,10 @@
     backdrop.classList.toggle("on", open);
     backdrop.hidden = !open;
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      var first = navLinks.querySelector("a");
+      if (first) first.focus();
+    }
   }
   if (menuBtn && navLinks && backdrop) {
     menuBtn.addEventListener("click", function () {
@@ -20,9 +24,22 @@
       a.addEventListener("click", function () { setMenu(false); });
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+      if (!navLinks.classList.contains("open")) return;
+      if (e.key === "Escape") {
         setMenu(false);
         menuBtn.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      var items = [menuBtn].concat([].slice.call(navLinks.querySelectorAll("a[href]")));
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     });
     window.addEventListener("resize", function () {
@@ -86,8 +103,14 @@
     var buttons = [].slice.call(container.querySelectorAll("button"));
     buttons.forEach(function (btn, i) {
       btn.disabled = true;
-      if (i === item.answer) btn.classList.add("correct");
-      if (i === idx && idx !== item.answer) btn.classList.add("wrong");
+      if (i === item.answer) {
+        btn.classList.add("correct");
+        btn.setAttribute("aria-label", btn.textContent + " (correct answer)");
+      }
+      if (i === idx && idx !== item.answer) {
+        btn.classList.add("wrong");
+        btn.setAttribute("aria-label", btn.textContent + " (your answer, incorrect)");
+      }
     });
     return idx === item.answer;
   }
@@ -196,6 +219,11 @@
       quizProgressLabel.textContent = "Question " + (qi + 1) + " of " + questions.length;
       quizScoreLabel.textContent = "Score: " + score;
       quizBar.style.width = ((qi) / questions.length * 100) + "%";
+      var progress = quizBar.parentElement;
+      if (progress) {
+        progress.setAttribute("aria-valuemax", String(questions.length));
+        progress.setAttribute("aria-valuenow", String(qi));
+      }
     }
     function answer(idx) {
       if (locked) return;
@@ -207,6 +235,8 @@
       quizExplain.className = "explain on " + (ok ? "ok" : "bad");
       quizExplain.textContent = (ok ? "Correct. " : "Not quite. ") + item.explain;
       quizBar.style.width = (((qi + 1) / questions.length) * 100) + "%";
+      var progress = quizBar.parentElement;
+      if (progress) progress.setAttribute("aria-valuenow", String(qi + 1));
       quizNext.hidden = false;
       quizNext.focus();
     }
@@ -221,6 +251,7 @@
       quizProgressLabel.textContent = "Quiz complete";
       quizScoreLabel.textContent = "Score: " + score;
       quizBar.style.width = "100%";
+      quizResults.focus();
     }
     quizNext.addEventListener("click", function () {
       if (qi < questions.length - 1) { qi += 1; renderQuestion(); }
@@ -228,7 +259,7 @@
     });
     document.getElementById("quizAgain").addEventListener("click", function () {
       startQuiz();
-      quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+      quiz.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
     });
     filterButtons.forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -286,16 +317,28 @@
         return !el.disabled && el.offsetParent !== null;
       });
     }
+    function setPageInert(on) {
+      ["header", "main", "footer", "#toTop", "#triviaLaunch"].forEach(function (sel) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        if (on) el.setAttribute("inert", "");
+        else el.removeAttribute("inert");
+      });
+    }
     function openTrivia() {
       lastFocus = document.activeElement;
       triviaModal.hidden = false;
       document.body.classList.add("trivia-open");
+      triviaLaunch.setAttribute("aria-expanded", "true");
+      setPageInert(true);
       if (popupPlayer) popupPlayer.render();
       triviaClose.focus();
     }
     function closeTrivia() {
       triviaModal.hidden = true;
       document.body.classList.remove("trivia-open");
+      triviaLaunch.setAttribute("aria-expanded", "false");
+      setPageInert(false);
       rememberDismiss();
       if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
       else triviaLaunch.focus();
@@ -338,6 +381,16 @@
       var el = document.getElementById(id);
       if (el) el.textContent = msg || "";
     }
+    function setInvalid(el, on, errId) {
+      if (!el) return;
+      if (on) {
+        el.setAttribute("aria-invalid", "true");
+        if (errId) el.setAttribute("aria-describedby", errId);
+      } else {
+        el.removeAttribute("aria-invalid");
+        if (errId && el.getAttribute("aria-describedby") === errId) el.removeAttribute("aria-describedby");
+      }
+    }
     function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -354,6 +407,15 @@
       setErr("err-property", "");
       setErr("err-timeline", "");
       setErr("err-contact", "");
+      var serviceInputs = form.querySelectorAll("input[name=service]");
+      var timelineInputs = form.querySelectorAll("input[name=timeline]");
+      serviceInputs.forEach(function (input) { setInvalid(input, !services.length, "err-service"); });
+      setInvalid(fields.property, !property, "err-property");
+      timelineInputs.forEach(function (input) { setInvalid(input, !timeline, "err-timeline"); });
+      setInvalid(fields.name, !name, "err-contact");
+      setInvalid(fields.phone, phone.replace(/\D/g, "").length < 10, "err-contact");
+      setInvalid(fields.location, !location, "err-contact");
+      setInvalid(fields.email, !!(email && !validEmail(email)), "err-contact");
       if (!services.length) { setErr("err-service", "Select at least one service."); ok = false; }
       if (!property) { setErr("err-property", "Select a property type."); ok = false; }
       if (!timeline) { setErr("err-timeline", "Select a project timeline."); ok = false; }
@@ -361,7 +423,11 @@
         setErr("err-contact", "Enter your name, a phone number with at least 10 digits, and the project location. If you include an email, use a valid address.");
         ok = false;
       }
-      if (!ok) return;
+      if (!ok) {
+        var firstInvalid = form.querySelector("[aria-invalid='true']");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
       successCopy.textContent = "Thank you, " + name + ". Headquarters will follow up on your " + timeline.toLowerCase() + " request for " + services.join(", ") + " at a " + property.toLowerCase() + " property. You can also call (214) 461-8743.";
       formCard.classList.add("done");
       success.classList.add("on");
@@ -386,7 +452,7 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     toTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
     onScroll();
   }

@@ -11,6 +11,12 @@ html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;z-index:200;background:var(--forest);color:var(--cream);padding:10px 14px;border-radius:8px;font-weight:800;text-decoration:none}
+.skip:focus,.skip:focus-visible{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.menu{min-width:44px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
 .kicker{font-family:Cinzel,serif;letter-spacing:.28em;font-size:12px;text-transform:uppercase;color:var(--green);font-weight:600}
 .serif{font-family:Cormorant,serif}
@@ -101,6 +107,10 @@ section{padding:110px 0}
 .dir .row{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line)}
 .dir .row:last-child{border:0}
 .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Cormorant;font-weight:600;font-size:20px;color:var(--cream);flex:none}
+.dir .search input{border:0;background:transparent;font:inherit;color:var(--ink);width:100%;min-height:44px}
+.modal[hidden]{display:none!important}
+.mbox h2{font-size:40px;margin:12px 0 8px}
+.mbox .x{min-width:44px;min-height:44px}
 .dir .row b{font-size:15px;display:block}.dir .row small{color:var(--muted);font-size:12.5px}
 .dir .row .btn{margin-left:auto}
 .plist{display:grid;gap:14px;margin-top:30px}
@@ -113,7 +123,7 @@ section{padding:110px 0}
 .spons .head p{color:#c3cbbf}
 .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .sp{border:1px solid rgba(251,246,238,.18);border-radius:20px;padding:26px;background:rgba(255,255,255,.03)}
-.sp .role{font-family:Cinzel;letter-spacing:.2em;font-size:10.5px;color:var(--gold);font-weight:700}
+.sp .role{font-family:Cinzel;letter-spacing:.2em;font-size:10.5px;color:#e0c48a;font-weight:700}
 .sp h3{font-size:30px;margin:10px 0 6px}
 .sp p{font-size:13.5px;color:#c3cbbf}
 .vendor{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:30px 34px;border-radius:22px;background:var(--cream);color:var(--ink);flex-wrap:wrap}
@@ -169,16 +179,20 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
 .links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;background:var(--cream);padding:20px 24px;border-bottom:1px solid var(--line)}
 </style></head>
 <body>
-<nav><div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+<nav aria-label="Primary"><div class="wrap">
  <a class="brand" href="#top"><img src="assets/logo-script-ink.png" alt="Off the Clock"><span>NURSES<br>NETWORKING</span></a>
  <div class="links" id="links"><a href="#events">Events</a><a href="#community">Community</a><a href="#perks">Membership &amp; Perks</a><a href="#sponsors">Sponsors</a><a href="#vip">VIP List</a></div>
- <div style="display:flex;gap:10px;align-items:center"><button class="btn sm navcta" data-rsvp>Join / RSVP</button><button class="menu" aria-label="Menu" onclick="document.getElementById('links').classList.toggle('open')">&#9776;</button></div>
+ <div style="display:flex;gap:10px;align-items:center"><button class="btn sm navcta" data-rsvp>Join / RSVP</button><button class="menu" type="button" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="Open menu">&#9776;</button></div>
 </div></nav>
+</header>
 
-<header class="hero" id="top"><div class="wrap">
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
  <div>
   <div class="kicker">Houston · Healthcare Networking Community</div>
-  <h1 style="margin-top:18px">Beyond the <span class="script">bedside.</span><br>Off the clock.</h1>
+  <h1 id="hero-title" style="margin-top:18px">Beyond the <span class="script">bedside.</span><br>Off the clock.</h1>
   <p class="lead">Off the Clock brings healthcare professionals together beyond the bedside to build real connections and community off shift: networking, growth, collaboration, and wellness, all outside of scrubs.</p>
   <div class="ctas"><button class="btn" data-rsvp>RSVP for the Next Mixer &rarr;</button><a class="btn ghost" href="#vip">Join the Community</a></div>
   <div class="stats">
@@ -192,9 +206,9 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
   <img class="b" src="assets/venue-best-regards-bar.jpg" alt="Best Regards, Houston Heights, Feb 2026 venue">
   <div class="seal"><div>CONNECT<i>collaborate</i>GROW</div></div>
  </div>
-</div></header>
+</div></section>
 
-<div class="marquee"><div>
+<div class="marquee" aria-hidden="true"><div>
  <span>CONNECTION</span><span class="d">✦</span><span>COMMUNITY</span><span class="d">✦</span><span>OPPORTUNITY</span><span class="d">✦</span><span>STRETCH · RECOVER · RECHARGE</span><span class="d">✦</span><span>HOUSTON HEALTHCARE</span><span class="d">✦</span>
  <span>CONNECTION</span><span class="d">✦</span><span>COMMUNITY</span><span class="d">✦</span><span>OPPORTUNITY</span><span class="d">✦</span><span>STRETCH · RECOVER · RECHARGE</span><span class="d">✦</span><span>HOUSTON HEALTHCARE</span><span class="d">✦</span>
 </div></div>
@@ -267,11 +281,11 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
  </div>
  <div class="dir">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><b class="serif" style="font-size:28px">Nurse Directory</b><span class="tag concept">Sample profiles</span></div>
-  <div class="search">⌕ &nbsp;Search specialty, city, or interest…</div>
+  <label class="search" for="dirSearch"><span aria-hidden="true">⌕</span><span class="sr-only">Search specialty, city, or interest</span><input id="dirSearch" type="search" placeholder="Search specialty, city, or interest…"></label>
   <div class="chips" style="margin-bottom:8px" id="dirchips"><button class="chip on" data-d="all">All</button><button class="chip" data-d="icu">ICU</button><button class="chip" data-d="np">NP</button><button class="chip" data-d="travel">Travel</button><button class="chip" data-d="biz">Nursepreneurs</button></div>
   <div id="dirlist">
    <div class="row" data-d="icu"><span class="av" style="background:#47704C">AJ</span><span><b>Ava J., BSN, RN</b><small>CVICU · Texas Medical Center</small></span><button class="btn sm ghost" data-connect>Connect</button></div>
-   <div class="row" data-d="np biz"><span class="av" style="background:#B8955A">MT</span><span><b>Marcus T., FNP-C</b><small>Family NP · building a mobile IV practice</small></span><button class="btn sm ghost" data-connect>Connect</button></div>
+   <div class="row" data-d="np biz"><span class="av" style="background:#7a5a22">MT</span><span><b>Marcus T., FNP-C</b><small>Family NP · building a mobile IV practice</small></span><button class="btn sm ghost" data-connect>Connect</button></div>
    <div class="row" data-d="travel"><span class="av" style="background:#1E3324">KL</span><span><b>Kiara L., RN</b><small>Travel L&amp;D · just landed in Houston</small></span><button class="btn sm ghost" data-connect>Connect</button></div>
    <div class="row" data-d="biz"><span class="av" style="background:#7d6a52">DR</span><span><b>Dana R., MSN</b><small>Aesthetics nurse injector · Nursepreneur</small></span><button class="btn sm ghost" data-connect>Connect</button></div>
   </div>
@@ -299,9 +313,12 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
   <h2 style="margin-top:12px">Be first when the <em>next drop</em> hits.</h2>
   <p style="color:var(--muted);margin-top:14px">Early-bird tickets, venue reveals, and vendor calls, straight to your inbox or phone.</p>
   <form id="vipform">
-   <input type="email" required placeholder="Email address">
-   <input type="tel" placeholder="Mobile (for SMS alerts)">
-   <select><option>I am a… Registered Nurse</option><option>Nurse Practitioner</option><option>Nursing Student</option><option>PA / Physician</option><option>Therapist / Pharmacist / Tech</option><option>Healthcare Tech &amp; Informatics</option><option>Vendor / Sponsor</option></select>
+   <label class="sr-only" for="vipEmail">Email address</label>
+   <input id="vipEmail" type="email" required placeholder="Email address" autocomplete="email">
+   <label class="sr-only" for="vipPhone">Mobile number for SMS alerts</label>
+   <input id="vipPhone" type="tel" placeholder="Mobile (for SMS alerts)" autocomplete="tel">
+   <label class="sr-only" for="vipRole">Your role</label>
+   <select id="vipRole"><option>I am a… Registered Nurse</option><option>Nurse Practitioner</option><option>Nursing Student</option><option>PA / Physician</option><option>Therapist / Pharmacist / Tech</option><option>Healthcare Tech &amp; Informatics</option><option>Vendor / Sponsor</option></select>
    <div class="opts"><label><input type="checkbox" checked> Event drops</label><label><input type="checkbox" checked> Early-bird tickets</label><label><input type="checkbox"> Job &amp; collab leads</label></div>
    <button class="btn" type="submit">Join the VIP List</button>
    <div class="ok" id="vipok">✓ You're on the list! Watch for the next Off the Clock drop. (demo)</div>
@@ -311,7 +328,7 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
   <img class="logo" src="assets/logo-full-cream.png" alt="Off the Clock Nurses Networking">
   <div><div class="kicker" style="color:var(--gold)">Follow the community</div>
   <a href="https://www.instagram.com/offtheclocknursesnetworking/" target="_blank" rel="noopener" class="serif" style="font-size:32px;display:block;margin:8px 0 18px">@offtheclocknursesnetworking ↗</a>
-  <div class="ig"><img src="assets/flyer-feb-mixer-wide.jpg" alt=""><img src="assets/venue-best-regards-patio.jpg" alt=""><img src="assets/flyer-healthstack-social.jpg" alt="" style="object-position:50% 15%"><img src="assets/venue-best-regards-lounge.jpg" alt=""><img src="assets/flyer-wellness-rooftop.jpg" alt=""><img src="assets/flyer-community-collage.jpg" alt=""></div></div>
+  <div class="ig"><img src="assets/flyer-feb-mixer-wide.jpg" alt="February mixer flyer"><img src="assets/venue-best-regards-patio.jpg" alt="Best Regards patio"><img src="assets/flyer-healthstack-social.jpg" alt="Healthcare Networking Social flyer" style="object-position:50% 15%"><img src="assets/venue-best-regards-lounge.jpg" alt="Best Regards lounge"><img src="assets/flyer-wellness-rooftop.jpg" alt="Wellness on the Rooftop flyer"><img src="assets/flyer-community-collage.jpg" alt="Community event collage"></div></div>
  </div>
 </div></div></section>
 
@@ -319,11 +336,23 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
  <img src="assets/logo-full-ink.png" alt="Off the Clock">
  <small><b>Unofficial design concept for Off The Clock Nurses Networking</b>, prepared as a pitch mockup. Event details come from public Eventbrite, AllEvents &amp; Instagram listings; past events are marked “Ended.” The next-mixer card, membership, directory profiles, perks, and VIP sign-up are concept placeholders. Photos &amp; logos belong to their owners.</small>
 </div></footer>
+</main>
 
-<div class="modal" id="modal"><div class="mbox">
- <button class="x" data-close aria-label="Close">&times;</button>
- <div id="mform"><span class="tag concept">Demo RSVP</span><h3 id="mtitle">RSVP</h3><p style="color:var(--muted);font-size:14px">Reserve early access. We'll text &amp; email the date, venue, and ticket link the moment it drops.</p>
- <form id="rsvpform"><input required placeholder="Full name"><input type="email" required placeholder="Email"><select><option>Role: Registered Nurse</option><option>Nurse Practitioner</option><option>Nursing Student</option><option>Other healthcare professional</option></select><select><option>Bringing: Just me</option><option>Me + 1 colleague</option></select><button class="btn" type="submit" style="justify-content:center">Reserve My Spot</button></form>
+<div class="modal" id="modal" hidden>
+ <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+ <button class="x" type="button" data-close aria-label="Close">&times;</button>
+ <div id="mform"><span class="tag concept">Demo RSVP</span><h2 id="mtitle">RSVP</h2><p style="color:var(--muted);font-size:14px">Reserve early access. We'll text &amp; email the date, venue, and ticket link the moment it drops.</p>
+ <form id="rsvpform">
+  <label class="sr-only" for="rsvpName">Full name</label>
+  <input id="rsvpName" required placeholder="Full name" autocomplete="name">
+  <label class="sr-only" for="rsvpEmail">Email</label>
+  <input id="rsvpEmail" type="email" required placeholder="Email" autocomplete="email">
+  <label class="sr-only" for="rsvpRole">Role</label>
+  <select id="rsvpRole"><option>Role: Registered Nurse</option><option>Nurse Practitioner</option><option>Nursing Student</option><option>Other healthcare professional</option></select>
+  <label class="sr-only" for="rsvpParty">Party size</label>
+  <select id="rsvpParty"><option>Bringing: Just me</option><option>Me + 1 colleague</option></select>
+  <button class="btn" type="submit" style="justify-content:center">Reserve My Spot</button>
+ </form>
  <p class="disc">Concept flow. No data is sent anywhere.</p></div>
  <div class="done" id="mdone"><div class="ck">✓</div><h3>You're on the list!</h3><p style="color:var(--muted)">We'll send early-bird access for <b id="mev">the next mixer</b> before it goes public.</p><button class="btn" data-close style="margin-top:20px">Done</button></div>
 </div></div>
@@ -331,23 +360,50 @@ footer small{color:var(--muted);font-size:12.5px;display:block;max-width:620px}
 <script>
 (function(){
  var modal=document.getElementById('modal');
+ var lastFocus=null;
+ function openModal(){
+  lastFocus=document.activeElement;
+  modal.hidden=false;
+  modal.classList.add('on');
+  var close=modal.querySelector('[data-close]');
+  if(close) close.focus();
+ }
+ function closeModal(){
+  modal.classList.remove('on');
+  modal.hidden=true;
+  if(lastFocus&&lastFocus.focus) lastFocus.focus();
+ }
  document.querySelectorAll('[data-rsvp]').forEach(function(b){b.addEventListener('click',function(){
   var t=b.getAttribute('data-rsvp')||'The Next Off the Clock Mixer';
   document.getElementById('mtitle').textContent=t; document.getElementById('mev').textContent=t;
   document.getElementById('mform').style.display='block'; document.getElementById('mdone').style.display='none';
-  modal.classList.add('on');});});
- document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){modal.classList.remove('on');});});
- modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('on');});
+  openModal();});});
+ document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeModal);});
+ modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!modal.hidden) closeModal();
+ });
  document.getElementById('rsvpform').addEventListener('submit',function(e){e.preventDefault();document.getElementById('mform').style.display='none';document.getElementById('mdone').style.display='block';});
  document.getElementById('vipform').addEventListener('submit',function(e){e.preventDefault();document.getElementById('vipok').style.display='block';});
  document.querySelectorAll('#evchips .chip').forEach(function(c){c.addEventListener('click',function(){
-  document.querySelectorAll('#evchips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=c.dataset.f;
+  document.querySelectorAll('#evchips .chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});c.classList.add('on');c.setAttribute('aria-pressed','true');var f=c.dataset.f;
   document.querySelectorAll('.ev').forEach(function(ev){ev.classList.toggle('hide',f!=='all'&&ev.dataset.cat.split(' ').indexOf(f)<0);});});});
  document.querySelectorAll('#dirchips .chip').forEach(function(c){c.addEventListener('click',function(){
-  document.querySelectorAll('#dirchips .chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');var f=c.dataset.d;
+  document.querySelectorAll('#dirchips .chip').forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});c.classList.add('on');c.setAttribute('aria-pressed','true');var f=c.dataset.d;
   document.querySelectorAll('#dirlist .row').forEach(function(r){r.style.display=(f==='all'||r.dataset.d.split(' ').indexOf(f)>=0)?'flex':'none';});});});
  document.querySelectorAll('[data-connect]').forEach(function(b){b.addEventListener('click',function(){b.textContent='✓ Sent';b.style.background='var(--green)';b.style.color='#fff';b.style.borderColor='var(--green)';});});
- document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('links').classList.remove('open');});});
+ var menuBtn=document.getElementById('menuBtn');
+ var links=document.getElementById('links');
+ function setMenu(open){
+  links.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+ }
+ menuBtn.addEventListener('click',function(){setMenu(!links.classList.contains('open'));});
+ document.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&links.classList.contains('open')){setMenu(false);menuBtn.focus();}
+ });
 })();
 </script>
 </body></html>

@@ -39,7 +39,8 @@
 }
 .ria-jump .container { display: flex; gap: .4rem; overflow-x: auto; padding: .65rem 0; }
 .ria-jump a {
-  flex: none; padding: .4rem .8rem; border-radius: 999px;
+  flex: none; display: inline-flex; align-items: center; min-height: 44px;
+  padding: .4rem .8rem; border-radius: 999px;
   color: var(--text-soft); font-size: .88rem; font-weight: 600;
   border: 1px solid var(--border); background: #fff;
   text-decoration: none !important;
@@ -61,6 +62,7 @@
 }
 .chip-btn {
   appearance: none; cursor: pointer;
+  min-height: 44px;
   padding: .55rem .95rem; border-radius: 999px;
   border: 1px solid var(--border-strong); background: #fff;
   color: var(--text); font: inherit; font-size: .9rem; font-weight: 600;
@@ -84,10 +86,16 @@
 .control-top { display: flex; justify-content: space-between; gap: .75rem; align-items: baseline; }
 .control label { font-size: .88rem; font-weight: 600; color: var(--text); }
 .control output, .control .val { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); font-size: .9rem; }
-.control input[type="range"] { width: 100%; height: 28px; accent-color: #0f766e; }
+.control input[type="range"] { width: 100%; height: 44px; accent-color: #0f766e; }
 .control input[type="number"], .search-input, .select-input {
-  width: 100%; padding: .5rem .7rem; border-radius: 10px;
+  width: 100%; min-height: 44px; padding: .5rem .7rem; border-radius: 10px;
   border: 1px solid var(--border-strong); font: inherit; color: var(--text); background: #fff;
+}
+.toolbar-field { display: grid; gap: .35rem; }
+.toolbar-field label { font-size: .82rem; font-weight: 600; color: var(--text); }
+caption {
+  caption-side: top; text-align: left; padding: .7rem .75rem .2rem;
+  font-size: .82rem; font-weight: 600; color: var(--text-soft);
 }
 .help { font-size: .8rem; color: var(--text-muted); }
 

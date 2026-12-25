@@ -43,7 +43,7 @@
           <li><a href="#rfa">RFA screener</a></li>
           <li><a href="#comments">Comments</a></li>
           <li><a href="#matrix">Compliance</a></li>
-          <li><a href="../#projects">Portfolio</a></li>
+          <li><a href="../projects.html">Portfolio</a></li>
         </ul>
       </nav>
 
@@ -58,7 +58,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="ria-hero" aria-labelledby="ria-title">
       <div class="container">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Portfolio demonstration · Regulatory economics</p>
@@ -109,39 +109,45 @@
 
             <div class="control">
               <div class="control-top"><label for="entities">Regulated entity count</label><output id="entities-out" for="entities">1,850</output></div>
-              <input id="entities" type="range" min="200" max="6000" step="10" value="1850">
-              <input id="entities-num" type="number" min="200" max="6000" step="10" value="1850" aria-label="Regulated entity count value">
+              <input id="entities" type="range" min="200" max="6000" step="10" value="1850" aria-describedby="entities-out">
+              <label class="sr-only" for="entities-num">Regulated entity count value</label>
+              <input id="entities-num" type="number" min="200" max="6000" step="10" value="1850">
             </div>
             <div class="control">
               <div class="control-top"><label for="capital">Year-1 capital cost per entity</label><output id="capital-out" for="capital">$62,000</output></div>
-              <input id="capital" type="range" min="5000" max="250000" step="1000" value="62000">
-              <input id="capital-num" type="number" min="5000" max="250000" step="1000" value="62000" aria-label="Year-1 capital cost per entity value">
+              <input id="capital" type="range" min="5000" max="250000" step="1000" value="62000" aria-describedby="capital-out">
+              <label class="sr-only" for="capital-num">Year-1 capital cost per entity value</label>
+              <input id="capital-num" type="number" min="5000" max="250000" step="1000" value="62000">
             </div>
             <div class="control">
               <div class="control-top"><label for="recurring">Annual recurring compliance cost per entity</label><output id="recurring-out" for="recurring">$14,500</output></div>
-              <input id="recurring" type="range" min="1000" max="80000" step="500" value="14500">
-              <input id="recurring-num" type="number" min="1000" max="80000" step="500" value="14500" aria-label="Annual recurring compliance cost per entity value">
+              <input id="recurring" type="range" min="1000" max="80000" step="500" value="14500" aria-describedby="recurring-out">
+              <label class="sr-only" for="recurring-num">Annual recurring compliance cost per entity value</label>
+              <input id="recurring-num" type="number" min="1000" max="80000" step="500" value="14500">
             </div>
             <div class="control">
               <div class="control-top"><label for="probability">Baseline annual incident probability</label><output id="probability-out" for="probability">12.0%</output></div>
-              <input id="probability" type="range" min="1" max="50" step="0.5" value="12">
-              <input id="probability-num" type="number" min="1" max="50" step="0.5" value="12" aria-label="Baseline annual incident probability percent">
-              <p class="help">Industry-wide annual probability of a significant cyber-physical freight or rail incident.</p>
+              <input id="probability" type="range" min="1" max="50" step="0.5" value="12" aria-describedby="probability-out probability-help">
+              <label class="sr-only" for="probability-num">Baseline annual incident probability percent</label>
+              <input id="probability-num" type="number" min="1" max="50" step="0.5" value="12">
+              <p class="help" id="probability-help">Industry-wide annual probability of a significant cyber-physical freight or rail incident.</p>
             </div>
             <div class="control">
               <div class="control-top"><label for="consequence">Incident consequence ($ millions)</label><output id="consequence-out" for="consequence">$1.80 billion</output></div>
-              <input id="consequence" type="range" min="100" max="8000" step="50" value="1800">
-              <input id="consequence-num" type="number" min="100" max="8000" step="50" value="1800" aria-label="Incident consequence in millions of dollars">
+              <input id="consequence" type="range" min="100" max="8000" step="50" value="1800" aria-describedby="consequence-out">
+              <label class="sr-only" for="consequence-num">Incident consequence in millions of dollars</label>
+              <input id="consequence-num" type="number" min="100" max="8000" step="50" value="1800">
             </div>
             <div class="control">
               <div class="control-top"><label for="risk">Expected risk reduction</label><output id="risk-out" for="risk">32.0%</output></div>
-              <input id="risk" type="range" min="1" max="80" step="0.5" value="32">
-              <input id="risk-num" type="number" min="1" max="80" step="0.5" value="32" aria-label="Expected risk reduction percent">
+              <input id="risk" type="range" min="1" max="80" step="0.5" value="32" aria-describedby="risk-out">
+              <label class="sr-only" for="risk-num">Expected risk reduction percent</label>
+              <input id="risk-num" type="number" min="1" max="80" step="0.5" value="32">
             </div>
           </form>
 
           <div>
-            <div class="kpi-grid" aria-live="polite">
+            <div class="kpi-grid" aria-live="polite" aria-atomic="false">
               <article class="kpi"><p class="k">10-year PV costs</p><p class="v" id="kpi-pv-cost">—</p></article>
               <article class="kpi"><p class="k">PV benefits</p><p class="v" id="kpi-pv-benefit">—</p></article>
               <article class="kpi" id="kpi-npv-card"><p class="k">Net present value</p><p class="v" id="kpi-npv">—</p></article>
@@ -161,7 +167,8 @@
             <button class="chip-btn is-active" type="button" data-chart="cashflow" aria-pressed="true">Discounted cash flows</button>
             <button class="chip-btn" type="button" data-chart="alts" aria-pressed="false">NPV by alternative</button>
           </div>
-          <div class="chart-host" id="ria-chart"></div>
+          <div class="chart-host" id="ria-chart" role="img" aria-labelledby="chart-summary"></div>
+          <p class="sr-only" id="chart-summary">Chart of discounted costs, benefits, and net present value. The cash-flow table below lists the same figures.</p>
           <div class="legend">
             <span><i class="swatch swatch-cost" aria-hidden="true"></i> PV costs</span>
             <span><i class="swatch swatch-ben" aria-hidden="true"></i> PV benefits</span>
@@ -170,17 +177,18 @@
         </div>
 
         <h3 style="margin:1.4rem 0 .7rem;">Discounted cash-flow table, 2027–2036</h3>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Discounted cash-flow table, 2027 to 2036">
           <table>
+            <caption>Discounted cash flows for the active scenario, 2027–2036</caption>
             <thead>
               <tr>
-                <th>Year</th>
-                <th>Cost</th>
-                <th>Benefit</th>
-                <th>Discount factor</th>
-                <th>PV cost</th>
-                <th>PV benefit</th>
-                <th>Cumulative NPV</th>
+                <th scope="col">Year</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Benefit</th>
+                <th scope="col">Discount factor</th>
+                <th scope="col">PV cost</th>
+                <th scope="col">PV benefit</th>
+                <th scope="col">Cumulative NPV</th>
               </tr>
             </thead>
             <tbody id="cf-body"></tbody>
@@ -205,12 +213,12 @@
         <p class="ria-kicker">Regulatory Flexibility Act</p>
         <h2 id="rfa-title">Small-entity impact screener</h2>
         <p class="section-lead">Illustrative freight and rail universe allocated across SBA-style revenue tiers. Annualized per-entity cost is compared with average revenue. Badges flag the 1% and 3% screening thresholds used to judge significant impact.</p>
-        <div class="rfa-stats">
+        <div class="rfa-stats" aria-live="polite">
           <article class="kpi"><p class="k">Small entities</p><p class="v" id="rfa-small-count">—</p></article>
           <article class="kpi"><p class="k">Small entities ≥ 1% revenue</p><p class="v" id="rfa-over1">—</p></article>
           <article class="kpi"><p class="k">Small entities ≥ 3% revenue</p><p class="v" id="rfa-over3">—</p></article>
         </div>
-        <div class="rfa-banner" id="rfa-banner"></div>
+        <div class="rfa-banner" id="rfa-banner" role="status" aria-live="polite"></div>
         <p class="note" id="rfa-cost-note"></p>
         <div class="filter-row no-print" role="group" aria-label="Filter revenue tiers">
           <button class="chip-btn is-active" type="button" data-rfa-filter="all" aria-pressed="true">All tiers</button>
@@ -218,16 +226,17 @@
           <button class="chip-btn" type="button" data-rfa-filter="over1" aria-pressed="false">≥ 1% impact</button>
           <button class="chip-btn" type="button" data-rfa-filter="over3" aria-pressed="false">≥ 3% impact</button>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Small-entity revenue tier screen">
           <table>
+            <caption>Illustrative small-entity impact by revenue tier</caption>
             <thead>
               <tr>
-                <th>Revenue tier</th>
-                <th>Entities</th>
-                <th>Avg. revenue</th>
-                <th>Annualized cost</th>
-                <th>Cost / revenue</th>
-                <th>Screen</th>
+                <th scope="col">Revenue tier</th>
+                <th scope="col">Entities</th>
+                <th scope="col">Avg. revenue</th>
+                <th scope="col">Annualized cost</th>
+                <th scope="col">Cost / revenue</th>
+                <th scope="col">Screen</th>
               </tr>
             </thead>
             <tbody id="rfa-body"></tbody>
@@ -243,23 +252,32 @@
         <h2 id="comments-title">Public comment triage and cross-referenced index</h2>
         <p class="section-lead">Ten synthetic Federal Register comments on docket TSA-2026-0142. Search the text, filter by topic and stance, and open a draft agency response written in preamble style.</p>
         <div class="comment-toolbar no-print">
-          <input class="search-input" id="comment-search" type="search" placeholder="Search comments, organizations, or docket IDs" aria-label="Search public comments">
-          <select class="select-input" id="comment-topic" aria-label="Filter by topic">
-            <option value="all">All topics</option>
-            <option>Compliance Cost</option>
-            <option>Small Entity Burden</option>
-            <option>Implementation Timeline</option>
-            <option>Technical Feasibility</option>
-            <option>International Trade</option>
-          </select>
-          <select class="select-input" id="comment-stance" aria-label="Filter by stance">
-            <option value="all">All stances</option>
-            <option>Support</option>
-            <option>Support with Modifications</option>
-            <option>Oppose</option>
-          </select>
+          <div class="toolbar-field">
+            <label for="comment-search">Search comments</label>
+            <input class="search-input" id="comment-search" type="search" placeholder="Search comments, organizations, or docket IDs">
+          </div>
+          <div class="toolbar-field">
+            <label for="comment-topic">Filter by topic</label>
+            <select class="select-input" id="comment-topic">
+              <option value="all">All topics</option>
+              <option>Compliance Cost</option>
+              <option>Small Entity Burden</option>
+              <option>Implementation Timeline</option>
+              <option>Technical Feasibility</option>
+              <option>International Trade</option>
+            </select>
+          </div>
+          <div class="toolbar-field">
+            <label for="comment-stance">Filter by stance</label>
+            <select class="select-input" id="comment-stance">
+              <option value="all">All stances</option>
+              <option>Support</option>
+              <option>Support with Modifications</option>
+              <option>Oppose</option>
+            </select>
+          </div>
         </div>
-        <p class="note" id="comment-count">10 of 10 comments</p>
+        <p class="note" id="comment-count" aria-live="polite">10 of 10 comments</p>
         <div class="comment-list" id="comment-list"></div>
       </div>
     </section>
@@ -274,13 +292,14 @@
           <article class="kpi"><p class="k">Average annual burden hours</p><p class="v" id="pra-hours">—</p></article>
           <article class="kpi"><p class="k">UMRA threshold (2026)</p><p class="v">$193 million</p></article>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Statutory and executive-order compliance matrix">
           <table>
+            <caption>Live statutory and executive-order screen for the current inputs</caption>
             <thead>
               <tr>
-                <th>Authority</th>
-                <th>Finding on current inputs</th>
-                <th>Path</th>
+                <th scope="col">Authority</th>
+                <th scope="col">Finding on current inputs</th>
+                <th scope="col">Path</th>
               </tr>
             </thead>
             <tbody id="matrix-body"></tbody>
@@ -300,7 +319,7 @@
           <div id="brief-body"></div>
           <div class="brief-actions no-print">
             <button class="btn btn-primary" type="button" id="print-brief">Print / Save Executive Brief</button>
-            <a class="btn btn-ghost" href="../#projects">Back to portfolio</a>
+            <a class="btn btn-ghost" href="../projects.html">Back to portfolio</a>
           </div>
         </article>
       </div>
@@ -320,8 +339,8 @@
         </div>
       </div>
       <nav class="footer-nav" aria-label="Footer">
-        <a href="../#projects">Projects</a>
-        <a href="../#experience">Experience</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../experience.html">Experience</a>
         <a href="../assets/Qaseem_Wajd_Resume.pdf" download>Resume (PDF)</a>
       </nav>
     </div>

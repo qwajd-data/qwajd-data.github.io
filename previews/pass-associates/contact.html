@@ -43,7 +43,7 @@
 </header>
 <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="form-sec" aria-labelledby="contact-title">
     <div class="wrap form-grid">
       <div>
@@ -74,7 +74,7 @@
               <label class="choice"><input type="checkbox" name="service" value="Lead-Based Paint Consulting"> Lead-Based Paint Consulting</label>
               <label class="choice"><input type="checkbox" name="service" value="Radon Gas Testing"> Radon Gas Testing</label>
             </div>
-            <div class="err" id="err-service"></div>
+            <div class="err" id="err-service" role="alert"></div>
           </fieldset>
           <fieldset>
             <legend>Property type</legend>
@@ -89,7 +89,7 @@
                 <option>Residential</option>
               </select>
             </label>
-            <div class="err" id="err-property"></div>
+            <div class="err" id="err-property" role="alert"></div>
           </fieldset>
           <fieldset>
             <legend>Project timeline</legend>
@@ -98,7 +98,7 @@
               <label class="choice"><input type="radio" name="timeline" value="Standard"> Standard</label>
               <label class="choice"><input type="radio" name="timeline" value="Planning"> Planning</label>
             </div>
-            <div class="err" id="err-timeline"></div>
+            <div class="err" id="err-timeline" role="alert"></div>
           </fieldset>
           <div class="fields">
             <label class="f">Full name<input type="text" name="name" id="name" autocomplete="name" required></label>
@@ -108,7 +108,7 @@
             <label class="f full">Project location<input type="text" name="location" id="location" required></label>
             <label class="f full">Project notes<textarea name="notes" id="notes" placeholder="Renovation dates, occupant constraints, known hazards, or lender requirements"></textarea></label>
           </div>
-          <div class="err" id="err-contact"></div>
+          <div class="err" id="err-contact" role="alert"></div>
           <button class="btn btn-primary" type="submit">Submit Consultation Request</button>
           <p class="hint">Prefer to talk now? Call (214) 461-8743.</p>
         </form>

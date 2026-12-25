@@ -524,7 +524,7 @@
       for (var g = 0; g <= 4; g++) {
         var gy = padT + innerH * (g / 4);
         svg.appendChild(svgEl("line", { x1: padL, y1: gy, x2: w - padR, y2: gy, stroke: "rgba(15,23,42,.08)" }));
-        var gl = svgEl("text", { x: padL - 6, y: gy + 4, "text-anchor": "end", fill: "#64748b", "font-size": String(compact ? 10 : 11), "font-family": "Inter, sans-serif" });
+        var gl = svgEl("text", { x: padL - 6, y: gy + 4, "text-anchor": "end", fill: "#334155", "font-size": String(compact ? 10 : 11), "font-family": "Inter, sans-serif" });
         gl.textContent = formatAxis(maxBar * (1 - g / 4));
         svg.appendChild(gl);
       }
@@ -538,13 +538,19 @@
         svg.appendChild(svgEl("rect", { x: x0 + groupW * 0.12 + barW + 2, y: padT + innerH - bH, width: barW, height: bH, rx: 2, fill: "#0f766e" }));
         var yl = padT + innerH / 2 - (row.cumNpv / maxCum) * (innerH / 2 - 8);
         linePts.push((x0 + groupW / 2) + "," + yl);
-        var xl = svgEl("text", { x: x0 + groupW / 2, y: h - 14, "text-anchor": "middle", fill: "#64748b", "font-size": String(compact ? 10 : 11), "font-family": "Inter, sans-serif" });
+        var xl = svgEl("text", { x: x0 + groupW / 2, y: h - 14, "text-anchor": "middle", fill: "#334155", "font-size": String(compact ? 10 : 11), "font-family": "Inter, sans-serif" });
         xl.textContent = compact && i % 2 ? "" : String(row.year).slice(2);
         svg.appendChild(xl);
       });
       svg.appendChild(svgEl("polyline", { points: linePts.join(" "), fill: "none", stroke: "#1e3a8a", "stroke-width": "2.2", "stroke-linejoin": "round", "stroke-linecap": "round" }));
     }
     host.appendChild(svg);
+    var summary = $("chart-summary");
+    if (summary) {
+      summary.textContent = chartMode === "alts"
+        ? "Bar chart of net present value by regulatory alternative. The cash-flow table lists yearly figures for the active scenario."
+        : "Grouped bars of present-value costs and benefits by year, with a line for cumulative net present value. The cash-flow table below lists the same figures.";
+    }
   }
 
   function renderRfa(result) {
@@ -704,6 +710,10 @@
   function initNav() {
     var toggle = document.querySelector(".nav-toggle");
     var nav = document.getElementById("site-nav");
+    function navFocusables() {
+      if (!nav) return [];
+      return [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll("a[href]")));
+    }
     function closeNav() {
       if (!toggle || !nav) return;
       toggle.setAttribute("aria-expanded", "false");
@@ -720,11 +730,34 @@
           toggle.setAttribute("aria-label", "Close menu");
           nav.classList.add("is-open");
           document.body.classList.add("nav-open");
+          var first = nav.querySelector("a[href]");
+          if (first) first.focus();
         }
       });
       nav.addEventListener("click", function (e) {
         if (e.target.closest("a")) closeNav();
       });
+      document.addEventListener("keydown", function (e) {
+        if (!nav.classList.contains("is-open")) return;
+        if (e.key === "Escape") {
+          closeNav();
+          toggle.focus();
+          return;
+        }
+        if (e.key !== "Tab") return;
+        var items = navFocusables().filter(Boolean);
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+      window.matchMedia("(min-width: 1080px)").addEventListener("change", closeNav);
     }
     var header = document.querySelector(".site-header");
     window.addEventListener("scroll", function () {

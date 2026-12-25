@@ -18,7 +18,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .skip{position:absolute;left:12px;top:0;transform:translateY(-120%);background:var(--navy);color:#fff;padding:8px 12px;z-index:90}
-.skip:focus{transform:none;top:12px}
+.skip:focus,.skip:focus-visible{transform:none;top:12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
 .kicker{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1,h2,h3{line-height:1.15;letter-spacing:-.03em;font-weight:680;color:var(--navy)}
@@ -121,8 +122,8 @@ section.tight{padding-top:22px;padding-bottom:64px}
 .finder-tab[data-mode="service"]{background:#0B6E99}
 .finder-tab[data-mode="phase"]{background:#1B7A4E}
 .finder-tab[data-mode="sector"]{background:#8A3B2A}
-.finder-tab[aria-selected="false"]{opacity:.82}
-.finder-tab[aria-selected="true"]{opacity:1;box-shadow:0 0 0 3px rgba(12,35,64,.12)}
+.finder-tab[aria-selected="false"]{filter:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+.finder-tab[aria-selected="true"]{box-shadow:0 0 0 3px rgba(12,35,64,.18)}
 .finder-panel{display:none}
 .finder-panel.on{display:block}
 .finder-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -269,9 +270,12 @@ body.home footer.site{padding-bottom:96px}
   h1{max-width:none}
 }
 @media (max-width:640px){
-  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .wrap{width:min(var(--max),calc(100% - 24px))}
+  .brand{min-width:0;flex:1 1 auto}
   .brand small{display:none}
-  .brand b{font-size:14.5px;white-space:nowrap}
+  .brand b{font-size:14.5px;white-space:normal}
+  .nav .wrap{gap:8px}
+  .nav-end{flex:none}
   .hero{padding-top:28px}
   .hero-meta,.explore-grid,.sector-grid,.pgrid,.checks,.radios,.fields,.callouts{grid-template-columns:1fr}
   section{padding:52px 0}
@@ -287,7 +291,7 @@ body.home footer.site{padding-bottom:96px}
   body.home footer.site{padding-bottom:108px}
   .daily-trivia{padding:18px 16px}
   .fgrid{grid-template-columns:1fr}
-  .footer-brand b{white-space:nowrap}
+  .footer-brand b{white-space:normal}
   footer.site ul a{min-height:44px}
   .hero-facts li{max-width:calc(100% - 132px)}
   .copy{flex-direction:column;align-items:flex-start;gap:6px;padding-right:64px}
@@ -311,7 +315,7 @@ body.home footer.site{padding-bottom:96px}
 .trivia-launch:hover{background:var(--accent)}
 .trivia-launch[hidden]{display:none!important}
 body.trivia-open .trivia-launch,
-body:has(.links.open) .trivia-launch{opacity:0;pointer-events:none}
+body:has(.links.open) .trivia-launch{opacity:0;pointer-events:none;visibility:hidden}
 @media (max-width:640px){
   .trivia-launch{right:14px;left:auto;bottom:14px;max-width:calc(100vw - 28px)}
 }
@@ -333,6 +337,7 @@ body.trivia-open{overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .btn:hover,.explore-card:hover{transform:none}
   .progress>span,.menu span,.menu span:before,.menu span:after{transition:none}
 }

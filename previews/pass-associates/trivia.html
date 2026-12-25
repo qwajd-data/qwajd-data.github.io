@@ -43,7 +43,7 @@
 </header>
 <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
 
-<main id="main">
+<main id="main" tabindex="-1">
   <section class="trivia-sec" aria-labelledby="trivia-title">
     <div class="wrap">
       <div class="sec-head">
@@ -82,7 +82,7 @@
             <span id="quizProgressLabel">Question 1 of 8</span>
             <span id="quizScoreLabel">Score: 0</span>
           </div>
-          <div class="progress" aria-hidden="true"><span id="quizBar"></span></div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-labelledby="quizProgressLabel"><span id="quizBar"></span></div>
         </div>
         <div class="quiz-body">
           <div id="quizPlay">
@@ -95,7 +95,7 @@
               <button class="btn btn-primary" type="button" id="quizNext" hidden>Next question</button>
             </div>
           </div>
-          <div class="results" id="quizResults" hidden>
+          <div class="results" id="quizResults" hidden role="status" aria-live="polite" tabindex="-1">
             <p class="q-kicker">Quiz complete</p>
             <div class="score-ring"><b id="finalScore">0/8</b><span>correct</span></div>
             <p class="rating" id="finalRating">Compliance rating</p>
