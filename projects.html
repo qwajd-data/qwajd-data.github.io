@@ -62,7 +62,7 @@
   <!-- ======================= HEADER ======================= -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Qaseem Wajd, home">
+      <a class="brand" href="index.html" aria-label="Qaseem Wajd Data Scientist, home">
         <img class="brand-mark" src="assets/img/monogram.svg" alt="" width="40" height="40" decoding="async">
         <span class="brand-word">
           <span class="brand-name">Qaseem Wajd</span>
@@ -116,188 +116,91 @@
   <main id="main" tabindex="-1">
     <header class="page-hero">
       <div class="container">
-        <p class="eyebrow">Projects</p>
-        <h1 id="projects-title">Things I've built</h1>
-        <p class="page-lead">Independent projects in quantitative research, regulatory economics, natural language processing, machine learning, and LLM applications. Interactive demos run on synthetic sample data.</p>
+        <h1 id="projects-title">Projects</h1>
+        <p class="page-lead">Quantitative research, regulatory economics, and interactive demos. The demos use synthetic sample data.</p>
       </div>
     </header>
-    <!-- ======================= PROJECTS ======================= -->
-    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
+    <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-
-        <!-- Featured: Quantitative Research -->
-        <article class="quant-feature reveal" aria-labelledby="quant-title">
-          <div class="quant-visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="qf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e" stop-opacity=".22"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/></linearGradient>
-                <linearGradient id="ql" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
-              </defs>
-              <g stroke="rgba(15,23,42,.10)">
-                <path d="M30 40H500M30 100H500M30 160H500M30 220H500M30 280H500"/>
-                <path d="M30 30V290M125 30V290M220 30V290M315 30V290M410 30V290M500 30V290"/>
-              </g>
-              <path d="M30 240 C70 230 90 200 120 210 S170 170 200 180 S250 140 280 150 S330 110 360 120 S420 80 450 70 S480 60 500 50 L500 290 L30 290Z" fill="url(#qf)"/>
-              <path d="M30 240 C70 230 90 200 120 210 S170 170 200 180 S250 140 280 150 S330 110 360 120 S420 80 450 70 S480 60 500 50" fill="none" stroke="url(#ql)" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M30 260 C80 255 110 240 150 245 S220 225 260 230 S330 205 370 210 S450 190 500 185" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
-            </svg>
-            <p class="quant-visual-note">Illustrative chart</p>
-          </div>
-          <div class="quant-body">
-            <p class="offer-tag">Featured · Quantitative finance</p>
-            <h2 id="quant-title">Quantitative Research</h2>
-            <p>An integrated quantitative research toolkit designed to explore systematic investment strategies, portfolio construction, derivatives pricing, and financial econometrics across equity and foreign exchange markets. This ongoing project builds on my B.A. in Finance, M.A. in Applied Economics, and professional experience in forecasting and time-series analysis at the Federal Reserve.</p>
-            <ul class="quant-list">
-              <li>Momentum and factor strategy backtest with walk-forward validation</li>
-              <li>Portfolio optimization: mean-variance and risk parity</li>
-              <li>Options pricing and Greeks: Black-Scholes and Monte Carlo</li>
-              <li>GARCH volatility forecasting</li>
-              <li>Pairs-trading cointegration study</li>
-              <li>Forex module: G10 carry trade, FX trend-following, and an exchange-rate mean-reversion study using Federal Reserve FRED data</li>
-            </ul>
-            <p class="quant-stack"><span>Stack</span> Python · pandas · statsmodels · arch</p>
-            <div class="demo-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/qwajd-data/quant-research" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-icon-fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-                View repo<span class="sr-only"> on GitHub (opens in a new tab)</span>
-              </a>
-              <a class="btn btn-ghost btn-sm" data-quant-link href="#">Live dashboard</a>
-            </div>
+        <article class="project" aria-labelledby="quant-title">
+          <h2 id="quant-title">Quantitative Research</h2>
+          <p>A research toolkit for systematic strategies, portfolio construction, derivatives pricing, and financial econometrics across equity and foreign exchange markets.</p>
+          <ul class="project-list">
+            <li>Momentum and factor strategy backtest with walk-forward validation</li>
+            <li>Portfolio optimization: mean-variance and risk parity</li>
+            <li>Options pricing and Greeks: Black-Scholes and Monte Carlo</li>
+            <li>GARCH volatility forecasting</li>
+            <li>Pairs-trading cointegration study</li>
+            <li>Forex module: G10 carry trade, FX trend-following, and exchange-rate mean reversion using FRED data</li>
+          </ul>
+          <p class="project-stack">Python · pandas · statsmodels · arch</p>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="https://github.com/qwajd-data/quant-research" target="_blank" rel="noopener noreferrer">View repository<span class="sr-only"> on GitHub (opens in a new tab)</span></a>
+            <a class="btn btn-ghost btn-sm" data-quant-link href="#">Open live dashboard</a>
           </div>
         </article>
 
-        <!-- Second project: Aegis governed AI agent -->
-        <article class="quant-feature reveal" aria-labelledby="aegis-title">
-          <div class="quant-visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="aegisFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e" stop-opacity=".22"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/></linearGradient>
-                <linearGradient id="aegisLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
-              </defs>
-              <g stroke="rgba(15,23,42,.10)">
-                <path d="M30 40H500M30 100H500M30 160H500M30 220H500M30 280H500"/>
-                <path d="M30 30V290M125 30V290M220 30V290M315 30V290M410 30V290M500 30V290"/>
-              </g>
-              <g stroke="#0f766e" stroke-opacity=".28" stroke-width="2">
-                <path d="M155 55V265"/>
-                <path d="M280 55V265"/>
-                <path d="M405 55V265"/>
-              </g>
-              <path d="M30 228 C85 220 120 188 155 176 S230 158 280 148 S350 118 405 104 S470 78 500 68 L500 290 L30 290Z" fill="url(#aegisFill)"/>
-              <path d="M30 228 C85 220 120 188 155 176 S230 158 280 148 S350 118 405 104 S470 78 500 68" fill="none" stroke="url(#aegisLine)" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M30 252 C90 248 130 246 180 240 S250 232 310 228 S390 216 450 208 S480 200 500 196" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
-              <g fill="#0f766e">
-                <rect x="151" y="172" width="8" height="8" transform="rotate(45 155 176)"/>
-                <rect x="276" y="144" width="8" height="8" transform="rotate(45 280 148)"/>
-                <rect x="401" y="100" width="8" height="8" transform="rotate(45 405 104)"/>
-              </g>
-            </svg>
-            <p class="quant-visual-note">Illustrative flow</p>
-          </div>
-          <div class="quant-body">
-            <p class="offer-tag">Governed AI · GCP</p>
-            <h2 id="aegis-title">Aegis: Governed AI Agent Platform</h2>
-            <p>A governed AI agent that answers emissions questions for a fictional utility. It handles multi-step questions with tools (a facility inventory, approved GHG documents, and unit conversion), refuses restricted requests, redacts personal data, and writes an audit record for every model and tool call. The public demo runs in the browser with a simulated model, and the same repository is ready to deploy on Google Cloud with Gemini on Vertex AI, Cloud Run, BigQuery, and least-privilege Terraform.</p>
-            <ul class="quant-list">
-              <li>Python agent with Gemini function calling and retrieval over an approved document corpus</li>
-              <li>Guardrails before the model: restricted-request refusal, PII redaction, and a US region allowlist</li>
-              <li>Audit log of every model and tool call, with usage by project and anomaly flags</li>
-              <li>Terraform for least-privilege IAM, Workload Identity Federation, Cloud Run, and a BigQuery log sink</li>
-              <li>CI with unit tests, offline agent evals, Terraform plan, and security scans</li>
-            </ul>
-            <p class="quant-stack"><span>Stack</span> Python · FastAPI · Vertex AI Gemini · BigQuery · Cloud Run · Terraform · GitHub Actions · DuckDB</p>
-            <div class="demo-actions">
-              <a class="btn btn-primary btn-sm" href="https://github.com/qwajd-data/aegis" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-icon-fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-                GitHub<span class="sr-only"> (opens in a new tab)</span>
-              </a>
-              <a class="btn btn-ghost btn-sm" href="https://qwajd-data.github.io/aegis/" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
+        <article class="project" aria-labelledby="aegis-title">
+          <h2 id="aegis-title">Aegis: Governed AI Agent Platform</h2>
+          <p>A governed AI agent that answers emissions questions for a fictional utility. It uses tools, refuses restricted requests, redacts personal data, and writes an audit record for every model and tool call. The public demo runs in the browser with a simulated model.</p>
+          <ul class="project-list">
+            <li>Python agent with Gemini function calling and retrieval over an approved document corpus</li>
+            <li>Guardrails before the model: restricted-request refusal, PII redaction, and a US region allowlist</li>
+            <li>Audit log of every model and tool call, with usage by project and anomaly flags</li>
+            <li>Terraform for least-privilege IAM, Workload Identity Federation, Cloud Run, and a BigQuery log sink</li>
+            <li>CI with unit tests, offline agent evals, Terraform plan, and security scans</li>
+          </ul>
+          <p class="project-stack">Python · FastAPI · Vertex AI Gemini · BigQuery · Cloud Run · Terraform · GitHub Actions · DuckDB</p>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="https://qwajd-data.github.io/aegis/" target="_blank" rel="noopener noreferrer">Open live demo<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/qwajd-data/aegis" target="_blank" rel="noopener noreferrer">View repository<span class="sr-only"> on GitHub (opens in a new tab)</span></a>
           </div>
         </article>
 
-        <!-- Third featured project: Regulatory RIA / RFA workbench -->
-        <article class="quant-feature reveal" aria-labelledby="ria-title">
-          <div class="quant-visual" aria-hidden="true">
-            <svg viewBox="0 0 520 320" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="riaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f766e" stop-opacity=".22"/><stop offset="1" stop-color="#0f766e" stop-opacity="0"/></linearGradient>
-                <linearGradient id="riaLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
-              </defs>
-              <g stroke="rgba(15,23,42,.10)">
-                <path d="M30 40H500M30 100H500M30 160H500M30 220H500M30 280H500"/>
-                <path d="M30 30V290M125 30V290M220 30V290M315 30V290M410 30V290M500 30V290"/>
-              </g>
-              <g>
-                <rect x="58" y="168" width="28" height="122" rx="4" fill="#B45309" opacity=".85"/>
-                <rect x="92" y="128" width="28" height="162" rx="4" fill="#0f766e"/>
-                <rect x="148" y="188" width="28" height="102" rx="4" fill="#B45309" opacity=".85"/>
-                <rect x="182" y="108" width="28" height="182" rx="4" fill="#0f766e"/>
-                <rect x="238" y="148" width="28" height="142" rx="4" fill="#B45309" opacity=".85"/>
-                <rect x="272" y="92" width="28" height="198" rx="4" fill="#0f766e"/>
-                <rect x="328" y="158" width="28" height="132" rx="4" fill="#B45309" opacity=".85"/>
-                <rect x="362" y="78" width="28" height="212" rx="4" fill="#0f766e"/>
-                <rect x="418" y="172" width="28" height="118" rx="4" fill="#B45309" opacity=".85"/>
-                <rect x="452" y="86" width="28" height="204" rx="4" fill="#0f766e"/>
-              </g>
-              <path d="M44 210 C110 198 160 176 220 168 S340 142 410 128 S470 112 500 104" fill="none" stroke="url(#riaLine)" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M44 236 C120 232 180 228 250 220 S370 206 450 198 S486 192 500 188" fill="none" stroke="#B45309" stroke-width="2.5" stroke-dasharray="7 7" stroke-linecap="round"/>
-            </svg>
-            <p class="quant-visual-note">Illustrative RIA chart</p>
-          </div>
-          <div class="quant-body">
-            <p class="offer-tag">Featured · Regulatory economics</p>
-            <h2 id="ria-title">RIA / RFA Workbench</h2>
-            <p>An interactive regulatory and economic impact analysis workbench for an illustrative transportation-security rule. It compares OMB Circular A-4 alternatives, discounts 10-year costs and benefits, computes break-even risk reduction, screens small-entity burden under the RFA, and triages synthetic APA comments. Built to show hands-on readiness for federal Economic / Regulatory Analyst work, drawing on my M.A. in Applied Economics and experience at the Federal Reserve, Booz Allen Hamilton, and Context Labs.</p>
-            <ul class="quant-list">
-              <li>E.O. 12866 benefit-cost calculator with 2%, 3%, and 7% discount rates</li>
-              <li>Break-even risk reduction when threat probabilities are uncertain</li>
-              <li>RFA small-entity screener with 1% and 3% revenue-impact badges</li>
-              <li>Public-comment triage with draft Federal Register response synopses</li>
-              <li>Statutory matrix covering PRA, UMRA, APA, and a print-ready executive brief</li>
-            </ul>
-            <p class="quant-stack"><span>Stack</span> HTML · CSS · JavaScript · client-side RIA math</p>
-            <div class="demo-actions">
-              <a class="btn btn-primary btn-sm" href="./regulatory-ria/">Live demo</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/qwajd-data/qwajd-data.github.io/tree/main/regulatory-ria" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="btn-icon-fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-                Repo folder<span class="sr-only"> on GitHub (opens in a new tab)</span>
-              </a>
-            </div>
+        <article class="project" aria-labelledby="ria-title">
+          <h2 id="ria-title">RIA / RFA Workbench</h2>
+          <p>An interactive regulatory and economic impact analysis workbench for an illustrative transportation-security rule. It compares OMB Circular A-4 alternatives, discounts 10-year costs and benefits, computes break-even risk reduction, screens small-entity burden, and triages synthetic APA comments.</p>
+          <ul class="project-list">
+            <li>E.O. 12866 benefit-cost calculator with 2%, 3%, and 7% discount rates</li>
+            <li>Break-even risk reduction when threat probabilities are uncertain</li>
+            <li>RFA small-entity screener with 1% and 3% revenue-impact flags</li>
+            <li>Public-comment triage with draft Federal Register response synopses</li>
+            <li>Statutory matrix covering PRA, UMRA, APA, and a print-ready executive brief</li>
+          </ul>
+          <p class="project-stack">HTML · CSS · JavaScript · client-side RIA math</p>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="./regulatory-ria/">Open workbench</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/qwajd-data/qwajd-data.github.io/tree/main/regulatory-ria" target="_blank" rel="noopener noreferrer">View source<span class="sr-only"> on GitHub (opens in a new tab)</span></a>
           </div>
         </article>
 
-        <h2 class="projects-sub reveal">AI &amp; data demos</h2>
+        <h2 class="projects-sub">AI and data demos</h2>
         <div class="demo-grid">
-          <article class="demo-card reveal" aria-labelledby="proj-nlp-title">
+          <article class="demo-card" aria-labelledby="proj-nlp-title">
             <figure class="demo-shot">
               <picture>
                 <source srcset="assets/demos/nlp-clinic-summary.webp" type="image/webp">
-                <img src="assets/demos/nlp-clinic-summary.jpg" alt="Screenshot of my AI report automation demo showing an executive summary and KPI tiles for a synthetic clinic patient-survey dataset" width="1200" height="833" loading="lazy" decoding="async">
+                <img src="assets/demos/nlp-clinic-summary.jpg" alt="Screenshot of the AI report automation demo showing an executive summary for a synthetic clinic patient-survey dataset" width="1200" height="833" loading="lazy" decoding="async">
               </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
             </figure>
             <div class="demo-body">
-              <p class="offer-tag">NLP</p>
               <h3 id="proj-nlp-title">AI Report Automation</h3>
-              <p>An NLP pipeline that reads open-ended feedback and produces an executive summary, top themes, sentiment trends, urgent flags, and a downloadable report.</p>
+              <p>Reads open-ended feedback and produces an executive summary, top themes, sentiment trends, urgent flags, and a downloadable report.</p>
               <div class="demo-actions">
                 <a class="btn btn-primary btn-sm" href="https://lucidpath-demos.streamlit.app/report-automation" target="_blank" rel="noopener noreferrer">Open demo<span class="sr-only"> (opens in a new tab)</span></a>
               </div>
             </div>
           </article>
 
-          <article class="demo-card reveal" aria-labelledby="proj-ml-title">
+          <article class="demo-card" aria-labelledby="proj-ml-title">
             <figure class="demo-shot">
               <picture>
                 <source srcset="assets/demos/ml-kpi-dashboard.webp" type="image/webp">
-                <img src="assets/demos/ml-kpi-dashboard.jpg" alt="Screenshot of my predictive ML demo's executive KPI dashboard with revenue, margin, and visits KPIs and a monthly revenue forecast chart" width="1200" height="750" loading="lazy" decoding="async">
+                <img src="assets/demos/ml-kpi-dashboard.jpg" alt="Screenshot of the predictive ML demo dashboard with revenue, margin, and visits figures and a monthly revenue forecast chart" width="1200" height="750" loading="lazy" decoding="async">
               </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
             </figure>
             <div class="demo-body">
-              <p class="offer-tag">Machine learning</p>
-              <h3 id="proj-ml-title">Predictive ML &amp; KPI Dashboard</h3>
+              <h3 id="proj-ml-title">Predictive ML and KPI Dashboard</h3>
               <p>Classification, forecasting, and segmentation models compared side by side with back-tests, plus KPI dashboards with forecasts.</p>
               <div class="demo-actions">
                 <a class="btn btn-primary btn-sm" href="https://lucidpath-demos.streamlit.app/predictive-ml" target="_blank" rel="noopener noreferrer">Open demo<span class="sr-only"> (opens in a new tab)</span></a>
@@ -305,18 +208,16 @@
             </div>
           </article>
 
-          <article class="demo-card reveal" aria-labelledby="proj-chat-title">
+          <article class="demo-card" aria-labelledby="proj-chat-title">
             <figure class="demo-shot">
               <picture>
                 <source srcset="assets/demos/chatbot-private-assistant.webp" type="image/webp">
-                <img src="assets/demos/chatbot-private-assistant.jpg" alt="Screenshot of my private AI assistant demo showing the sandbox panel: where data is stored, whether it is shared, and how it is erased" width="1200" height="750" loading="lazy" decoding="async">
+                <img src="assets/demos/chatbot-private-assistant.jpg" alt="Screenshot of the private AI assistant demo showing where session data is stored, whether it is shared, and how it is erased" width="1200" height="750" loading="lazy" decoding="async">
               </picture>
-              <figcaption class="demo-shot-label">Synthetic data</figcaption>
             </figure>
             <div class="demo-body">
-              <p class="offer-tag">LLM chatbot</p>
               <h3 id="proj-chat-title">Private AI Assistant</h3>
-              <p>A retrieval-based chatbot that answers questions from a document library with citations, with each visitor's session kept in its own in-memory sandbox.</p>
+              <p>A retrieval-based chatbot that answers questions from a document library with citations. Each visitor session stays in its own in-memory sandbox.</p>
               <div class="demo-actions">
                 <a class="btn btn-primary btn-sm" href="https://lucidpath-demos.streamlit.app/private-assistant" target="_blank" rel="noopener noreferrer">Open demo<span class="sr-only"> (opens in a new tab)</span></a>
               </div>
@@ -324,8 +225,7 @@
           </article>
         </div>
 
-        <p class="demo-repo reveal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        <p class="demo-repo">
           Source code for the three AI demos: <a href="https://github.com/qwajd-data/ai-insights-demo" target="_blank" rel="noopener noreferrer">github.com/qwajd-data/ai-insights-demo<span class="sr-only"> (opens in a new tab)</span></a>
         </p>
       </div>

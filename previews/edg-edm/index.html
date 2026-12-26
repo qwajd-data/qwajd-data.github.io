@@ -13,7 +13,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow-x:hidden}
-body{background:radial-gradient(1200px 700px at 50% 0%,#232323 0%,#121212 60%,#0b0b0b 100%);color:#eee;font-family:'Libre Franklin',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:#121212;color:#eee;font-family:'Libre Franklin',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid #e0a43a;outline-offset:2px}
 .skip{position:absolute;left:12px;top:-48px;z-index:200;background:#e0a43a;color:#1b1206;padding:10px 14px;border-radius:8px;font-weight:800;text-decoration:none}
@@ -326,7 +326,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
           <div class="brandrow">
             <div class="wm"><span class="g">EVERYDOPE<i>GIRL</i></span><span class="m">EVERYDOPE<i>MAN</i></span></div>
             <div class="hdr-actions">
-              <button class="switchchip" data-chooser aria-label="Switch side"><span class="dotc"></span><span id="switchLbl">EDG</span><svg viewBox="0 0 24 24"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></svg></button>
+              <button class="switchchip" data-chooser aria-label="Switch side, EDG"><span class="dotc"></span><span id="switchLbl">EDG</span><svg viewBox="0 0 24 24"><path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/></svg></button>
               <button class="iconbtn" id="bellBtn" aria-label="Alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.300 20a2 2 0 0 0 3.400 0"/></svg><span class="pip"></span></button>
             </div>
           </div>
@@ -435,7 +435,7 @@ function art(p,cls){
   return '<img src="assets/'+p.img+'" style="object-position:'+(p.pos||'50% 50%')+'" alt="'+p.name+'">';
 }
 function card(p){
-  return '<div class="card" data-pid="'+p.id+'"><div class="imwrap"><button class="im" style="display:block;width:100%" data-open-p="'+p.id+'" aria-label="Open '+p.name+'">'+art(p)+'<span class="badge '+(p.live?'':'concept')+'"><i></i>'+(p.live?'Live on site':'Concept')+'</span></button><button class="add" type="button" data-quick="'+p.id+'" aria-label="Quick add '+p.name+'">'+svg('plus')+'</button></div><h3>'+p.name+'</h3><div class="pr">'+priceTxt(p)+(p.per?' <small>'+p.per+'</small>':'')+'</div></div>';
+  return '<div class="card" data-pid="'+p.id+'"><div class="imwrap"><button class="im" style="display:block;width:100%" data-open-p="'+p.id+'" aria-label="Open '+p.name+', '+(p.live?'Live on site':'Concept')+'">'+art(p)+'<span class="badge '+(p.live?'':'concept')+'"><i></i>'+(p.live?'Live on site':'Concept')+'</span></button><button class="add" type="button" data-quick="'+p.id+'" aria-label="Quick add '+p.name+'">'+svg('plus')+'</button></div><h3>'+p.name+'</h3><div class="pr">'+priceTxt(p)+(p.per?' <small>'+p.per+'</small>':'')+'</div></div>';
 }
 // card needs relative wrapper for .add: .card is relative; .add is positioned over .im area
 function cdHtml(){return '<div class="cd" data-cd><div><b data-d>00</b><span>days</span></div><div><b data-h>00</b><span>hrs</span></div><div><b data-m>00</b><span>min</span></div><div><b data-s>00</b><span>sec</span></div></div>';}
@@ -497,7 +497,7 @@ function addBag(id,opt){
   renderBag(); toast('Added to bag · '+p.name);
 }
 let tt; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
-function setSide(side){S.side=side;S.filter='all';$('#app').dataset.side=side;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.side===side));$$('[data-side].pbtn').forEach(b=>b.classList.toggle('on',b.dataset.side===side&&!S.choosing));$('#switchLbl').textContent=side==='edg'?'EDG':'EDM';$$('.scard').forEach(c=>c.classList.toggle('current',c.dataset.choose===side));renderHome();renderShop();renderDrops();renderBag();closeSheet()}
+function setSide(side){S.side=side;S.filter='all';$('#app').dataset.side=side;$$('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.side===side));$$('[data-side].pbtn').forEach(b=>b.classList.toggle('on',b.dataset.side===side&&!S.choosing));$('#switchLbl').textContent=side==='edg'?'EDG':'EDM';var sw=document.querySelector('.switchchip');if(sw)sw.setAttribute('aria-label','Switch side, '+(side==='edg'?'EDG':'EDM'));$$('.scard').forEach(c=>c.classList.toggle('current',c.dataset.choose===side));renderHome();renderShop();renderDrops();renderBag();closeSheet()}
 function showChooser(returning){S.choosing=true;closeSheet();$('#push').classList.remove('on');const L=$('#launch');L.classList.toggle('returning',!!returning);L.classList.add('on');$$('[data-chooser].pbtn').forEach(b=>b.classList.add('on'));$$('[data-side].pbtn').forEach(b=>b.classList.remove('on'))}
 function chooseSide(side){S.choosing=false;setSide(side);setTab('home');$('#launch').classList.remove('on');$('#launch').classList.remove('returning');$$('[data-chooser].pbtn').forEach(b=>b.classList.remove('on'))}
 function setTab(t){S.tab=t;closeSheet();$$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('[data-tab].pbtn').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='drops')$('#pdot').classList.remove('show');$('#v-'+t).scrollTop=0}
