@@ -1,4 +1,45 @@
 User-agent: *
 Allow: /
+Disallow: /previews/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /previews/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /previews/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /previews/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /previews/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /previews/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /previews/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /previews/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /previews/
+
+User-agent: CCBot
+Allow: /
+Disallow: /previews/
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /previews/
 
 Sitemap: https://qwajd-data.github.io/sitemap.xml
